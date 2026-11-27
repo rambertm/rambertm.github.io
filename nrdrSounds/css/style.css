@@ -10,6 +10,7 @@ body {
   background: #17191f;
   color: #eeeeee;
   font-family: Arial, sans-serif;
+  user-select: none;
 }
 
 /* Header */
