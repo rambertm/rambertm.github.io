@@ -103,7 +103,7 @@ function CreateDynamicUnit(unitId, grade) {
         for (let i = 0; i < 5; i++) {
             const image = document.createElement("img");
 
-            image.src = `../images/${unitId}.png`;
+            image.src = `./images/${unitId}.png`;
             image.alt = unit.name;
             image.className = "stack-image";
 
