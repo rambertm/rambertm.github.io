@@ -1,4 +1,4 @@
-﻿import { Grades, UnitsByGrade, GachaSettings, Resources } from "../data/GameData.js";
+import { Grades, UnitsByGrade, GachaSettings, Resources } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
 import { RemoveResource, GetResourceCount } from "./ResourceSystem.js";
 
@@ -20,6 +20,7 @@ function ExecuteGacha(unitPool, settings) {
   if (!RemoveResource(Resources.LUMBER, settings.lumberCost)) {
     return {
       success: false,
+      type: "GACHA",
       reason: "INSUFFICIENT_RESOURCE",
       consumed: false,
       inventoryChanges: [],
@@ -40,7 +41,9 @@ function ExecuteGacha(unitPool, settings) {
   if (Math.random() >= settings.successChance) {
     return {
       success: false,
+      type: "GACHA",
       reason: "GACHA_FAILED",
+      gachaName: settings.gachaName,
       consumed: true,
       inventoryChanges: [],
       resourceChanges
@@ -53,6 +56,7 @@ function ExecuteGacha(unitPool, settings) {
 
   return {
     success: true,
+    type: "GACHA",
     consumed: true,
     reward: {
       type: "unit",
@@ -87,6 +91,7 @@ export function Gacha(targetId) {
     default:
       return {
         success: false,
+        type: "GACHA",
         reason: "INVALID_GACHA_TARGET",
         consumed: false,
         inventoryChanges: [],
