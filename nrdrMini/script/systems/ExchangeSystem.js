@@ -1,4 +1,4 @@
-﻿import { Resources, PodkunExchangeSettings, UnitsByGrade, Grades } from "../data/GameData.js";
+import { Resources, PodkunExchangeSettings, UnitsByGrade, Grades } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
 import { AddResource, RemoveResource, GetResourceCount } from "./ResourceSystem.js";
 
@@ -30,6 +30,7 @@ function RollSuccess(successChance) {
 function CreateFailureResult(reason, consumed, inventoryChanges = [], resourceChanges = []) {
     return {
         success: false,
+        type: "EXCHANGE",
         reason,
         consumed,
         inventoryChanges,
@@ -87,6 +88,7 @@ function ExchangePodkunForUnit(grade) {
 
     return {
         success: true,
+        type: "EXCHANGE",
         consumed: true,
         reward: {
             type: "unit",
@@ -121,6 +123,7 @@ function ExchangePodkunForUnits(grade, amount) {
 
     return {
         success: true,
+        type: "EXCHANGE",
         consumed: true,
         consumedAmount: rewards.length,
         rewards,
@@ -158,6 +161,7 @@ function ExchangePodkunForNormalMagic() {
 
     return {
         success: rewards.length > 0,
+        type: "EXCHANGE",
         consumed: rewards.length > 0,
         consumedAmount: rewards.length,
         rewards,
@@ -183,6 +187,7 @@ function ExchangePodkunForBasicChakra() {
 
     return {
         success: true,
+        type: "EXCHANGE",
         consumed: true,
         reward: {
             type: "unit",
@@ -221,6 +226,7 @@ function ExchangePodkunForLumber() {
 
     return {
         success: true,
+        type: "EXCHANGE",
         consumed: true,
         reward: {
             type: "resource",
