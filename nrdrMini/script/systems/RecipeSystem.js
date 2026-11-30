@@ -1,6 +1,6 @@
-﻿import { Grades, Units, UncraftSettings } from "../data/GameData.js";
+import { Grades, Units, UncraftSettings } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
-import { AddResource } from "./ResourceSystem.js";
+import { AddResource, RemoveResource, GetResourceCount, HasResource } from "./ResourceSystem.js";
 
 function ValidateTargetId(targetId) {
   if (typeof targetId !== "string" || !Object.hasOwn(Units, targetId) || !Units[targetId].recipe) {
@@ -20,50 +20,87 @@ function PickRandom(pool) {
 export function Craft(targetId) {
   ValidateTargetId(targetId);
 
-  const recipe = Units[targetId].recipe;
+  const unit = Units[targetId];
+  const recipe = unit.recipe;
+  const resourceNeed = unit.resourceNeed ?? {};
+
   const missing = [];
+  const missingResources = [];
 
-  // 재료 보유량 확인
+  // 유닛 재료 보유량 확인
   for (const [materialId, required] of Object.entries(recipe)) {
-    const owned = Inventory.GetCount(materialId);
+      const owned = Inventory.GetCount(materialId);
 
-    if (owned < required) {
-      missing.push({
-        unitId: materialId,
-        name: Units[materialId].name,
-        required,
-        owned,
-        shortage: required - owned
-      });
-    }
+      if (owned < required) {
+          missing.push({
+              unitId: materialId,
+              name: Units[materialId].name,
+              required,
+              owned,
+              shortage: required - owned
+          });
+      }
+  }
+
+  // 자원 보유량 확인
+  for (const [resourceId, required] of Object.entries(resourceNeed)) {
+      const owned = GetResourceCount(resourceId);
+
+      if (owned < required) {
+          missingResources.push({
+              resourceId,
+              required,
+              owned,
+              shortage: required - owned
+          });
+      }
   }
 
   // 재료 부족
-  if (missing.length > 0) {
-    return {
-      success: false,
-      reason: "INSUFFICIENT_MATERIALS",
-      missing,
-      inventoryChanges: [],
-      resourceChanges: []
-    };
+  if (missing.length > 0 || missingResources.length > 0) {
+      return {
+          success: false,
+          type: "CRAFT",
+          reason: "INSUFFICIENT_MATERIALS",
+          missing,
+          missingResources,
+          inventoryChanges: [],
+          resourceChanges: []
+      };
   }
 
   const inventoryChanges = [];
+  const resourceChanges = [];
 
-  // 재료 소비
+  // 유닛 재료 소비
   for (const [materialId, required] of Object.entries(recipe)) {
-    inventoryChanges.push(Inventory.RemoveUnit(materialId, required));
+      inventoryChanges.push(
+          Inventory.RemoveUnit(materialId, required)
+      );
+  }
+
+  // 자원 소비
+  for (const [resourceId, required] of Object.entries(resourceNeed)) {
+      RemoveResource(resourceId, required);
+
+      resourceChanges.push({
+          resourceId,
+          amount: -required,
+          count: GetResourceCount(resourceId)
+      });
   }
 
   // 결과물 지급
-  inventoryChanges.push(Inventory.AddUnit(targetId, 1));
+  inventoryChanges.push(
+      Inventory.AddUnit(targetId, 1)
+  );
 
   return {
-    success: true,
-    targetId,
-    inventoryChanges,
-    resourceChanges: []
+      success: true,
+      type: "CRAFT",
+      targetId,
+      inventoryChanges,
+      resourceChanges
   };
 }
 
@@ -73,6 +110,7 @@ export function Uncraft(targetId) {
   if (Units[targetId].grade !== Grades.MAGIC) {
     return {
       success: false,
+      type: "UNCRAFT",
       reason: "NOT_UNCRAFTABLE",
       inventoryChanges: [],
       resourceChanges: []
@@ -85,6 +123,7 @@ export function Uncraft(targetId) {
   if (!consumedUnit) {
     return {
       success: false,
+      type: "UNCRAFT",
       reason: "INSUFFICIENT_TARGET",
       inventoryChanges: [],
       resourceChanges: []
@@ -97,6 +136,7 @@ export function Uncraft(targetId) {
   if (!RollSuccess(UncraftSettings.successChance)) {
     return {
       success: false,
+      type: "UNCRAFT",
       reason: "UNCRAFT_FAILED",
       consumed: true,
       inventoryChanges,
@@ -126,6 +166,7 @@ export function Uncraft(targetId) {
 
   return {
     success: true,
+    type: "UNCRAFT",
     targetId,
     returnedMaterialId,
     bonusLumber,
