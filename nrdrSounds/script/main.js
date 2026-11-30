@@ -226,7 +226,7 @@ const UNIT_GROUPS = [
       {
         id: "epic_sakura",
         name: "사쿠라",
-        skill: false,
+        skill: true,
       },
       {
         id: "epic_tsunade",
@@ -416,6 +416,11 @@ const UNIT_GROUPS = [
       {
         id: "immortal_kuramaSusanoo",
         name: "위장스사노오",
+        skill: false,
+      },
+      {
+        id: "immortal_hagoromo",
+        name: "하고로모",
         skill: false,
       },
       {
