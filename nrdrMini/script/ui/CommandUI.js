@@ -1,15 +1,15 @@
-﻿import TooltipUI from "./TooltipUI.js";
+import TooltipUI from "./TooltipUI.js";
 
 const commandSlots = new Map();
 let currentCommands = new Map();
 
-const COMMAND_KEYS = [
+const COMMAND_SHORTCUTS = [
     "q", "w", "e", "r",
     "z", "x", "c", "v"
 ];
 
-function GetCommandByKey(key) {
-    return currentCommands.get(key) ?? null;
+function GetCommandByShortcut(shortcut) {
+    return currentCommands.get(shortcut) ?? null;
 }
 
 function RenderCommands() {
@@ -49,18 +49,18 @@ function Initialize() {
     const elements = document.querySelectorAll(".command-slot");
 
     elements.forEach((element, index) => {
-        const key = COMMAND_KEYS[index];
+        const shortcut = COMMAND_SHORTCUTS[index];
         const image = element.querySelector(".command-icon");
 
-        commandSlots.set(key, {
+        commandSlots.set(shortcut, {
             root: element,
             image
         });
 
-        element.dataset.key = key;
+        element.dataset.shortcut = shortcut;
 
         element.addEventListener("mouseenter", () => {
-            const command = GetCommandByKey(key);
+            const command = GetCommandByShortcut(shortcut);
 
             if (!command) return;
 
@@ -75,7 +75,7 @@ const CommandUI = {
     Initialize,
     SetCommands,
     Clear,
-    GetCommandByKey
+    GetCommandByShortcut
 };
 
 export default CommandUI;
