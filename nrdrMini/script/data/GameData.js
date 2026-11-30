@@ -1,4 +1,4 @@
-﻿//
+//
 // GameData.js
 // 게임 전체에서 사용하는 정적 데이터 정의
 //
@@ -222,16 +222,19 @@ export const PodkunExchangeSettings = {
 
 export const GachaSettings = {
   normalMagic: {
+    gachaName: "하급 도박",
     lumberCost: 1,
     successChance: 0.7
   },
 
   rare: {
+    gachaName: "중급 도박",
     lumberCost: 2,
     successChance: 0.75
   },
 
   unique: {
+    gachaName: "고급 도박",
     lumberCost: 4,
     successChance: 0.75
   }
@@ -296,6 +299,55 @@ export const StageSettings = {
       amount: 1
     }
   }
+};
+
+export const TextCommandTargets = {
+    "6꼬리 조합": "hidden_sixtails",
+    "sixtails": "hidden_sixtails",
+    "히나타 조합": "hidden_hinata",
+    "hinata": "hidden_hinata",
+    "가마키치 조합": "hidden_gamakichi",
+    "gamakichi": "hidden_gamakichi",
+    "지라이야 조합": "hidden_jiraiya",
+    "jiraiya": "hidden_jiraiya",
+    "키바 조합": "hidden_kiba",
+    "kiba": "hidden_kiba",
+    "기린 조합": "hidden_kirin",
+    "kirin": "hidden_kirin",
+    "마키 조합": "hidden_maki",
+    "maki": "hidden_maki",
+    "하시라마 조합": "hidden_hashirama",
+    "hashirama": "hidden_hashirama",
+    "토비라마 조합": "hidden_tobirama",
+    "tobirama": "hidden_tobirama",
+    "테마리 조합": "hidden_temari",
+    "temari": "hidden_temari",
+    "쿠로츠치 조합": "hidden_kurotsuchi",
+    "kurotsuchi": "hidden_kurotsuchi",
+    "아카츠치 조합": "hidden_akatsuchi",
+    "akatsuchi": "hidden_akatsuchi",
+    "키츠치 조합": "hidden_kitsuchi",
+    "kitsuchi": "hidden_kitsuchi",
+    "토루네 조합": "hidden_torune",
+    "torune": "hidden_torune",
+    "단조 조합": "hidden_danzo",
+    "danzo": "hidden_danzo",
+    "한조 조합": "hidden_hanzo",
+    "hanzo": "hidden_hanzo",
+    "오로치마루 조합": "hidden_orochimaru",
+    "orochimaru": "hidden_orochimaru",
+    "쥬고 조합": "hidden_juugo",
+    "jugo": "hidden_juugo",
+    "스파이 조합": "hidden_spy",
+    "spy": "hidden_spy",
+    "아오 조합": "hidden_ao",
+    "ao": "hidden_ao",
+    "시이 조합": "hidden_shii",
+    "shii": "hidden_shii",
+    "사소리 조합": "hidden_sasori",
+    "sasori": "hidden_sasori",
+    "닌자도 조합": "hidden_ninjado",
+    "ninjado": "hidden_ninjado"
 };
 
 export const Units = {
