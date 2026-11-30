@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -196,6 +196,7 @@
                             </div>
                         </section>
                     </section>
+                    <div class="message-overlay"></div>
                 </section>
 
                 <!-- 히든 / 전설 유닛 -->
@@ -333,15 +334,22 @@
 
             <section class="bottom-bar">
                 <section class="message-area">
-                    <div class="message-item">
-                        <span class="message-time">09:00</span>
-                        <span>게임이 시작되었습니다.</span>
+                    <div class="message-log">
+                        <!-- 메시지가 여기에 추가됨 -->
                     </div>
 
-                    <div class="message-item">
-                        <span class="message-time">09:00</span>
-                        <span>무작위 유니크 유닛을 획득했습니다.</span>
-                    </div>
+                    <form class="message-input">
+                        <input
+                            type="text"
+                            class="message-input-field"
+                            placeholder=""
+                            autocomplete="off"
+                        />
+
+                        <button type="submit" class="message-input-button">
+                            입력
+                        </button>
+                    </form>
                 </section>
 
                 <section class="action-panel">
