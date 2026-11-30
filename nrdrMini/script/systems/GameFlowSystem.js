@@ -1,4 +1,4 @@
-﻿import { Grades, GradeTiers, Units, UnitsByGrade, Resources, StageSettings } from "../data/GameData.js";
+import { Grades, GradeTiers, Units, UnitsByGrade, Resources, StageSettings } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
 import { AddResource, ClearResources } from "./ResourceSystem.js";
 import { ClearPurchaseHistory } from "./ShopSystem.js";
@@ -83,6 +83,11 @@ function AddRandomUniqueUnit() {
   InventoryUI.UpdateUnitCount(uniqueId, 1);
 }
 
+function ClearTimeout(timerId) {
+  console.log("clearing timer...")
+  const audio = new Audio("./sounds/infinite_tsukuyomi.mp3");
+    audio.play();
+}
 // ----------------------------------------
 // Stage Evaluation
 // ----------------------------------------
@@ -200,7 +205,6 @@ export function StartGame() {
   return {
     success: true,
     stageId: currentStageId,
-    initialUnitId,
     duration: settings.duration
   };
 }
