@@ -180,7 +180,7 @@ function ExchangePodkunForBasicChakra() {
     }
 
     if (!RollSuccess(settings.successChance)) {
-        return CreateFailureResult("EXCHANGE_FAILED", true, [], [resourceChange]);
+        return CreateFailureResult("EXCHANGE_FAILED_CHAKRA", true, [], [resourceChange]);
     }
 
     const inventoryChange = Inventory.AddUnit(settings.targetId, 1);
@@ -209,7 +209,7 @@ function ExchangePodkunForLumber() {
     }
 
     if (!RollSuccess(settings.successChance)) {
-        return CreateFailureResult("EXCHANGE_FAILED", true, [], [podkunChange]);
+        return CreateFailureResult("EXCHANGE_FAILED_LUMBER", true, [], [podkunChange]);
     }
 
     const amount = settings.amount;
