@@ -1,7 +1,9 @@
-﻿import { Units, Grades } from "../data/GameData.js";
+
+import { Units, Grades } from "../data/GameData.js";
 
 const unitElements = new Map();
-const gradePanels = new Map();
+const fixedGradePanels = new Map();
+const dynamicGradePanels = new Map();
 
 const FIXED_GRADES = new Set([
     Grades.NORMAL,
@@ -9,19 +11,26 @@ const FIXED_GRADES = new Set([
     Grades.SPECIAL_UNIQUE
 ]);
 
+const ORDERED_GRADES = new Set([
+    Grades.NORMAL,
+    Grades.MAGIC,
+]);
+
 const DYNAMIC_GRADES = [
     Grades.UNIQUE,
     Grades.RARE,
     Grades.HIDDEN,
     Grades.LEGEND,
+    Grades.MISU,
+    Grades.LIMIT,
+    Grades.SPECIAL,
     Grades.ELITE,
     Grades.EPIC,
-    Grades.SPECIAL,
-    Grades.LIMIT,
+    Grades.INFINITY,    
     Grades.IMMORTAL,
-    Grades.MISU,
     Grades.INFINITY_MAT,
     Grades.IMMORTAL_MAT,
+    Grades.SPECIAL_MAT,
     Grades.NINJA,
     Grades.ETC
 ];
@@ -43,58 +52,20 @@ function CreateElementReference(unitId, root) {
     return element;
 }
 
-function UpdateStackDisplay(element, amount) {
-    const { root, images, count } = element;
-
-    root.classList.toggle("active", amount > 0);
-
-    const visibleCount = Math.min(amount, 5);
-
-    images.forEach((image, index) => {
-        image.hidden = index >= visibleCount;
-    });
-
-    count.hidden = amount < 2;
-    count.textContent = amount >= 2 ? amount : "";
-}
-
-function UpdateSingleDisplay(element, amount) {
-    const { root, count } = element;
-
-    root.classList.toggle("active", amount > 0);
-
-    count.hidden = amount < 2;
-    count.textContent = amount >= 2 ? amount : "";
-}
-
-function UpdateUnitDisplay(unitId, element, amount) {
-    const unit = Units[unitId];
-
-    if (unit.displayType === "single") {
-        UpdateSingleDisplay(element, amount);
-    } else {
-        UpdateStackDisplay(element, amount);
-    }
-}
-
-function CreateDynamicUnit(unitId, grade) {
-    const panel = gradePanels.get(grade);
-
-    if (!panel) return null;
-
+function CreateUnitElement(unitId) {
     const unit = Units[unitId];
 
     const slot = document.createElement("div");
     slot.className = "unit-slot";
 
     const root = document.createElement("div");
-    root.className = "unit-entry active";
+    root.className = "unit-entry";
     root.dataset.unitId = unitId;
 
     if (unit.displayType === "single") {
         const image = document.createElement("img");
 
-        image.src = `../images/${unitId}.png`;
+        image.src = `./images/${unitId}.png`;
         image.alt = unit.name;
         image.className = "unit-image";
 
@@ -116,9 +87,72 @@ function CreateDynamicUnit(unitId, grade) {
     root.appendChild(count);
 
     slot.appendChild(root);
+
+    return {
+        slot,
+        element: CreateElementReference(unitId, root)
+    };
+}
+
+function UpdateStackDisplay(element, amount) {
+    const { root, images, count } = element;
+
+    root.hidden = amount <= 0;
+
+    const visibleCount = Math.min(amount, 5);
+
+    images.forEach((image, index) => {
+        image.hidden = index >= visibleCount;
+    });
+
+    count.hidden = amount < 2;
+    count.textContent = amount >= 2 ? amount : "";
+}
+
+function UpdateSingleDisplay(element, amount) {
+    const { root, count } = element;
+
+    root.hidden = amount <= 0;
+
+    count.hidden = amount < 2;
+    count.textContent = amount >= 2 ? amount : "";
+}
+
+function UpdateUnitDisplay(unitId, element, amount) {
+    const unit = Units[unitId];
+
+    if (unit.displayType === "single") {
+        UpdateSingleDisplay(element, amount);
+    } else {
+        UpdateStackDisplay(element, amount);
+    }
+}
+
+function SetUnitOrders(unitOrders) {
+    for (const grade of ORDERED_GRADES) {
+        const panel = fixedGradePanels.get(grade);
+
+        panel.replaceChildren();
+
+        for (const unitId of unitOrders[grade]) {
+            const { slot, element } = CreateUnitElement(unitId);
+
+            unitElements.set(unitId, element);
+            panel.appendChild(slot);
+        }
+    }
+}
+
+function CreateDynamicUnit(unitId, grade) {
+    const panel = dynamicGradePanels.get(grade);
+
+    if (!panel) return null;
+
+    const { slot, element } = CreateUnitElement(unitId);
+
     panel.appendChild(slot);
 
-    return CreateElementReference(unitId, root);
+    return element;
 }
 
 function UpdateFixedUnit(unitId, amount) {
@@ -171,12 +205,46 @@ function ApplyChanges(inventoryChanges) {
     }
 }
 
-function InitializeGradePanels() {
+function Reset() {
+    for (const [unitId, element] of unitElements) {
+        if (FIXED_GRADES.has(Units[unitId].grade)) {
+            element.root.hidden = true;
+            element.count.hidden = true;
+            element.count.textContent = "";
+        } else {
+            element.root.parentElement.remove();
+            unitElements.delete(unitId);
+        }
+    }
+
+    for (const panel of dynamicGradePanels.values()) {
+        panel.replaceChildren();
+    }
+}
+
+function InitializeFixedGradePanels() {
+    fixedGradePanels.set(
+        Grades.NORMAL,
+        document.querySelector(".normal-panel")
+    );
+
+    fixedGradePanels.set(
+        Grades.MAGIC,
+        document.querySelector(".magic-panel")
+    );
+
+    fixedGradePanels.set(
+        Grades.SPECIAL_UNIQUE,
+        document.querySelector(".ska-sto-panel")
+    );
+}
+
+function InitializeDynamicGradePanels() {
     for (const grade of DYNAMIC_GRADES) {
         const panel = document.querySelector(`.${grade}-panel`);
 
         if (panel) {
-            gradePanels.set(grade, panel);
+            dynamicGradePanels.set(grade, panel);
         }
     }
 }
@@ -184,28 +252,33 @@ function InitializeGradePanels() {
 function InitializeFixedUnits() {
     const elements = document.querySelectorAll(".fixed-unit");
 
-    elements.forEach(element => {
-        const unitId = element.dataset.unitId;
+    elements.forEach(root => {
+        const unitId = root.dataset.unitId;
+        const unit = Units[unitId];
+
+        if (!unit || unit.grade !== Grades.SPECIAL_UNIQUE) return;
 
         unitElements.set(
             unitId,
-            CreateElementReference(unitId, element)
+            CreateElementReference(unitId, root)
         );
 
-        // 초기에는 모든 고정 유닛을 숨김
-        element.classList.remove("active");
+        root.hidden = true;
     });
 }
 
 function Initialize() {
-    InitializeGradePanels();
+    InitializeFixedGradePanels();
+    InitializeDynamicGradePanels();
     InitializeFixedUnits();
 }
 
 const InventoryUI = {
     Initialize,
+    SetUnitOrders,
     ApplyChanges,
-    UpdateUnitCount
+    UpdateUnitCount,
+    Reset
 };
 
 export default InventoryUI;
