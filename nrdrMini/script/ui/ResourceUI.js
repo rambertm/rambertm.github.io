@@ -1,4 +1,4 @@
-﻿import { Resources } from "../data/GameData.js";
+import { Resources } from "../data/GameData.js";
 
 const resourceElements = new Map();
 
@@ -8,6 +8,18 @@ function UpdateResourceDisplay(resourceId, count) {
     if (!element) return;
 
     element.textContent = count;
+}
+
+function ApplyChanges(resourceChanges) {
+    for (const change of resourceChanges) {
+        UpdateResourceDisplay(change.resourceId, change.count);
+    }
+}
+
+function Reset() {
+    for (const resourceId of resourceElements.keys()) {
+        UpdateResourceDisplay(resourceId, 0);
+    }
 }
 
 function Initialize() {
@@ -34,15 +46,10 @@ function Initialize() {
     }
 }
 
-function ApplyChanges(resourceChanges) {
-    for (const change of resourceChanges) {
-        UpdateResourceDisplay(change.resourceId, change.count);
-    }
-}
-
 const ResourceUI = {
     Initialize,
-    ApplyChanges
+    ApplyChanges,
+    Reset
 };
 
 export default ResourceUI;
