@@ -1,4 +1,4 @@
-import { Units, ActionMenus } from "../data/GameData.js";
+import { Grades, Units, ActionMenus, CommandMenus } from "../data/GameData.js";
 import CommandExecutor from "./CommandExecutor.js";
 import Inventory from "../systems/Inventory.js";
 import CommandUI from "./CommandUI.js";
@@ -6,15 +6,47 @@ import InventoryUI from "./InventoryUI.js";
 import ResourceUI from "./ResourceUI.js";
 import MessageUI from "./MessageUI.js";
 import AudioManager from "./AudioManager.js";
+import SelectionInfoUI from "./SelectionInfoUI.js";
+
+const SELL_SHORTCUTS = {
+    [Grades.NORMAL]: "f",
+    [Grades.MAGIC]: "f",
+    [Grades.RARE]: "f",
+    [Grades.UNIQUE]: "u",
+    [Grades.SPECIAL_UNIQUE]: "u"
+};
+
+const GLOBAL_INPUT_LOCK_DURATION = 80;
+let lastInputTime = -Infinity;
 
 let selectedUnitId = null;
+let mainInventory, sideInventory, actionPanel, commandPanel, messageInput, messageInputField;
 
-let commandPanel = null;
-let inventoryPanel = null;
-let actionPanel = null;
 
-let messageInput = null;
-let messageInputField = null;
+// --------------------------------------------------
+// Internal Helper
+// --------------------------------------------------
+
+function PlayPressEffect(element) {
+    if (!element) return;
+
+    element.classList.remove("button-press");
+
+    void element.offsetWidth;
+
+    element.classList.add("button-press");
+}
+
+function CanProcessInput() {
+    const currentTime = performance.now();
+
+    if (currentTime - lastInputTime < GLOBAL_INPUT_LOCK_DURATION) {
+        return false;
+    }
+
+    lastInputTime = currentTime;
+    return true;
+}
 
 // --------------------------------------------------
 // Selection
@@ -23,6 +55,7 @@ let messageInputField = null;
 function ClearSelection() {
     selectedUnitId = null;
     CommandUI.Clear();
+    SelectionInfoUI.Clear();
 }
 
 function RefreshSelection() {
@@ -36,6 +69,50 @@ function RefreshSelection() {
 // --------------------------------------------------
 // Command creation
 // --------------------------------------------------
+
+function CreateSellCommand(unitId) {
+    const grade = Units[unitId].grade;
+    const shortcut = SELL_SHORTCUTS[grade];
+
+    if (!shortcut) return null;
+
+    const settings = CommandMenus.sell;
+
+    const descriptionKey = [Grades.NORMAL, Grades.MAGIC, Grades.RARE].includes(grade) ? "normalMagic": "unique";
+
+    return {
+        id: `sell_${unitId}`,
+        action: "sell",
+        targetId: unitId,
+        icon: settings.icon,
+        label: settings.label,
+        shortcut,
+        tooltipName: settings.tooltipName[descriptionKey],
+        tooltipDescription: settings.tooltipDescription[descriptionKey]
+    };
+}
+
+function CreateUncraftCommand(unitId) {
+    const grade = Units[unitId].grade;
+
+    if (grade !== Grades.MAGIC) {
+        return null;
+    }
+
+    const settings = CommandMenus.uncraft;
+
+    return {
+        id: `uncraft_${unitId}`,
+        action: "uncraft",
+        targetId: unitId,
+        icon: settings.icon,
+        label: settings.label,
+        shortcut: "d",
+        shortcutEnabled: false,
+        tooltipName: settings.tooltipName,
+        tooltipDescription: settings.tooltipDescription
+    };
+}
 
 function CreateRecipeCommands(unitId) {
     const recipes = Units[unitId].recipeMenu;
@@ -56,6 +133,22 @@ function CreateRecipeCommands(unitId) {
     });
 }
 
+function CreateUnitCommands(unitId) {
+    const commands = CreateRecipeCommands(unitId);
+
+    const sellCommand = CreateSellCommand(unitId);
+    const uncraftCommand = CreateUncraftCommand(unitId);
+
+    if (sellCommand) {
+        commands.push(sellCommand);
+    }
+
+    if (uncraftCommand) {
+        commands.push(uncraftCommand);
+    }
+
+    return commands;
+}
 // --------------------------------------------------
 // Execution
 // --------------------------------------------------
@@ -85,6 +178,9 @@ function HandleCommandClick(event) {
         return;
     }
 
+    if (!CanProcessInput()) return;
+    PlayPressEffect(slot);
+
     const shortcut = slot.dataset.shortcut;
     const command = CommandUI.GetCommandByShortcut(shortcut);
 
@@ -96,9 +192,16 @@ function HandleCommandClick(event) {
 // --------------------------------------------------
 
 function HandleShortcut(event) {
+    if (event.repeat) return;
+
     const command = CommandUI.GetCommandByShortcut(event.key);
 
     if (!command) return;
+    if (command.shortcutEnabled === false) return;
+    if (!CanProcessInput()) return;
+
+    const commandElement = CommandUI.GetCommandElementByShortcut(event.key);
+    PlayPressEffect(commandElement);
 
     event.preventDefault();
 
@@ -165,12 +268,19 @@ function HandleActionClick(event) {
     if (!actionEntry || !event.currentTarget.contains(actionEntry)) {
         return;
     }
+    if (!CanProcessInput()) return;
+    
+    PlayPressEffect(actionEntry);
 
     const actionId = actionEntry.dataset.actionId;
     const commands = ActionMenus[actionId] ?? [];
 
     selectedUnitId = null;
     CommandUI.SetCommands(commands);
+    SelectionInfoUI.SetSelection({
+        type: "action",
+        id: actionId
+    });
 }
 
 function HandleInventoryClick(event) {
@@ -179,14 +289,20 @@ function HandleInventoryClick(event) {
     if (!unitEntry || !event.currentTarget.contains(unitEntry)) {
         return;
     }
+    if (!CanProcessInput()) return;
+
+    PlayPressEffect(unitEntry);
 
     const unitId = unitEntry.dataset.unitId;
 
     selectedUnitId = unitId;
 
-    const commands = CreateRecipeCommands(unitId);
-
+    const commands = CreateUnitCommands(unitId);
     CommandUI.SetCommands(commands);
+    SelectionInfoUI.SetSelection({
+        type: "unit",
+        id: unitId
+    });
 }
 
 // --------------------------------------------------
@@ -194,17 +310,18 @@ function HandleInventoryClick(event) {
 // --------------------------------------------------
 
 function Initialize() {
-    commandPanel = document.querySelector(".command-panel");
-    inventoryPanel = document.querySelector(".inventory-area");
+    mainInventory =document.querySelector(".main-inventory"); 
+    sideInventory = document.querySelector(".side-inventory");
     actionPanel = document.querySelector(".action-panel");
+    commandPanel = document.querySelector(".command-panel");
 
     messageInput = document.querySelector(".message-input");
     messageInputField = document.querySelector(".message-input-field");
 
-    commandPanel.addEventListener("click", HandleCommandClick);
-    inventoryPanel.addEventListener("click", HandleInventoryClick);
+    mainInventory.addEventListener("click", HandleInventoryClick);
+    sideInventory.addEventListener("click", HandleInventoryClick);
     actionPanel.addEventListener("click", HandleActionClick);
-
+    commandPanel.addEventListener("click", HandleCommandClick);
     messageInput.addEventListener("submit", HandleMessageInputSubmit);
 
     document.addEventListener("keydown", HandleGlobalKeydown);
