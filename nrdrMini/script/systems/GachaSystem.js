@@ -67,6 +67,66 @@ function ExecuteGacha(unitPool, settings) {
   };
 }
 
+function ExecuteUniqueGacha(settings) {
+  // 목재 소비
+  if (!RemoveResource(Resources.LUMBER, settings.lumberCost)) {
+    return {
+      success: false,
+      type: "GACHA",
+      reason: "INSUFFICIENT_RESOURCE",
+      consumed: false,
+      inventoryChanges: [],
+      resourceChanges: []
+    };
+  }
+
+  const lumberCount = GetResourceCount(Resources.LUMBER);
+  const resourceChanges = [
+    {
+      resourceId: Resources.LUMBER,
+      amount: -settings.lumberCost,
+      count: lumberCount
+    }
+  ];
+
+  // 결과 판정
+  const roll = Math.random();
+
+  let unitPool;
+
+  if (roll < settings.uniqueChance) {
+    unitPool = UnitsByGrade[Grades.UNIQUE];
+  } else if (roll < settings.uniqueChance + settings.specialUniqueChance) {
+    unitPool = UnitsByGrade[Grades.SPECIAL_UNIQUE];
+  } else {
+    return {
+      success: false,
+      type: "GACHA",
+      reason: "GACHA_FAILED",
+      gachaName: settings.gachaName,
+      consumed: true,
+      inventoryChanges: [],
+      resourceChanges
+    };
+  }
+
+  // 무작위 유닛 지급
+  const targetId = PickRandom(unitPool);
+  const inventoryChange = Inventory.AddUnit(targetId, 1);
+
+  return {
+    success: true,
+    type: "GACHA",
+    consumed: true,
+    reward: {
+      type: "unit",
+      unitId: targetId
+    },
+    inventoryChanges: [inventoryChange],
+    resourceChanges
+  };
+}
+
 // 갓챠 분기
 export function Gacha(targetId) {
   switch (targetId) {
@@ -83,10 +143,7 @@ export function Gacha(targetId) {
       );
 
     case "unique":
-      return ExecuteGacha(
-        UnitsByGrade[Grades.UNIQUE],
-        GachaSettings.unique
-      );
+      return ExecuteUniqueGacha(GachaSettings.unique);
 
     default:
       return {
