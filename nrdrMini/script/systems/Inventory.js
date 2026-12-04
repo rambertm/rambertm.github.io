@@ -1,4 +1,4 @@
-﻿import { Units } from "../data/GameData.js";
+import { Units } from "../data/GameData.js";
 
 // 내부 인벤토리 데이터
 const inventory = Object.create(null);
