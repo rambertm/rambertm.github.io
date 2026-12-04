@@ -1,4 +1,4 @@
-﻿import { Units, Grades, ShopItems, ShopItemTypes } from "../data/GameData.js";
+import { Units, Grades, ShopItems, ShopItemTypes } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
 import { GetResourceCount, RemoveResource } from "./ResourceSystem.js";
 
