@@ -1,6 +1,6 @@
-import { Grades, Units, UncraftSettings } from "../data/GameData.js";
+import { Grades, Units, UncraftSettings, Resources } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
-import { AddResource, RemoveResource, GetResourceCount, HasResource } from "./ResourceSystem.js";
+import { AddResource, RemoveResource, GetResourceCount } from "./ResourceSystem.js";
 
 function ValidateTargetId(targetId) {
   if (typeof targetId !== "string" || !Object.hasOwn(Units, targetId) || !Units[targetId].recipe) {
@@ -153,14 +153,15 @@ export function Uncraft(targetId) {
   // 2차 판정: 목재 보너스
   const bonusLumber = RollSuccess(UncraftSettings.bonusLumberChance);
   const resourceChanges = [];
+  let bonusLumberAmount = 0;
 
   if (bonusLumber) {
-    const amount = UncraftSettings.bonusLumberAmount;
+    bonusLumberAmount = UncraftSettings.bonusLumberAmount;
 
     resourceChanges.push({
       resourceId: Resources.LUMBER,
-      amount,
-      count: AddResource(Resources.LUMBER, amount)
+      amount: bonusLumberAmount,
+      count: AddResource(Resources.LUMBER, bonusLumberAmount)
     });
   }
 
@@ -170,6 +171,7 @@ export function Uncraft(targetId) {
     targetId,
     returnedMaterialId,
     bonusLumber,
+    bonusLumberAmount,
     consumed: true,
     inventoryChanges,
     resourceChanges,
