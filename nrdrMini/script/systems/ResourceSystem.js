@@ -1,4 +1,4 @@
-﻿import { Resources } from "../data/GameData.js";
+import { Resources } from "../data/GameData.js";
 
 // 내부 자원 데이터
 const resources = Object.create(null);
