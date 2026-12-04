@@ -11,24 +11,24 @@
 <body>
 
   <!-- 준비 화면 -->
-  <section id="setup-screen" hidden>
-    <h1>나루토 랜덤 디펜스 리버스</h1>
-
-    <button id="start-button">
-      게임 시작
-    </button>
+  <section id="setup-screen">
+    <div class="setup-normal-unit"></div>
+    <div class="setup-options">
+        <div class="setup-options-message"></div>
+        <button class="setup-options-button" type="button" hidden>게임 시작</button>
+    </div>
+    <div class="setup-magic-unit"></div>
   </section>
 
-
   <!-- 게임 화면 -->
-  <section id="game-screen">
+  <section id="game-screen" hidden>
 
     <div class="game-container">
 
         <!-- 상단 상태 영역 -->
         <header class="top-bar">
         <div class="game-logo">
-            NARUTO RANDOM DEFENSE
+            <a href="/">NARUTO RANDOM DEFENSE</a>
         </div>
 
         <div class="resource-panel">
@@ -51,7 +51,7 @@
 
             <div class="timer-info">
             <span>TIME</span>
-            <strong data-time>01:00</strong>
+            <strong data-time>00:00</strong>
             </div>
         </div>
         </header>
@@ -59,311 +59,113 @@
 
         <!-- 메인 게임 영역 -->
         <main class="main-layout">
-            <section class="inventory-area">
+            <section class="left-layout">
                 <section class="main-inventory">
 
-                <!-- 노말 유닛 -->
-                <section class="inventory-panel normal-magic-panel">
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="normal_naruto">
-                            <img src="./images/normal_naruto.png" class="stack-image">
-                            <img src="./images/normal_naruto.png" class="stack-image">
-                            <img src="./images/normal_naruto.png" class="stack-image">
-                            <img src="./images/normal_naruto.png" class="stack-image">
-                            <img src="./images/normal_naruto.png" class="stack-image">
-                            <span class="stack-count"></span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="normal_sakura">
-                            <img src="./images/normal_sakura.png" class="stack-image">
-                            <img src="./images/normal_sakura.png" class="stack-image">
-                            <img src="./images/normal_sakura.png" class="stack-image">
-                            <img src="./images/normal_sakura.png" class="stack-image">
-                            <img src="./images/normal_sakura.png" class="stack-image">
-                            <span class="stack-count"></span>
-                        </div>
-                    </div>
-                        
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="normal_temari">
-                            <img src="./images/normal_temari.png" class="stack-image">
-                            <img src="./images/normal_temari.png" class="stack-image">
-                            <img src="./images/normal_temari.png" class="stack-image">
-                            <img src="./images/normal_temari.png" class="stack-image">
-                            <img src="./images/normal_temari.png" class="stack-image">
-                            <span class="stack-count"></span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="normal_sasuke">
-                            <img src="./images/normal_sasuke.png" class="stack-image">
-                            <img src="./images/normal_sasuke.png" class="stack-image">
-                            <img src="./images/normal_sasuke.png" class="stack-image">
-                            <img src="./images/normal_sasuke.png" class="stack-image">
-                            <img src="./images/normal_sasuke.png" class="stack-image">
-                            <span class="stack-count"></span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="normal_kabuto">
-                            <img src="./images/normal_kabuto.png" class="stack-image">
-                            <img src="./images/normal_kabuto.png" class="stack-image">
-                            <img src="./images/normal_kabuto.png" class="stack-image">
-                            <img src="./images/normal_kabuto.png" class="stack-image">
-                            <img src="./images/normal_kabuto.png" class="stack-image">
-                            <span class="stack-count"></span>
-                        </div>
-                    </div>
+                    <!-- 노말 유닛 -->
+                    <section class="inventory-panel normal-panel"></section>
 
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="normal_yamato">
-                            <img src="./images/normal_yamato.png" class="stack-image">
-                            <img src="./images/normal_yamato.png" class="stack-image">
-                            <img src="./images/normal_yamato.png" class="stack-image">
-                            <img src="./images/normal_yamato.png" class="stack-image">
-                            <img src="./images/normal_yamato.png" class="stack-image">
-                            <span class="stack-count"></span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="normal_sai">
-                            <img src="./images/normal_sai.png" class="stack-image">
-                            <img src="./images/normal_sai.png" class="stack-image">
-                            <img src="./images/normal_sai.png" class="stack-image">
-                            <img src="./images/normal_sai.png" class="stack-image">
-                            <img src="./images/normal_sai.png" class="stack-image">
-                            <span class="stack-count"></span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="normal_anbu">
-                            <img src="./images/normal_anbu.png" class="stack-image">
-                            <img src="./images/normal_anbu.png" class="stack-image">
-                            <img src="./images/normal_anbu.png" class="stack-image">
-                            <img src="./images/normal_anbu.png" class="stack-image">
-                            <img src="./images/normal_anbu.png" class="stack-image">
-                            <span class="stack-count"></span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="normal_karin">
-                            <img src="./images/normal_karin.png" class="stack-image">
-                            <img src="./images/normal_karin.png" class="stack-image">
-                            <img src="./images/normal_karin.png" class="stack-image">
-                            <img src="./images/normal_karin.png" class="stack-image">
-                            <img src="./images/normal_karin.png" class="stack-image">
-                            <span class="stack-count"></span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="normal_sasori">
-                            <img src="./images/normal_sasori.png" class="stack-image">
-                            <img src="./images/normal_sasori.png" class="stack-image">
-                            <img src="./images/normal_sasori.png" class="stack-image">
-                            <img src="./images/normal_sasori.png" class="stack-image">
-                            <img src="./images/normal_sasori.png" class="stack-image">
-                            <span class="stack-count"></span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 유니크 / 레어 /스카 / 스토 유닛 -->
-                <section class="middle-grade-panel">
-                    <section class="unique-panel"></section>
-                    <section class="rare-ska-sto-panel">
-                        <section class="rare-panel"></section>
-                        <section class="ska-sto-panel">
-                            <div class="unit-slot">
-                                <div class="unit-entry fixed-unit" data-unit-id="special_kabuto">
-                                    <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
-                                    <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
-                                    <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
-                                    <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
-                                    <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
-                                    <span class="stack-count"></span>
+                    <!-- 유니크 / 레어 /스카 / 스토 유닛 -->
+                    <section class="middle-grade-panel">
+                        <section class="unique-panel"></section>
+                        <section class="rare-ska-sto-panel">
+                            <section class="rare-panel"></section>
+                            <section class="ska-sto-panel">
+                                <div class="unit-slot">
+                                    <div class="unit-entry fixed-unit" data-unit-id="special_kabuto">
+                                        <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
+                                        <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
+                                        <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
+                                        <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
+                                        <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
+                                        <span class="stack-count"></span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="unit-slot">
-                                <div class="unit-entry fixed-unit" data-unit-id="special_tobi">
-                                    <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
-                                    <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
-                                    <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
-                                    <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
-                                    <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
-                                    <span class="stack-count"></span>
+                                <div class="unit-slot">
+                                    <div class="unit-entry fixed-unit" data-unit-id="special_tobi">
+                                        <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
+                                        <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
+                                        <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
+                                        <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
+                                        <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
+                                        <span class="stack-count"></span>
+                                    </div>
                                 </div>
-                            </div>
+                            </section>
                         </section>
-                    </section>
-                    <div class="message-overlay"></div>
-                </section>
-
-                <!-- 히든 / 전설 유닛 -->
-                <section class="upper-grade-panel">
-                    <section class="hidden-panel">
+                        <div class="message-overlay"></div>
                     </section>
 
-                    <section class="legend-panel">
+                    <!-- 히든 / 전설 유닛 -->
+                    <section class="upper-grade-panel">
+                        <section class="hidden-panel"></section>
+                        <section class="legend-panel"></section>
+                    </section>
+
+                    <!-- 매직 유닛 -->
+                    <section class="inventory-panel magic-panel"></section>
+
+                </section>
+                <section class="left-bottom">
+                    <section class="message-area">
+                        <div class="message-log">
+                            <!-- 메시지가 여기에 추가됨 -->
+                        </div>
+
+                        <form class="message-input">
+                            <input
+                                type="text"
+                                class="message-input-field"
+                                placeholder=""
+                                autocomplete="off"
+                            />
+
+                            <button type="submit" class="message-input-button">
+                                입력
+                            </button>
+                        </form>
+                    </section>
+
+                    <section class="action-panel">
+                        <div class="action-entry" data-action-id="podkun">
+                            <img src="./images/podkun.png" alt="팟쿤">
+                            <span class="resource-count stack-count-left-bottom">0</span>
+                        </div>
+                        <div class="action-entry" data-action-id="gacha">
+                            <img src="./images/ninjahouse.png" alt="뽑기">
+                        </div>
+
                     </section>
                 </section>
-
-                <!-- 매직 유닛 -->
-                <section class="inventory-panel normal-magic-panel">
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="magic_choji">
-                            <img src="./images/magic_choji.png" class="stack-image">
-                            <img src="./images/magic_choji.png" class="stack-image">
-                            <img src="./images/magic_choji.png" class="stack-image">
-                            <img src="./images/magic_choji.png" class="stack-image">
-                            <img src="./images/magic_choji.png" class="stack-image">
-                            <span class="stack-count">6</span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="magic_kiba">
-                            <img src="./images/magic_kiba.png" class="stack-image">
-                            <img src="./images/magic_kiba.png" class="stack-image">
-                            <img src="./images/magic_kiba.png" class="stack-image">
-                            <img src="./images/magic_kiba.png" class="stack-image">
-                            <img src="./images/magic_kiba.png" class="stack-image">
-                            <span class="stack-count">6</span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="magic_shikamaru">
-                            <img src="./images/magic_shikamaru.png" class="stack-image">
-                            <img src="./images/magic_shikamaru.png" class="stack-image">
-                            <img src="./images/magic_shikamaru.png" class="stack-image">
-                            <img src="./images/magic_shikamaru.png" class="stack-image">
-                            <img src="./images/magic_shikamaru.png" class="stack-image">
-                            <span class="stack-count">6</span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="magic_sasuke">
-                            <img src="./images/magic_sasuke.png" class="stack-image">
-                            <img src="./images/magic_sasuke.png" class="stack-image">
-                            <img src="./images/magic_sasuke.png" class="stack-image">
-                            <img src="./images/magic_sasuke.png" class="stack-image">
-                            <img src="./images/magic_sasuke.png" class="stack-image">
-                            <span class="stack-count">6</span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="magic_zetsu">
-                            <img src="./images/magic_zetsu.png" class="stack-image">
-                            <img src="./images/magic_zetsu.png" class="stack-image">
-                            <img src="./images/magic_zetsu.png" class="stack-image">
-                            <img src="./images/magic_zetsu.png" class="stack-image">
-                            <img src="./images/magic_zetsu.png" class="stack-image">
-                            <span class="stack-count">6</span>
-                        </div>
-                    </div>
-
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="magic_jiraiya">
-                            <img src="./images/magic_jiraiya.png" class="stack-image">
-                            <img src="./images/magic_jiraiya.png" class="stack-image">
-                            <img src="./images/magic_jiraiya.png" class="stack-image">
-                            <img src="./images/magic_jiraiya.png" class="stack-image">
-                            <img src="./images/magic_jiraiya.png" class="stack-image">
-                            <span class="stack-count">6</span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="magic_tsunade">
-                            <img src="./images/magic_tsunade.png" class="stack-image">
-                            <img src="./images/magic_tsunade.png" class="stack-image">
-                            <img src="./images/magic_tsunade.png" class="stack-image">
-                            <img src="./images/magic_tsunade.png" class="stack-image">
-                            <img src="./images/magic_tsunade.png" class="stack-image">
-                            <span class="stack-count">6</span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="magic_kankuro">
-                            <img src="./images/magic_kankuro.png" class="stack-image">
-                            <img src="./images/magic_kankuro.png" class="stack-image">
-                            <img src="./images/magic_kankuro.png" class="stack-image">
-                            <img src="./images/magic_kankuro.png" class="stack-image">
-                            <img src="./images/magic_kankuro.png" class="stack-image">
-                            <span class="stack-count">6</span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="magic_juugo">
-                            <img src="./images/magic_juugo.png" class="stack-image">
-                            <img src="./images/magic_juugo.png" class="stack-image">
-                            <img src="./images/magic_juugo.png" class="stack-image">
-                            <img src="./images/magic_juugo.png" class="stack-image">
-                            <img src="./images/magic_juugo.png" class="stack-image">
-                            <span class="stack-count">6</span>
-                        </div>
-                    </div>
-                    <div class="unit-slot">
-                        <div class="unit-entry fixed-unit" data-unit-id="magic_orochimaru">
-                            <img src="./images/magic_orochimaru.png" class="stack-image">
-                            <img src="./images/magic_orochimaru.png" class="stack-image">
-                            <img src="./images/magic_orochimaru.png" class="stack-image">
-                            <img src="./images/magic_orochimaru.png" class="stack-image">
-                            <img src="./images/magic_orochimaru.png" class="stack-image">
-                            <span class="stack-count">6</span>
-                        </div>
-                    </div>
-                </section>
-
-                </section>
-
-                <!-- 오른쪽 인벤토리 영역 -->
-                <aside class="right-inventory">
-
+            </section>
+            <section class="right-layout">
+                <section class="side-inventory">
                     <section class="inventory-panel material-panel">
                         <div class="etc-panel"></div>
                         <div class="ninja-panel"></div>
                         <div class="special_material-panel"></div>
                         <div class="infinity_material-panel"></div>
                         <div class="immortal_material-panel"></div>
+                        <div class="special_material-panel"></div>
                     </section>
-
                     <section class="inventory-panel high-grade-panel">
+                        <div class="misu-panel"></div>
+                        <div class="limit-panel"></div>
+                        <div class="special-panel"></div>
+                        <div class="elite-panel"></div>
+                        <div class="epic-panel"></div>
+                        <div class="infinity-panel"></div>
+                        <div class="immortal-panel"></div>
                     </section>
-
-                </aside>
-            </section>
-
-            <section class="bottom-bar">
-                <section class="message-area">
-                    <div class="message-log">
-                        <!-- 메시지가 여기에 추가됨 -->
-                    </div>
-
-                    <form class="message-input">
-                        <input
-                            type="text"
-                            class="message-input-field"
-                            placeholder=""
-                            autocomplete="off"
-                        />
-
-                        <button type="submit" class="message-input-button">
-                            입력
-                        </button>
-                    </form>
                 </section>
-
-                <section class="action-panel">
-                    <div class="action-entry" data-action-id="podkun">
-                        <img src="./images/podkun.png" alt="팟쿤">
-                        <span class="resource-count stack-count-left-bottom">0</span>
-                    </div>
-                    <div class="action-entry" data-action-id="gacha">
-                        <img src="./images/ninjahouse.png" alt="뽑기">
-                    </div>
-
+                <section class="selection-info">
+                    <div class="selection-info-content"></div>
                 </section>
-
                 <section class="command-panel">
+                    <div class="command-slot"><img class="command-icon" hidden></div>
+                    <div class="command-slot"><img class="command-icon" hidden></div>
+                    <div class="command-slot"><img class="command-icon" hidden></div>
+                    <div class="command-slot"><img class="command-icon" hidden></div>
                     <div class="command-slot"><img class="command-icon" hidden></div>
                     <div class="command-slot"><img class="command-icon" hidden></div>
                     <div class="command-slot"><img class="command-icon" hidden></div>
@@ -399,6 +201,11 @@
         </main>
     </div>
   </section>
+
+  <div id="dialogue-layer" hidden>
+    <div class="dialogue-backdrop"></div>
+    <div class="dialogue-container"></div>
+  </div>
 
   <script type="module" src="./script/main.js"></script>
 
