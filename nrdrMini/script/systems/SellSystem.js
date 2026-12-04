@@ -1,4 +1,4 @@
-﻿import { Units, SellSettings, Resources } from "../data/GameData.js";
+import { Units, SellSettings, Resources } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
 import { AddResource } from "./ResourceSystem.js";
 
@@ -24,9 +24,11 @@ export function Sell(unitId) {
   if (!settings) {
     return {
       success: false,
+      type: "SELL",
       reason: "NOT_SELLABLE",
       consumed: false,
-      inventoryChanges: []
+      inventoryChanges: [],
+      resourceChanges: []
     };
   }
 
@@ -36,20 +38,28 @@ export function Sell(unitId) {
   if (!consumedUnit) {
     return {
       success: false,
+      type: "SELL",
       reason: "INSUFFICIENT_TARGET",
       consumed: false,
-      inventoryChanges: []
+      inventoryChanges: [],
+      resourceChanges: []
     };
   }
 
   const rewards = [];
   const inventoryChanges = [consumedUnit];
-
+  const resourceChanges = [];
+  
   // 4. 1차 판정: 판매 성공 여부
   if (RollSuccess(settings.successChance)) {
     // 팟쿤 지급
-    AddResource(Resources.PODKUN, settings.podkunAmount);
-
+    
+    resourceChanges.push({
+      resourceId: Resources.PODKUN,
+      amount: settings.podkunAmount,
+      count: AddResource(Resources.PODKUN, settings.podkunAmount)
+    });
+    
     rewards.push({
       type: "resource",
       resourceId: Resources.PODKUN,
@@ -58,7 +68,11 @@ export function Sell(unitId) {
 
     // 5. 2차 판정: 목재 보너스
     if (RollSuccess(settings.bonusLumberChance)) {
-      AddResource(Resources.LUMBER, settings.bonusLumberAmount);
+      resourceChanges.push({
+        resourceId: Resources.LUMBER,
+        amount: settings.bonusLumberAmount,
+        count: AddResource(Resources.LUMBER, settings.bonusLumberAmount)
+      });
 
       rewards.push({
         type: "resource",
@@ -69,9 +83,12 @@ export function Sell(unitId) {
 
     return {
       success: true,
+      type: "SELL",
       consumed: true,
+      consumedUnitId: unitId,
       rewards,
-      inventoryChanges
+      inventoryChanges,
+      resourceChanges
     };
   }
 
@@ -94,9 +111,12 @@ export function Sell(unitId) {
 
   return {
     success: false,
+    type: "SELL",
     reason: "SELL_FAILED",
     consumed: true,
+    consumedUnitId: unitId,
     rewards,
-    inventoryChanges
+    inventoryChanges,
+    resourceChanges
   };
 }
