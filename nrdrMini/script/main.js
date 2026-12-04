@@ -1,14 +1,43 @@
-﻿import InputController from "./ui/InputController.js";
+import InputController from "./ui/InputController.js";
 import InventoryUI from "./ui/InventoryUI.js";
 import CommandUI from "./ui/CommandUI.js";
 import ResourceUI from "./ui/ResourceUI.js";
 import TooltipUI from "./ui/TooltipUI.js";
-import { StartGame } from "./systems/GameFlowSystem.js";
+import DialogueUI from "./ui/DialogueUI.js";
+import SetupUI from "./ui/SetupUI.js";
+import GameFlowSystem from "./systems/GameFlowSystem.js";
+import AudioManager from "./ui/AudioManager.js";
+import AssetLoader from "./ui/AssetLoader.js";
+import SelectionInfoUI from "./ui/SelectionInfoUI.js";
 
-InputController.Initialize();
-InventoryUI.Initialize();
-CommandUI.Initialize();
-ResourceUI.Initialize();
-TooltipUI.Initialize();
+function InitializeGame(unitOrders) {
+    // 화면 전환
+    document.querySelector("#setup-screen").hidden = true;
+    document.querySelector("#game-screen").hidden = false;
 
-StartGame();
+    // UI 초기화
+    InventoryUI.Initialize();
+    InventoryUI.SetUnitOrders(unitOrders);
+    InventoryUI.Initialize();
+    CommandUI.Initialize();
+    ResourceUI.Initialize();
+    TooltipUI.Initialize();
+    DialogueUI.Initialize();
+    SelectionInfoUI.Initialize();
+    InputController.Initialize();
+
+    // 게임 시작
+    GameFlowSystem.StartGame();
+}
+
+async function Main() {
+    SetupUI.Initialize(InitializeGame);
+    await Promise.all([
+        AssetLoader.PreloadImages(),
+        AudioManager.PreloadAudio()
+    ]);
+
+    SetupUI.ShowStartButton();
+}
+
+document.addEventListener("DOMContentLoaded", Main);
