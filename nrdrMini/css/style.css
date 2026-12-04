@@ -25,7 +25,7 @@
 body {
   margin: 0;
   min-width: 320px;
-  min-height: 100vh;
+  height: 920px;
   background: #101216;
   color: var(--text);
   font-family: Arial, "Malgun Gothic", sans-serif;
@@ -38,17 +38,76 @@ button {
   cursor: pointer;
 }
 
-.game-container {
-  position: relative;
-  width: var(--game-width);
-  height: var(--game-height);
-  margin: 0 auto;
-  padding: 12px;
-  background: var(--bg);
+a {
+  color: #dfdfdf; /* 기본 글자색 */
+  text-decoration: none; /* 밑줄 제거 */
+  transition: color 0.2s ease; /* 부드러운 색상 전환 */
+}
+
+a:hover {
+  color: #0066ff; /* 마우스 올렸을 때 포인트 색상 */
 }
 
 [hidden] {
     display: none !important;
+}
+
+/* --------------------------------
+   Setup Screen
+-------------------------------- */
+
+#setup-screen {
+  display: grid;
+  grid-template-rows: 1fr 3fr 1fr;
+  gap: 10px;
+
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+
+.setup-normal-unit,
+.setup-magic-unit {
+  display: grid;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 0;
+  place-items: center;
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+
+}
+
+.setup-options {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.setup-options-message {
+  font-size: 1.4rem;
+}
+
+.setup-options-button {
+  width: 100px;
+  height: 50px;
+  font-size: 1.2rem;
+  color: #ffffff;
+  background: #394b68;
+}
+.setup-options-button:hover {
+  background: #4b6082;
+}
+
+.setup-unit-image {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  cursor: grab;
 }
 
 /* --------------------------------
@@ -129,21 +188,30 @@ button {
    Main Layout
 -------------------------------- */
 
+.game-container {
+  position: relative;
+  width: var(--game-width);
+  height: var(--game-height);
+  margin: 0 auto;
+  padding: 12px;
+  background: var(--bg);
+}
+
 .main-layout {
   display: grid;
-  grid-template-rows: 650px 1fr;
+  grid-template-columns: 900px 1fr;
   gap: 12px;
   margin-top: 5px;
   height: 840px;
 }
 
 /* --------------------------------
-   Inventory Area
+   Left layout
 -------------------------------- */
 
-.inventory-area {
+.left-layout {
   display: grid;
-  grid-template-columns: 900px 1fr;
+  grid-template-rows: 650px minmax(0, 1fr);
   gap: 12px;
   min-height: 0;
   min-width: 0;
@@ -165,7 +233,8 @@ button {
   background: var(--panel);
 }
 
-.normal-magic-panel {
+.normal-panel,
+.magic-panel {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -180,14 +249,10 @@ button {
 
 .unit-entry {
   position: relative;
-  display: none;
+  display: flex;
   align-items: center;
   width: fit-content;
   cursor: pointer;
-}
-
-.unit-entry.active {
-  display: flex;
 }
 
 .stack-image,
@@ -250,11 +315,6 @@ button {
 .ska-panel,
 .sto-panel {
   position: relative;
-  display: none;
-}
-
-.ska-panel.active,
-.sto-panel.active {
   display: flex;
 }
 
@@ -307,26 +367,11 @@ button {
     animation: message-fade-out 6s forwards;
 }
 
-/* --------------------------------
-   Right Inventory
--------------------------------- */
-
-.right-inventory {
+.left-bottom {
   display: grid;
-  grid-template-rows: 0.7fr 1.5fr;
+  grid-template-columns: 500px 1fr;
   gap: 12px;
-  min-width: 0;
   min-height: 0;
-}
-
-/* --------------------------------
-   Control area
--------------------------------- */
-
-.bottom-bar {
-  display: grid;
-  grid-template-columns: 345px 1fr 345px;
-  gap: 12px;
 }
 
 .message-area {
@@ -350,6 +395,24 @@ button {
   background: #111319;
   border: 1px solid #292d36;
   border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.message-log::-webkit-scrollbar {
+  width: 6px;
+}
+
+.message-log::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.message-log::-webkit-scrollbar-thumb {
+  background-color: #454b58;
+  border-radius: 3px;
+}
+
+.message-log::-webkit-scrollbar-thumb:hover {
+  background-color: #626b7b;
 }
 
 .message-input {
@@ -467,11 +530,44 @@ button {
   font-weight: bold;
 }
 
+/* --------------------------------
+   Right layout
+-------------------------------- */
+
+.right-layout {
+  display: grid;
+  grid-template-rows: 1fr 50px 265px;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.side-inventory {
+  display: grid;
+  grid-template-rows: 150px 1fr;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.selection-info {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border: 1px solid var(--panel-border);
+  background: rgba(12, 15, 20, 0.88);
+  border-radius: 3px;
+}
+
+.selection-info-content {
+  white-space: nowrap;
+}
+
 .command-panel {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: 10px;
   padding: 12px;
   border: 1px solid var(--panel-border);
@@ -561,6 +657,93 @@ button {
     gap: 2px;
 }
 
+/* --------------------------------
+   Dialogue
+-------------------------------- */
+
+#dialogue-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dialogue-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.dialogue-container {
+    position: relative;
+    z-index: 1;
+
+    width: min(400px, calc(100% - 32px));
+}
+
+.dialogue-content {
+    padding: 20px;
+    background: #171b23;
+    border: 1px solid #454b58;
+    border-radius: 6px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.dialogue-title {
+    margin: 0 0 14px;
+    color: #e2e6ed;
+    font-size: 1.1rem;
+}
+
+.dialogue-message {
+    margin: 0;
+    color: #b7bfcc;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.dialogue-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.dialogue-button {
+    min-width: 80px;
+    padding: 8px 14px;
+    border: 1px solid #454b58;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.confirm-button {
+    color: #ffffff;
+    background: #394b68;
+}
+
+.confirm-button:hover {
+    background: #4b6082;
+}
+
+.cancel-button {
+    color: #c4cad4;
+    background: #292d36;
+}
+
+.cancel-button:hover {
+    background: #383e49;
+}
+
+.button-press {
+    animation: button-press 150ms ease-out;
+}
+
 @keyframes message-fade-out {
     0%, 50% {
         opacity: 1;
@@ -568,5 +751,17 @@ button {
 
     100% {
         opacity: 0;
+    }
+}
+
+@keyframes button-press {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
     }
 }
