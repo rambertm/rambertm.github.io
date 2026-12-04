@@ -209,7 +209,7 @@ export const PodkunExchangeSettings = {
   },
 
   basicChakra: {
-    targetId: "etc_chakra_1",
+    targetId: "etc_chakra_basic",
     successChance: 0.9
   },
 
@@ -236,7 +236,8 @@ export const GachaSettings = {
   unique: {
     gachaName: "고급 도박",
     lumberCost: 4,
-    successChance: 0.75
+    uniqueChance: 0.6,
+    specialUniqueChance: 0.15
   }
 };
 
@@ -247,22 +248,30 @@ export const SellSettings = {
     bonusLumberChance: 0.1,
     bonusLumberAmount: 1
   },
-
   [Grades.MAGIC]: {
     successChance: 0.7,
     podkunAmount: 1,
     bonusLumberChance: 0.1,
     bonusLumberAmount: 1
   },
-
   [Grades.RARE]: {
     successChance: 0.65,
     podkunAmount: 2,
     bonusLumberChance: 0.1,
     bonusLumberAmount: 2
   },
-
   [Grades.UNIQUE]: {
+    successChance: 0.65,
+    podkunAmount: 3,
+    bonusLumberChance: 0.1,
+    bonusLumberAmount: 4,
+
+    failureReward: {
+      unitId: "special_kabuto",
+      chance: 0.1
+    }
+  },
+  [Grades.SPECIAL_UNIQUE]: {
     successChance: 0.65,
     podkunAmount: 3,
     bonusLumberChance: 0.1,
@@ -275,31 +284,91 @@ export const SellSettings = {
   }
 };
 
-export const StageSettings = {
-  1: {
-    duration: 60,
+export const StageSettings = [
+    {
+        id: 1,
+        duration: 90,
+        bgm: "STAGE_1",
 
-    clearCondition: {
-      any: [
-        {
-          minGrade: Grades.UNIQUE,
-          requiredCount: 2
+        initialRewards: {
+            units: [
+                {
+                    type: "random",
+                    grade: Grades.UNIQUE,
+                    amount: 1,
+                    reason: "카카시 방울뺏기 보상"
+                },
+                {
+                    type: "random",
+                    grade: Grades.UNIQUE,
+                    amount: 1,
+                    reason: "솔로플레이 보상"
+                }
+            ],
+            resources: {
+                [Resources.PODKUN]: 49,
+                [Resources.LUMBER]: 15,
+                [Resources.GOLD]: 100
+            }
         },
-        {
-          minGrade: Grades.HIDDEN,
-          requiredCount: 1
-        }
-      ]
-    },
 
-    bonusReward: {
-      minGrade: Grades.HIDDEN,
-      requiredCount: 1,
-      resourceId: Resources.LUMBER,
-      amount: 1
+        startMessage: {
+            intro: "게임이 시작되었습니다.",
+            objective: "주어진 시간 내에 히든 등급 이상 유닛을 조합해야 합니다."
+        },
+
+        clearCondition: {
+            any: [
+                {
+                    minGrade: Grades.HIDDEN,
+                    requiredCount: 1
+                }
+            ]
+        },
+
+        bonusReward: {
+            minGrade: Grades.HIDDEN,
+            requiredCount: 1,
+            resources: [
+                {
+                    resourceId: Resources.LUMBER,
+                    amount: 1
+                }
+            ],
+        }
+    },
+    {
+        id: 2,
+        duration: 120,
+        bgm: "STAGE_2",
+
+        initialRewards: {
+            resources: {
+                [Resources.PODKUN]: 38,
+                [Resources.LUMBER]: 10,
+                [Resources.GOLD]: 100
+            }
+        },
+
+        startMessage: {
+            intro: "[스테이지 2] 15라운드 무동 보스가 출현하였습니다.",
+            objective: "주어진 시간 내에 전설 2개 또는 엘리트 이상 유닛을 조합해야 합니다."
+        },
+
+        clearCondition: {
+            any: [
+                {
+                    minGrade: Grades.LEGEND,
+                    requiredCount: 2
+                },
+                {
+                    minGrade: Grades.ELITE,
+                    requiredCount: 1
+                }
+            ]
+        },
     }
-  }
-};
+];
 
 export const TextCommandTargets = {
     "6꼬리 조합": "hidden_sixtails",
@@ -1769,7 +1838,7 @@ export const Units = {
         }
     },
     hidden_danzo: {
-        name: "시무리 단조",
+        name: "시무라 단조",
         grade: Grades.HIDDEN,
         recipe: {
             unique_kakashi: 1,
@@ -4094,7 +4163,14 @@ export const ActionMenus = {
             label: "노말 교환",
             shortcutEnabled: false,
             tooltipName: "노말 교환",
-            tooltipDescription: "팟쿤을 무작위 노말 유닛으로 교환합니다."
+            tooltipDescription: [
+                [
+                    {
+                        text: "팟쿤을 무작위 노말 유닛으로 교환합니다.",
+                        color: "white"
+                    }
+                ]
+            ]
         },
         {
             action: "exchange",
@@ -4105,7 +4181,14 @@ export const ActionMenus = {
             label: "매직 교환",
             shortcutEnabled: false,
             tooltipName: "매직 교환",
-            tooltipDescription: "팟쿤을 무작위 매직 유닛으로 교환합니다."
+            tooltipDescription: [
+                [
+                    {
+                        text: "팟쿤을 무작위 매직 유닛으로 교환합니다.",
+                        color: "white"
+                    }
+                ]
+            ]
         },
         {
             action: "exchange",
@@ -4116,7 +4199,14 @@ export const ActionMenus = {
             label: "노말 교환 x12",
             shortcutEnabled: false,
             tooltipName: "노말 교환(x12)",
-            tooltipDescription: "팟쿤 12마리를 무작위 노말 유닛으로 교환합니다."
+            tooltipDescription: [
+                [
+                    {
+                        text: "팟쿤 12마리를 무작위 노말 유닛으로 교환합니다.",
+                        color: "white"
+                    }
+                ]
+            ]
         },
         {
             action: "exchange",
@@ -4127,7 +4217,14 @@ export const ActionMenus = {
             label: "매직 교환 x12",
             shortcutEnabled: false,
             tooltipName: "매직 교환(x12)",
-            tooltipDescription: "팟쿤 12마리를 무작위 매직 유닛으로 교환합니다."
+            tooltipDescription: [
+                [
+                    {
+                        text: "팟쿤 12마리를 무작위 매직 유닛으로 교환합니다.",
+                        color: "white"
+                    }
+                ]
+            ]
         },
         {
             action: "exchange",
@@ -4138,7 +4235,14 @@ export const ActionMenus = {
             label: "노말/매직 반반 교환",
             shortcutEnabled: false,
             tooltipName: "노말/매직 반반 교환",
-            tooltipDescription: "전체 팟쿤을 노말과 매직 유닛 반반으로 교환합니다."
+            tooltipDescription: [
+                [
+                    {
+                        text: "전체 팟쿤을 노말과 매직 유닛 반반으로 교환합니다.",
+                        color: "white"
+                    }
+                ]
+            ]
         },
         {
             action: "exchange",
@@ -4148,7 +4252,14 @@ export const ActionMenus = {
             label: "기본 차크라",
             shortcutEnabled: false,
             tooltipName: "기본 차크라 교환",
-            tooltipDescription: "팟쿤을 기본 차크라로 교환합니다."
+            tooltipDescription: [
+                [
+                    {
+                        text: "팟쿤을 기본 차크라로 교환합니다.",
+                        color: "white"
+                    }
+                ]
+            ]
         },
         {
             action: "exchange",
@@ -4158,7 +4269,14 @@ export const ActionMenus = {
             label: "목재 교환",
             shortcutEnabled: false,
             tooltipName: "목재 교환",
-            tooltipDescription: "팟쿤을 목재로 교환합니다."
+            tooltipDescription: [
+                [
+                    {
+                        text: "팟쿤을 목재로 교환합니다.",
+                        color: "white"
+                    }
+                ]
+            ]
         }
     ],
 
@@ -4169,8 +4287,15 @@ export const ActionMenus = {
             shortcut: "q",
             icon: "./images/gacha_normalmagic.png",
             label: "노말/매직 뽑기",
-            tooltipName: "노말/매직 뽑기(Q)",
-            tooltipDescription: "무작위 노말 또는 매직 유닛을 뽑습니다."
+            tooltipName: "노말/매직 뽑기",
+            tooltipDescription: [
+                [
+                    {
+                        text: "무작위 노말 또는 매직 유닛을 뽑습니다.",
+                        color: "white"
+                    }
+                ]
+            ]
         },
         {
             action: "gacha",
@@ -4178,8 +4303,15 @@ export const ActionMenus = {
             shortcut: "w",
             icon: "./images/gacha_rare.png",
             label: "레어 뽑기",
-            tooltipName: "레어 교환(W)",
-            tooltipDescription: "무작위 레어 유닛을 뽑습니다."
+            tooltipName: "레어 교환",
+            tooltipDescription: [
+                [
+                    {
+                        text: "무작위 레어 유닛을 뽑습니다.",
+                        color: "white"
+                    }
+                ]
+            ]
         },
         {
             action: "gacha",
@@ -4187,10 +4319,84 @@ export const ActionMenus = {
             shortcut: "e",
             icon: "./images/gacha_unique.png",
             label: "유니크 뽑기",
-            tooltipName: "유니크 교환(E)",
-            tooltipDescription: "무작위 유니크 유닛을 뽑습니다."
+            tooltipName: "유니크 교환",
+            tooltipDescription: [
+                [
+                    {
+                        text: "무작위 유니크 유닛을 뽑습니다.",
+                        color: "white"
+                    }
+                ]
+            ]
         }
     ]
+};
+
+export const CommandMenus = {
+    sell: {
+        icon: "./images/UI_sell.png",
+        label: "판매",
+        tooltipName: {
+            normalMagic: "유닛 판매 노말/매직",
+            unique: "유닛 판매 유니크"
+        },
+        tooltipDescription: {
+            normalMagic: [
+                [
+                    { text: "유닛을 판매합니다.", color: "#FFFF00" }
+                ],
+                [
+                    { text: "70% 확률로 성공!", color: "#FF0000" }
+                ],
+                [
+                    { text: "성공시 팟쿤 1개 획득", color: "#FF0000" }
+                ],
+                [
+                    { text: "성공시 10%의 확률로 나무 1 획득", color: "#FF0000" }
+                ]
+            ],
+            unique: [
+                [
+                    { text: "유닛을 판매합니다.", color: "#FFFF00" }
+                ],
+                [
+                    { text: "65% 확률로 성공!", color: "#FF0000" }
+                ],
+                [
+                    { text: "성공시 팟쿤 3개 획득", color: "#FF0000" }
+                ],
+                [
+                    { text: "성공시 10%의 확률로 나무 4 획득", color: "#FF0000" }
+                ],
+                [
+                    { text: "실패시 10%의 확률로 ", color: "#FF0000" },
+                    { text: "[스페셜] ", color: "#FFFF00" },
+                    { text: "카부토 ", color: "#FF80FF" },
+                    { text: "획득", color: "#FF0000" },
+                ]
+            ]
+        }
+    },
+
+    uncraft: {
+        icon: "./images/UI_uncraft.png",
+        label: "해체",
+        tooltipName: "유닛 해체",
+        tooltipDescription: [
+            [
+                { text: "유닛을 해체합니다.", color: "#FFFF00" }
+            ],
+            [
+                { text: "55% 확률로 성공!", color: "#FF0000" }
+            ],
+            [
+                { text: "성공시 해당 매직 조합재료 노말 1개 획득", color: "#FF0000" }
+            ],
+            [
+                { text: "성공시 10%의 확률로 나무 1 획득", color: "#FF0000" }
+            ]
+        ]
+    }
 };
 
 // ========================================
