@@ -1,4 +1,4 @@
-﻿import { Units, GradeNames, GradeColors } from "../data/GameData.js";
+import { Units, GradeNames, GradeColors } from "../data/GameData.js";
 
 let tooltip = null;
 
@@ -110,9 +110,37 @@ function ShowUnitTooltip(targetId, shortcut) {
     tooltip.hidden = false;
 }
 
-function ShowGeneralTooltip(name, description) {
+function ShowGeneralTooltip(command) {
+    const name = command.tooltipName;
+    const description = command.tooltipDescription;
+
     generalTitle.textContent = name ?? "";
-    generalDescription.textContent = description ?? "";
+    let extra = null;
+    if (command.shortcutEnabled !== false) {
+        extra = document.createElement("span");
+        extra.className = "tooltip-unit-extra";
+        extra.textContent = ` (${command.shortcut.toUpperCase()})`;
+    }
+    if (extra) {
+        generalTitle.append(extra);
+    }
+
+    generalDescription.replaceChildren();
+
+    for (const line of description ?? []) {
+        const lineElement = document.createElement("div");
+
+        for (const segment of line) {
+            const span = document.createElement("span");
+
+            span.textContent = segment.text;
+            span.style.color = segment.color ?? "white";
+
+            lineElement.appendChild(span);
+        }
+
+        generalDescription.appendChild(lineElement);
+    }
 
     unitTooltip.hidden = true;
     generalTooltip.hidden = false;
@@ -125,10 +153,7 @@ function Show(command) {
         return;
     }
 
-    ShowGeneralTooltip(
-        command.tooltipName,
-        command.tooltipDescription
-    );
+    ShowGeneralTooltip(command);
 }
 
 function Hide() {
