@@ -5,11 +5,16 @@ let currentCommands = new Map();
 
 const COMMAND_SHORTCUTS = [
     "q", "w", "e", "r",
+    "u", "f", "d", "g", 
     "z", "x", "c", "v"
 ];
 
 function GetCommandByShortcut(shortcut) {
     return currentCommands.get(shortcut) ?? null;
+}
+
+function GetCommandElementByShortcut(shortcut) {
+    return commandSlots.get(shortcut)?.root ?? null;
 }
 
 function RenderCommands() {
@@ -43,6 +48,7 @@ function Clear() {
     currentCommands.clear();
 
     RenderCommands();
+    TooltipUI.Hide();
 }
 
 function Initialize() {
@@ -75,7 +81,8 @@ const CommandUI = {
     Initialize,
     SetCommands,
     Clear,
-    GetCommandByShortcut
+    GetCommandByShortcut,
+    GetCommandElementByShortcut
 };
 
 export default CommandUI;
