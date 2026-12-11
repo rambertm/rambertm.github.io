@@ -1,75 +1,240 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <title>DIY WORLD</title>
-    <meta charset="utf-8">
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="rambertm@gmail.com">
-    <meta name="description" content="Web-DIY project">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://rambertm.github.io">
-    <meta property="og:title" content="DIY World">
-    <meta property="og:description" content="WWW Just Do It Yourself">
-    <link rel="apple-touch-icon" sizes="57x57" href="/public/image/icon/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="/public/image/icon/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="/public/image/icon/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="/public/image/icon/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="/public/image/icon/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="/public/image/icon/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="/public/image/icon/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="/public/image/icon/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/public/image/icon/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="/public/image/icon/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/public/image/icon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="/public/image/icon/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/public/image/icon/favicon-16x16.png">
-    <link rel="manifest" href="/public/image/icon/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="/public/image/icon/ms-icon-144x144.png">
-    <meta name="msapplication-config" content="/public/images/icon/browserconfig.xml">
-    <meta name="theme-color" content="#ffffff">
-    <link rel="stylesheet" href="/public/css/style.css">
-  </head>
-  <body>
-    <h1>Utilities</h1>
-    <div class="rectcontainer">
-      <div class="rect">
-        <a href="/dutyCalculator"><img src="/public/image/dutyCalculator.jpg" alt="duty calculator"></a>
-        <div class="rect__name">Duty Calculator</div>
-        <div class="rect__description">Calculates weekly and weekend working hours by month.</div>
-      </div>
-      <div class="rect">
-        <a href="/cocArmyGenerator"><img src="/public/image/cocArmyGenerator.jpg" alt="coc army link generator"></a>
-        <div class="rect__name">Army Generator</div>
-        <div class="rect__description">Build Clash of Clans army and copy links.</div>
-      </div>
-      <div class="rect">
-        <a href="/cocStrategies"><img src="/public/image/cocStrategies.jpg" alt="CoC strategies"></a>
-        <div class="rect__name">CoC Strategies</div>
-        <div class="rect__description">Awesome CoC attack strategy videos.</div>
-      </div>
-      <div class="rect">
-        <a href="/nrdrSounds"><img src="/public/image/hinata.webp" alt="NRDR Sounds"></a>
-        <div class="rect__name">NRDR Sounds</div>
-        <div class="rect__description">Listen to NRDR Sounds.</div>
-      </div>
+    <title>나랜디 리버스</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- 준비 화면 -->
+    <section id="setup-screen">
+        <div class="setup-normal-unit"></div>
+        <div class="setup-options">
+            <div class="setup-options-message">유닛의 배치를 원하는 대로 조정해주세요.</div>
+            <div class="setup-mode-selector">
+                <label class="setup-mode-option">
+                    <input type="radio" name="game-mode" value="stage" checked />
+                    <span class="setup-mode-content">
+                        <span class="setup-mode-title">스테이지 모드</span>
+                        <span class="setup-mode-description">유닛을 조합하여 스테이지를 돌파하세요.</span>
+                    </span>
+                </label>
+
+                <label class="setup-mode-option">
+                    <input type="radio" name="game-mode" value="quiz" />
+                    <span class="setup-mode-content">
+                        <span class="setup-mode-title">퀴즈 모드</span>
+                        <span class="setup-mode-description">제한 시간 안에 목표 유닛을 조합하세요.</span>
+                    </span>
+                </label>
+            </div>
+            <div class="setup-options-loading">게임 자료 로딩 중...</div>
+            <button class="setup-options-button" type="button" hidden>게임 시작</button>
+        </div>
+        <div class="setup-magic-unit"></div>
+    </section>
+
+    <!-- 게임 화면 -->
+    <section id="game-screen" hidden>
+
+        <div class="game-container">
+
+            <!-- 상단 상태 영역 -->
+            <header class="top-bar">
+                <div class="game-logo">
+                    <a href="/">NARUTO RANDOM DEFENSE</a>
+                </div>
+
+                <div class="resource-panel">
+                    <div class="resource-entry" data-resource-id="gold">
+                        <img src="./images/UI_gold.png" alt="coin">
+                        <strong class="resource-count">0</strong>
+                    </div>
+
+                    <div class="resource-entry" data-resource-id="lumber">
+                        <img src="./images/UI_lumber.png" alt="lumber">
+                        <strong class="resource-count">0</strong>
+                    </div>
+
+                    <div class="resource-entry" data-resource-id="infinity_wisp">
+                        <img src="./images/UI_infinitywisp.png" alt="infinity_wisp">
+                        <strong class="resource-count">0</strong>
+                    </div>
+                </div>
+
+                <div class="stage-panel">
+                    <div class="stage-info">
+                        <span>STAGE</span>
+                        <strong data-stage>1</strong>
+                    </div>
+
+                    <div class="timer-info">
+                        <span>TIME</span>
+                        <strong data-time>00:00</strong>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 메인 게임 영역 -->
+            <main class="main-layout">
+                <section class="left-layout">
+                    <section class="main-inventory">
+
+                        <!-- 노말 유닛 -->
+                        <section class="inventory-panel normal-panel"></section>
+
+                        <!-- 유니크 / 레어 /스카 / 스토 유닛 -->
+                        <section class="middle-grade-panel">
+                            <section class="unique-panel"></section>
+                            <section class="rare-ska-sto-panel">
+                                <section class="rare-panel"></section>
+                                <section class="ska-sto-panel">
+                                    <div class="unit-slot">
+                                        <div class="unit-entry fixed-unit" data-unit-id="special_kabuto">
+                                            <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
+                                            <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
+                                            <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
+                                            <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
+                                            <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
+                                            <span class="stack-count"></span>
+                                        </div>
+                                    </div>
+                                    <div class="unit-slot">
+                                        <div class="unit-entry fixed-unit" data-unit-id="special_tobi">
+                                            <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
+                                            <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
+                                            <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
+                                            <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
+                                            <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
+                                            <span class="stack-count"></span>
+                                        </div>
+                                    </div>
+                                </section>
+                            </section>
+                            <div class="message-overlay"></div>
+                        </section>
+
+                        <!-- 히든 / 전설 유닛 -->
+                        <section class="upper-grade-panel">
+                            <section class="hidden-panel"></section>
+                            <section class="legend-panel"></section>
+                        </section>
+
+                        <!-- 매직 유닛 -->
+                        <section class="inventory-panel magic-panel"></section>
+
+                    </section>
+                    <section class="left-bottom">
+                        <section class="message-area">
+                            <div class="message-log"></div>
+
+                            <form class="message-input">
+                                <input type="text" class="message-input-field" placeholder="" autocomplete="off" />
+                                <button type="submit" class="message-input-button">입력</button>
+                            </form>
+                        </section>
+
+                        <section class="action-panel">
+                            <div class="action-main">
+                                <div class="action-entry" data-action-id="podkun">
+                                    <img src="./images/UI_podkun.png" alt="팟쿤 교환소">
+                                    <span class="resource-count stack-count-left-bottom">0</span>
+                                </div>
+                                <div class="action-entry" data-action-id="ninja">
+                                    <img src="./images/UI_ninjahouse.png" alt="닌자 도구점">
+                                </div>
+                                <div class="action-entry" data-action-id="hokageHouse">
+                                    <img src="./images/UI_hokageHouse.png" alt="호카게 집무실">
+                                </div>
+                            </div>
+                            <div class="action-infinity-material">
+                                <div class="action-entry" data-action-id="infinity_material_1">
+                                    <img src="./images/UI_infinitywisp.png" alt="임무">
+                                </div>
+                                <div class="action-entry" data-action-id="infinity_material_2">
+                                    <img src="./images/UI_infinitywisp.png" alt="임무">
+                                </div>
+                            </div>
+                        </section>
+                    </section>
+                </section>
+                <section class="right-layout">
+                    <section class="side-inventory">
+                        <section class="inventory-panel material-panel">
+                            <div class="etc-panel" hidden></div>
+                            <div class="ninja-panel" hidden></div>
+                            <div class="special_material-panel" hidden></div>
+                            <div class="infinity_material-panel" hidden></div>
+                            <div class="immortal_material-panel" hidden></div>
+                            <div class="special_material-panel" hidden></div>
+                        </section>
+                        <section class="inventory-panel high-grade-panel">
+                            <div class="misu-panel" hidden></div>
+                            <div class="limit-panel" hidden></div>
+                            <div class="special-panel" hidden></div>
+                            <div class="elite-panel" hidden></div>
+                            <div class="epic-panel" hidden></div>
+                            <div class="infinity-panel" hidden></div>
+                            <div class="immortal-panel" hidden></div>
+                        </section>
+                    </section>
+                    <section class="selection-info">
+                        <div class="selection-info-content"></div>
+                    </section>
+                    <section class="command-panel">
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div id="tooltip" class="command-tooltip" hidden>
+                            <div class="tooltip-content">
+                                <!-- Unit Tooltip -->
+                                <div class="tooltip-unit" hidden>
+                                    <div class="tooltip-target">
+                                        <div class="tooltip-section-title"></div>
+                                        <div class="tooltip-unit-row"></div>
+                                    </div>
+
+                                    <div class="tooltip-recipe">
+                                        <div class="tooltip-section-title"></div>
+                                        <div class="tooltip-materials"></div>
+                                    </div>
+                                </div>
+
+                                <!-- General Tooltip -->
+                                <div class="tooltip-general" hidden>
+                                    <div class="tooltip-title"></div>
+                                    <div class="tooltip-cost"></div>
+                                    <div class="tooltip-description"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </section>
+            </main>
+        </div>
+        <div id="important-message-overlay">
+            <div class="important-message-content"></div>
+        </div>
+    </section>
+
+    <div id="dialogue-layer" hidden>
+        <div class="dialogue-backdrop"></div>
+        <div class="dialogue-container"></div>
     </div>
-    <h1>Minigames</h1>
-    <div class="rectcontainer">
-      <div class="rect">
-        <a href="/flipGame"><img src="/public/image/flipGame.jpg" alt="flipgame"></a>
-        <div class="rect__name">FlipGame</div>
-        <div class="rect__description">Flip over and find matches!</div>
-      </div>
-    </div>
-  </body>
-  <footer>
-    Attribution. Special thanks to...<br>
-    <div class="attributions">
-      <a href="https://www.flaticon.com/free-icons/diy" target='_blank' rel='noreferrer noopener'>DIY icons created by Freepik - Flaticon</a><br>
-      <a href="https://www.deviantart.com/selcouth-studios/art/Clash-of-Clans-CoC-BackGround-1920x1080-515701255" target='_blank' rel='noreferrer noopener'>Selcouth-Studios @ Devianart.com</a><br>
-      <a href="https://supercell.com/en/games/clashofclans/" target='_blank' rel='noreferrer noopener'>Clash of Clans x Supercell</a><br>
-      <a href="https://pixabay.com/music/search/genre/video%20games/" target='_blank' rel='noreferrer noopener'>Pixabay-Free game music</a><br>
-    </div>
-  </footer>
-</html>
+
+    <script type="module" src="./script/main.js"></script>
+
+</body>
