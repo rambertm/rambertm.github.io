@@ -78,7 +78,7 @@ function CreateSellCommand(unitId) {
 
     const settings = CommandMenus.sell;
 
-    const descriptionKey = [Grades.NORMAL, Grades.MAGIC, Grades.RARE].includes(grade) ? "normalMagic": "unique";
+    const descriptionKey = [Grades.NORMAL, Grades.MAGIC, Grades.RARE].includes(grade) ? "normalMagic" : "unique";
 
     return {
         id: `sell_${unitId}`,
@@ -87,7 +87,7 @@ function CreateSellCommand(unitId) {
         icon: settings.icon,
         label: settings.label,
         shortcut,
-        tooltipName: settings.tooltipName[descriptionKey],
+        tooltipTitle: settings.tooltipTitle[descriptionKey],
         tooltipDescription: settings.tooltipDescription[descriptionKey]
     };
 }
@@ -109,7 +109,7 @@ function CreateUncraftCommand(unitId) {
         label: settings.label,
         shortcut: "d",
         shortcutEnabled: false,
-        tooltipName: settings.tooltipName,
+        tooltipTitle: settings.tooltipTitle,
         tooltipDescription: settings.tooltipDescription
     };
 }
@@ -269,7 +269,7 @@ function HandleActionClick(event) {
         return;
     }
     if (!CanProcessInput()) return;
-    
+
     PlayPressEffect(actionEntry);
 
     const actionId = actionEntry.dataset.actionId;
@@ -310,7 +310,7 @@ function HandleInventoryClick(event) {
 // --------------------------------------------------
 
 function Initialize() {
-    mainInventory =document.querySelector(".main-inventory"); 
+    mainInventory = document.querySelector(".main-inventory");
     sideInventory = document.querySelector(".side-inventory");
     actionPanel = document.querySelector(".action-panel");
     commandPanel = document.querySelector(".command-panel");
