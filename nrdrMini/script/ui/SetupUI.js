@@ -9,7 +9,7 @@ const unitOrders = {
 let grids;
 let setupOptions;
 let draggedUnit = null;
-let startMessage, startButton;
+let startButton, loadingMessage, modeSelector;
 
 function RenderGrid(grade) {
     const images = unitOrders[grade].map(unitId => {
@@ -54,8 +54,15 @@ function MoveUnit(grade, targetImage) {
     RenderGrid(grade);
 }
 
+function GetSelectedMode() {
+    return modeSelector.querySelector(
+        'input[name="game-mode"]:checked'
+    )?.value;
+}
+
 function ShowStartButton() {
     startButton.hidden = false;
+    loadingMessage.hidden = true;
 }
 
 function InitializeGrid(grade) {
@@ -84,20 +91,17 @@ function InitializeGrid(grade) {
 }
 
 function InitializeOptionField(onStart) {
-    startMessage = document.querySelector(".setup-options-message");
-    startMessage.textContent = "유닛의 배치를 원하는 대로 조정해주세요.";
-
-    startButton = document.querySelector(".setup-options-button");
-    
     startButton.addEventListener("click", () => {
+        const mode = GetSelectedMode();
+
         onStart?.({
-            [Grades.NORMAL]: [...unitOrders[Grades.NORMAL]],
-            [Grades.MAGIC]: [...unitOrders[Grades.MAGIC]]
+            mode,
+            unitOrders: {
+                [Grades.NORMAL]: [...unitOrders[Grades.NORMAL]],
+                [Grades.MAGIC]: [...unitOrders[Grades.MAGIC]]
+            }
         });
     });
-
-    setupOptions.replaceChildren();
-    setupOptions.append(startMessage, startButton);
 }
 
 function Initialize(onStart) {
@@ -107,6 +111,9 @@ function Initialize(onStart) {
     };
 
     setupOptions = document.querySelector(".setup-options");
+    loadingMessage = setupOptions.querySelector(".setup-options-loading");
+    startButton = setupOptions.querySelector(".setup-options-button");
+    modeSelector = setupOptions.querySelector(".setup-mode-selector");
 
     if (!grids[Grades.NORMAL] || !grids[Grades.MAGIC] || !setupOptions) {
         throw new Error("SetupUI: Required DOM elements not found.");
