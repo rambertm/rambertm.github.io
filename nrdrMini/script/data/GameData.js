@@ -1,7 +1,7 @@
-//
-// GameData.js
-// 게임 전체에서 사용하는 정적 데이터 정의
-//
+export const GameModes = {
+    STAGE: "stage",
+    QUIZ: "quiz",
+};
 
 export const Grades = {
     NORMAL: "normal",
@@ -47,247 +47,361 @@ export const GradeNames = {
 
 export const GradeColors = {
     [Grades.NORMAL]: {
-        grade: "#FFFFFF", 
+        grade: "#FFFFFF",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.MAGIC]: {
-        grade: "#0080FF", 
+        grade: "#0080FF",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.RARE]: {
-        grade: "#8000FF", 
+        grade: "#8000FF",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.UNIQUE]: {
-        grade: "#FF00FF", 
+        grade: "#FF00FF",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.HIDDEN]: {
-        grade: "#00FFFF", 
+        grade: "#00FFFF",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.LEGEND]: {
-        grade: "#FF0000", 
+        grade: "#FF0000",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.ELITE]: {
-        grade: "#FF8040", 
+        grade: "#FF8040",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.EPIC]: {
-        grade: "#00FF40", 
+        grade: "#00FF40",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.SPECIAL]: {
-        grade: "#FFFF00", 
+        grade: "#FFFF00",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.SPECIAL_UNIQUE]: {
-        grade: "#FFFF00", 
+        grade: "#FFFF00",
         name: "#FF80FF",
         title: "#0080FF",
     },
     [Grades.LIMIT]: {
-        grade: "#8080FF", 
+        grade: "#8080FF",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.INFINITY]: {
-        grade: "#FF80FF", 
+        grade: "#FF80FF",
         name: "#FFFF00",
         title: "#FF80FF",
     },
     [Grades.IMMORTAL]: {
-        grade: "#9F6082", 
+        grade: "#9F6082",
         name: "#FFFF00",
         title: "#DB89F5",
     },
     [Grades.MISU]: {
-        grade: "#800040", 
+        grade: "#800040",
         name: "#FFFF00",
         title: "#0080FF",
     },
     [Grades.INFINITY_MAT]: {
-        grade: "#FF80FF", 
+        grade: "#FF80FF",
         name: "#FFFFFF",
         title: "#0080FF",
     },
     [Grades.IMMORTAL_MAT]: {
-        grade: "#8000FF", 
+        grade: "#8000FF",
         name: "#808040",
         title: "#0080FF",
     },
     [Grades.NINJA]: {
-        grade: "#FFFF80", 
+        grade: "#FFFF80",
         name: "#80FF80",
         title: "#FFFF00",
     },
     [Grades.ETC]: {
-        grade: "#FFFFFF", 
+        grade: "#FFFFFF",
         name: "#80FF80",
         title: "#0080FF",
     },
 };
 
 export const GradeTiers = {
-  [Grades.NORMAL]: 1,
-  [Grades.MAGIC]: 2,
-  [Grades.RARE]: 3,
-  [Grades.UNIQUE]: 4,
-  [Grades.HIDDEN]: 5,
-  [Grades.LEGEND]: 6,
-  [Grades.ELITE]: 7,
-  [Grades.EPIC]: 8
+    [Grades.NORMAL]: 1,
+    [Grades.MAGIC]: 2,
+    [Grades.RARE]: 3,
+    [Grades.UNIQUE]: 4,
+    [Grades.HIDDEN]: 5,
+    [Grades.LEGEND]: 6,
+    [Grades.ELITE]: 7,
+    [Grades.MISU]: 7,
+    [Grades.LIMIT]: 7,
+    [Grades.EPIC]: 8,
+    [Grades.SPECIAL]: 8,
+    [Grades.INFINITY]: 9,
+    [Grades.IMMORTAL]: 10,
 };
 
+
 export const UnitTraits = {
-  LINE_DAMAGE: "line_damage",
-  BOSS_DAMAGE: "boss_damage",
-  AOE_DAMAGE: "aoe_damage",
-  STUN: "stun",
-  AOE_STUN: "aoe_stun",
-  SLOW: "slow"
+    LINE_DAMAGE: "line_damage",
+    BOSS_DAMAGE: "boss_damage",
+
+    PHYSICAL_DAMAGE: "physical_damage",
+    MAGIC_DAMAGE: "magic_damage",
+
+    ARMORSHRED_SHISUI: "armorshred_shisui",
+    ARMORSHRED_ITACHI: "armorshred_itachi",
+    ARMORSHRED_SASUKE: "armorshred_sasuke",
+    ARMORSHRED_GARIPAKURA: "armorshred_garipakura",
+    ARMORSHRED_KIBASHINO: "armorshred_kibashino",
+    ARMORSHRED_RASA3RDA: "armorshred_rasa3rda",
+    ARMORSHRED_HAKUGUREN: "armorshred_hakuguren",
+    ARMORSHRED_MUGEN: "armorshred_mugen",
+
+    STUN_SINGLE: "stun_single",
+    STUN_AOE_MAIN: "stun_aoe_main",
+    STUN_AOE_SUB: "stun_aoe_sub",
+
+    SLOW_CONFUSION: "slow_confusion",
+    SLOW_BINDING: "slow_binding",
+    SLOW_DULL: "slow_dull",
+    SLOW_PARALYSIS: "slow_paralysis",
+    SLOW_POISON: "slow_poison",
+
+    BUFF: "buff"
+};
+
+export const TraitNames = {
+    [UnitTraits.SLOW_CONFUSION]: "혼란",
+    [UnitTraits.SLOW_BINDING]: "속박",
+    [UnitTraits.SLOW_DULL]: "둔화",
+    [UnitTraits.SLOW_PARALYSIS]: "마비",
+    [UnitTraits.SLOW_POISON]: "중독"
 };
 
 export const Resources = {
-  PODKUN: "podkun",
-  LUMBER: "lumber",
-  GOLD: "gold",
-  INFINITY_WISP: "infinity_wisp"
+    PODKUN: "podkun",
+    LUMBER: "lumber",
+    GOLD: "gold",
+    INFINITY_WISP: "infinity_wisp"
 };
 
-export const ShopItemTypes = {
-  NORMAL: "normal",
-  INFINITY_MATERIAL: "infinity_material"
-};
-
-export const ShopItems = {
-  elemental_chakra: {
-    type: ShopItemTypes.NORMAL,
+export const InfinityMaterialSettings = {
     cost: {
-      [Resources.GOLD]: 100,
-      [Resources.LUMBER]: 3
-    },
-    successChance: 0.9
-  },
-
-  hagoromo_chakra: {
-    type: ShopItemTypes.INFINITY_MATERIAL,
-    cost: {
-      [Resources.INFINITY_WISP]: 1,
-      [Resources.GOLD]: 300
-    },
-    successChance: 1
-  }
+        [Resources.INFINITY_WISP]: 1,
+        [Resources.GOLD]: 300
+    }
 };
+
+export const MissionSettings = {
+    rankD: {
+        limit: 1,
+        resetType: GameModes.STAGE,
+        cost: {},
+        clearCondition: {
+            type: "grade",
+            minGrade: Grades.UNIQUE,
+            requiredCount: 1
+        },
+        rewards: [
+            {
+                type: "resource",
+                resourceId: Resources.GOLD,
+                amount: 50
+            },
+        ]
+    },
+    rankC: {
+        limit: 1,
+        resetType: GameModes.STAGE,
+        cost: {},
+        clearCondition: {
+            type: "grade",
+            minGrade: Grades.UNIQUE,
+            requiredCount: 2
+        },
+        rewards: [
+            {
+                type: "resource",
+                resourceId: Resources.LUMBER,
+                amount: 1
+            },
+        ]
+    },
+    rankB: {
+        limit: 1,
+        resetType: GameModes.STAGE,
+        cost: {},
+        clearCondition: {
+            any: [
+                {
+                    type: "grade",
+                    minGrade: Grades.HIDDEN,
+                    requiredCount: 1
+                },
+                {
+                    all: [
+                    {
+                        type: "grade",
+                        minGrade: Grades.UNIQUE,
+                        requiredCount: 2
+                    },
+                    {
+                        type: "trait",
+                        trait: UnitTraits.STUN_SINGLE,
+                        requiredCount: 1
+                    }
+                ]
+                }
+            ]
+        },
+        rewards: [
+            {
+                type: "resource",
+                resourceId: Resources.LUMBER,
+                amount: 2
+            },
+        ]
+    },
+    rankA: {
+        limit: 1,
+        resetType: GameModes.STAGE,
+        cost: {},
+        clearCondition: {
+            type: "grade",
+            minGrade: Grades.HIDDEN,
+            requiredCount: 1
+        },
+        rewards: [
+            {
+                type: "resource",
+                resourceId: Resources.LUMBER,
+                amount: 4
+            },
+        ]
+    }
+}
 
 export const UncraftSettings = {
-  successChance: 0.55,
+    successChance: 0.55,
 
-  bonusLumberChance: 0.1,
-  bonusLumberAmount: 1
+    bonusLumberChance: 0.1,
+    bonusLumberAmount: 1
 };
 
 export const PodkunExchangeSettings = {
-  normal: {
-    grade: Grades.NORMAL,
-    successChance: 1
-  },
+    normal: {
+        grade: Grades.NORMAL,
+        successChance: 1
+    },
 
-  magic: {
-    grade: Grades.MAGIC,
-    successChance: 1
-  },
+    magic: {
+        grade: Grades.MAGIC,
+        successChance: 1
+    },
 
-  basicChakra: {
-    targetId: "etc_chakra_basic",
-    successChance: 0.9
-  },
+    basicChakra: {
+        targetId: "etc_chakra_basic",
+        successChance: 0.9
+    },
 
-  lumber: {
-    resourceId: Resources.LUMBER,
-    amount: 1,
-    successChance: 0.55
-  }
+    lumber: {
+        resourceId: Resources.LUMBER,
+        amount: 1,
+        successChance: 0.55
+    }
 };
 
 export const GachaSettings = {
-  normalMagic: {
-    gachaName: "하급 도박",
-    lumberCost: 1,
-    successChance: 0.7
-  },
+    normalMagic: {
+        gachaName: "하급 도박",
+        lumberCost: 1,
+        successChance: 0.7
+    },
 
-  rare: {
-    gachaName: "중급 도박",
-    lumberCost: 2,
-    successChance: 0.75
-  },
+    rare: {
+        gachaName: "중급 도박",
+        lumberCost: 2,
+        successChance: 0.75
+    },
 
-  unique: {
-    gachaName: "고급 도박",
-    lumberCost: 4,
-    uniqueChance: 0.6,
-    specialUniqueChance: 0.15
-  }
+    unique: {
+        gachaName: "고급 도박",
+        lumberCost: 4,
+        uniqueChance: 0.6,
+        specialUniqueChance: 0.15
+    },
+
+    chakra: {
+        gachaName: "차크라 도박",
+        goldCost: 100,
+        lumberCost: 3,
+        chakraChance: 0.9,
+        spacialChakraChance: 0.01,
+        saradaChance: 0.07
+    }
 };
 
 export const SellSettings = {
-  [Grades.NORMAL]: {
-    successChance: 0.7,
-    podkunAmount: 1,
-    bonusLumberChance: 0.1,
-    bonusLumberAmount: 1
-  },
-  [Grades.MAGIC]: {
-    successChance: 0.7,
-    podkunAmount: 1,
-    bonusLumberChance: 0.1,
-    bonusLumberAmount: 1
-  },
-  [Grades.RARE]: {
-    successChance: 0.65,
-    podkunAmount: 2,
-    bonusLumberChance: 0.1,
-    bonusLumberAmount: 2
-  },
-  [Grades.UNIQUE]: {
-    successChance: 0.65,
-    podkunAmount: 3,
-    bonusLumberChance: 0.1,
-    bonusLumberAmount: 4,
+    [Grades.NORMAL]: {
+        successChance: 0.7,
+        podkunAmount: 1,
+        bonusLumberChance: 0.1,
+        bonusLumberAmount: 1
+    },
+    [Grades.MAGIC]: {
+        successChance: 0.7,
+        podkunAmount: 1,
+        bonusLumberChance: 0.1,
+        bonusLumberAmount: 1
+    },
+    [Grades.RARE]: {
+        successChance: 0.65,
+        podkunAmount: 2,
+        bonusLumberChance: 0.1,
+        bonusLumberAmount: 2
+    },
+    [Grades.UNIQUE]: {
+        successChance: 0.65,
+        podkunAmount: 3,
+        bonusLumberChance: 0.1,
+        bonusLumberAmount: 4,
 
-    failureReward: {
-      unitId: "special_kabuto",
-      chance: 0.1
-    }
-  },
-  [Grades.SPECIAL_UNIQUE]: {
-    successChance: 0.65,
-    podkunAmount: 3,
-    bonusLumberChance: 0.1,
-    bonusLumberAmount: 4,
+        failureReward: {
+            unitId: "special_kabuto",
+            chance: 0.1
+        }
+    },
+    [Grades.SPECIAL_UNIQUE]: {
+        successChance: 0.65,
+        podkunAmount: 3,
+        bonusLumberChance: 0.1,
+        bonusLumberAmount: 4,
 
-    failureReward: {
-      unitId: "special_kabuto",
-      chance: 0.1
+        failureReward: {
+            unitId: "special_kabuto",
+            chance: 0.1
+        }
     }
-  }
 };
 
 export const StageSettings = [
     {
         id: 1,
-        duration: 90,
+        duration: 60,
         bgm: "STAGE_1",
 
         initialRewards: {
@@ -306,29 +420,66 @@ export const StageSettings = [
                 }
             ],
             resources: {
-                [Resources.PODKUN]: 49,
-                [Resources.LUMBER]: 15,
-                [Resources.GOLD]: 100
+                [Resources.PODKUN]: 26,
+                [Resources.LUMBER]: 1,
             }
         },
 
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 1",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 5라운드 무동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 60초",
+                    color: "white"
+                }
+            ]
+        ],
+
         startMessage: {
-            intro: "게임이 시작되었습니다.",
-            objective: "주어진 시간 내에 히든 등급 이상 유닛을 조합해야 합니다."
+            intro: "게임이 시작되고 곧 5라운드 무동 보스가 출현합니다!",
+            objective: "주어진 시간 내에 가능한 임무를 완수하여 추가 자원을 획득하시기 바랍니다."
         },
 
         clearCondition: {
             any: [
                 {
+                    type: "grade",
                     minGrade: Grades.HIDDEN,
                     requiredCount: 1
+                },
+                {
+                    type: "grade",
+                    minGrade: Grades.UNIQUE,
+                    requiredCount: 2
                 }
             ]
         },
 
         bonusReward: {
-            minGrade: Grades.HIDDEN,
-            requiredCount: 1,
+            clearCondition: {
+                type: "grade",
+                minGrade: Grades.HIDDEN,
+                requiredCount: 1
+            },
             resources: [
                 {
                     resourceId: Resources.LUMBER,
@@ -339,34 +490,735 @@ export const StageSettings = [
     },
     {
         id: 2,
-        duration: 120,
+        duration: 90,
         bgm: "STAGE_2",
 
         initialRewards: {
             resources: {
-                [Resources.PODKUN]: 38,
-                [Resources.LUMBER]: 10,
-                [Resources.GOLD]: 100
+                [Resources.PODKUN]: 23,
+                [Resources.LUMBER]: 11,
             }
         },
 
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 2",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 10라운드 유동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 90초",
+                    color: "white"
+                }
+            ]
+        ],
+
         startMessage: {
-            intro: "[스테이지 2] 15라운드 무동 보스가 출현하였습니다.",
-            objective: "주어진 시간 내에 전설 2개 또는 엘리트 이상 유닛을 조합해야 합니다."
+            intro: "곧 10라운드 유동 보스가 출현!",
+            objective: "히든 1개 이상 필요!!"
+        },
+
+        clearCondition: {
+            type: "grade",
+            minGrade: Grades.HIDDEN,
+            requiredCount: 1
+        },
+    },
+    {
+        id: 3,
+        duration: 120,
+        bgm: "STAGE_3",
+
+        initialRewards: {
+            units: [
+                {
+                    type: "random",
+                    grade: Grades.LEGEND,
+                    amount: 1,
+                    reason: "난이도 효과 보상"
+                }
+            ],
+            resources: {
+                [Resources.PODKUN]: 32,
+                [Resources.LUMBER]: 10,
+            }
+        },
+
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 3",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 15라운드 무동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 120초",
+                    color: "white"
+                }
+            ]
+        ],
+
+        startMessage: {
+            intro: "곧 15라운드 무동 보스가 출현!",
+            objective: "히든급 3개 또는 전설급 2개 또는 엘리트 이상 1개가 필요!!"
         },
 
         clearCondition: {
             any: [
                 {
+                    type: "grade",
+                    minGrade: Grades.HIDDEN,
+                    requiredCount: 3
+                },
+                {
+                    type: "grade",
                     minGrade: Grades.LEGEND,
                     requiredCount: 2
                 },
                 {
+                    type: "grade",
                     minGrade: Grades.ELITE,
                     requiredCount: 1
                 }
             ]
         },
+    },
+    {
+        id: 4,
+        duration: 120,
+        bgm: "STAGE_4",
+
+        initialRewards: {
+            resources: {
+                [Resources.GOLD]: 50,
+                [Resources.PODKUN]: 34,
+                [Resources.LUMBER]: 10,
+            }
+        },
+
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 4",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 20라운드 유동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 120초",
+                    color: "white"
+                }
+            ]
+        ],
+
+        startMessage: {
+            intro: "곧 20라운드 유동 보스가 출현!",
+            objective: "엘리트 이상 1개가 필요!!"
+        },
+
+        clearCondition: {
+            type: "grade",
+            minGrade: Grades.ELITE,
+            requiredCount: 1
+        },
+    },
+    {
+        id: 5,
+        duration: 120,
+        bgm: "STAGE_5",
+
+        initialRewards: {
+            resources: {
+                [Resources.GOLD]: 50,
+                [Resources.PODKUN]: 26,
+                [Resources.LUMBER]: 12,
+            }
+        },
+
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 5",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 25라운드 무동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 120초",
+                    color: "white"
+                }
+            ]
+        ],
+
+        startMessage: {
+            intro: "곧 25라운드 무동 보스가 출현!",
+            objective: "에픽 1개 또는 마법 보스딜러 1개 이상이 필요!!"
+        },
+
+        clearCondition: {
+            any: [
+                {
+                    type: "grade",
+                    minGrade: Grades.EPIC,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    damageTrait: UnitTraits.MAGIC_DAMAGE,
+                    requiredCount: 1
+                }
+            ]
+        },
+    },
+    {
+        id: 6,
+        duration: 120,
+        bgm: "STAGE_6",
+
+        initialRewards: {
+            units: [
+                {
+                    type: "fixed",
+                    unitId: "etc_chakra_element",
+                    amount: 1,
+                    reason: "솔로 플레이 보상"
+                }
+            ],
+            resources: {
+                [Resources.GOLD]: 50,
+                [Resources.PODKUN]: 28,
+                [Resources.LUMBER]: 12,
+            }
+        },
+
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 6",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 30라운드 유동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 120초",
+                    color: "white"
+                }
+            ]
+        ],
+
+        startMessage: {
+            intro: "곧 30라운드 유동 보스가 출현!",
+            objective: "에픽 1개 또는 마법 보스딜러 1개 이상이 필요!!"
+        },
+
+        clearCondition: {
+            any: [
+                {
+                    type: "grade",
+                    minGrade: Grades.EPIC,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    damageTrait: UnitTraits.MAGIC_DAMAGE,
+                    requiredCount: 1
+                }
+            ]
+        },
+    },
+    {
+        id: 7,
+        duration: 120,
+        bgm: "STAGE_7",
+
+        initialRewards: {
+            resources: {
+                [Resources.GOLD]: 100,
+                [Resources.PODKUN]: 32,
+                [Resources.LUMBER]: 19,
+            }
+        },
+
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 7",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 35라운드 무동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 120초",
+                    color: "white"
+                }
+            ]
+        ],
+
+        startMessage: {
+            intro: "곧 35라운드 무동 보스가 출현!",
+            objective: "3개체 이상(마법 보스딜러 2개 포함) 필요!!"
+        },
+
+        clearCondition: {
+            all: [
+                {
+                    type: "grade",
+                    minGrade: Grades.ELITE,
+                    requiredCount: 3
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    damageTrait: UnitTraits.MAGIC_DAMAGE,
+                    requiredCount: 2
+                }
+            ]
+        },
+    },
+    {
+        id: 8,
+        duration: 120,
+        bgm: "STAGE_8",
+
+        initialRewards: {
+            units: [
+                {
+                    type: "fixed",
+                    unitId: "etc_chakra_element",
+                    amount: 1,
+                    reason: "솔로 플레이 보상"
+                }
+            ],
+            resources: {
+                [Resources.GOLD]: 100,
+                [Resources.PODKUN]: 38,
+                [Resources.LUMBER]: 22,
+            }
+        },
+
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 8",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 40라운드 유동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 120초",
+                    color: "white"
+                }
+            ]
+        ],
+
+        startMessage: {
+            intro: "곧 40라운드 유동 보스가 출현!",
+            objective: "4개체 이상(마법 보스딜러 2개 포함) 필요!!"
+        },
+
+        clearCondition: {
+            all: [
+                {
+                    type: "grade",
+                    minGrade: Grades.ELITE,
+                    requiredCount: 4
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    damageTrait: UnitTraits.MAGIC_DAMAGE,
+                    requiredCount: 2
+                }
+            ]
+        },
+    },
+    {
+        id: 9,
+        duration: 150,
+        bgm: "STAGE_9",
+
+        initialRewards: {
+            resources: {
+                [Resources.GOLD]: 150,
+                [Resources.PODKUN]: 48,
+                [Resources.LUMBER]: 35,
+            }
+        },
+
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 9",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 45라운드 무동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 150초",
+                    color: "white"
+                }
+            ]
+        ],
+
+        startMessage: {
+            intro: "곧 45라운드 유동 보스가 출현!",
+            objective: "7개체 이상(마법 보스딜러 3개 포함) 필요!!"
+        },
+
+        clearCondition: {
+            all: [
+                {
+                    type: "grade",
+                    minGrade: Grades.ELITE,
+                    requiredCount: 7
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    damageTrait: UnitTraits.MAGIC_DAMAGE,
+                    requiredCount: 3
+                }
+            ]
+        },
+    },
+    {
+        id: 10,
+        duration: 150,
+        bgm: "STAGE_10",
+
+        initialRewards: {
+            resources: {
+                [Resources.GOLD]: 100,
+                [Resources.PODKUN]: 55,
+                [Resources.LUMBER]: 45,
+            }
+        },
+
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 10",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 50라운드 유동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 150초",
+                    color: "white"
+                }
+            ]
+        ],
+
+        startMessage: {
+            intro: "곧 50라운드 유동 보스가 출현!",
+            objective: "8개체 이상(마법 보스딜러 3개 포함) 필요!!"
+        },
+
+        clearCondition: {
+            all: [
+                {
+                    type: "grade",
+                    minGrade: Grades.ELITE,
+                    requiredCount: 8
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    damageTrait: UnitTraits.MAGIC_DAMAGE,
+                    requiredCount: 3
+                }
+            ]
+        },
+    },
+    {
+        id: 11,
+        duration: 150,
+        bgm: "STAGE_11",
+
+        initialRewards: {
+            resources: {
+                [Resources.GOLD]: 100,
+                [Resources.PODKUN]: 49,
+                [Resources.LUMBER]: 36,
+            }
+        },
+
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 11",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 55라운드 무동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 150초",
+                    color: "white"
+                }
+            ]
+        ],
+
+        startMessage: {
+            intro: "곧 55라운드 무동 보스가 출현!",
+            objective: "10개체 이상(1스턴/3슬로우/마법 보스딜러 5개 포함) 필요!!"
+        },
+
+        clearCondition: {
+            all: [
+                {
+                    any: [
+                        {
+                            type: "trait",
+                            trait: UnitTraits.STUN_AOE_MAIN,
+                            requiredCount: 1
+                        },
+                        {
+                            type: "trait",
+                            trait: UnitTraits.STUN_AOE_SUB,
+                            requiredCount: 2
+                        }
+                    ]
+                },
+                {
+                    type: "uniqueSlow",
+                    requiredCount: 3
+                },
+                {
+                    type: "grade",
+                    minGrade: Grades.ELITE,
+                    requiredCount: 10
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    damageTrait: UnitTraits.MAGIC_DAMAGE,
+                    requiredCount: 5
+                }
+            ]
+        },
+    },
+    {
+        id: 12,
+        duration: 180,
+        bgm: "STAGE_12",
+
+        initialRewards: {
+            resources: {
+                [Resources.PODKUN]: 29,
+                [Resources.LUMBER]: 19,
+            }
+        },
+
+        importantMessage: [
+            [
+                {
+                    type: "text",
+                    text: "STAGE ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " 12",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "곧 무한 츠쿠요미와 60라운드 무동 보스 출현!",
+                    color: "white"
+                }
+            ],
+            [
+                {
+                    type: "text",
+                    text: "제한시간: 180초",
+                    color: "white"
+                }
+            ]
+        ],
+
+        startMessage: {
+            intro: "곧 무한 츠쿠요미와 60라운드 무동 보스가 출현!",
+            objective: "13개체 이상(풀깍+5 보스딜러 또는 8 보스딜러) 필요!!"
+        },
+
+        clearCondition: {
+            all: [
+                {
+                    type: "grade",
+                    minGrade: Grades.ELITE,
+                    requiredCount: 13
+                },
+                {
+                    any: [
+                        {
+                            all: [
+                                {
+                                    type: "uniqueArmorShred",
+                                    requiredCount: 8
+                                },
+                                {
+                                    type: "damageDealer",
+                                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                                    requiredCount: 5
+                                }
+                            ]
+                        },
+                        {
+                            type: "damageDealer",
+                            targetTrait: UnitTraits.BOSS_DAMAGE,
+                            requiredCount: 8
+                        }
+                    ]
+                }
+            ]
+        }
     }
 ];
 
@@ -1143,6 +1995,9 @@ export const Units = {
     unique_shino: {
         name: "아부라메 시노",
         grade: Grades.UNIQUE,
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             rare_hinata: 1,
             magic_kiba: 1,
@@ -1200,6 +2055,9 @@ export const Units = {
         name: "칸쿠로",
         grade: Grades.UNIQUE,
         title: "흑비기 인형술사",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             rare_sasori: 1,
             magic_kankuro: 1,
@@ -1310,6 +2168,9 @@ export const Units = {
         name: "우치하 사스케",
         grade: Grades.UNIQUE,
         title: "2년 후",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             rare_suigetsu: 1,
             magic_jiraiya: 1,
@@ -1573,6 +2434,9 @@ export const Units = {
         name: "가아라",
         grade: Grades.UNIQUE,
         title: "1미의 인주력",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             rare_gaara: 1,
             rare_kakashi: 1
@@ -1676,6 +2540,9 @@ export const Units = {
         name: "지라이야",
         grade: Grades.HIDDEN,
         title: "전설의 3닌자",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_jiraiya: 1,
             unique_gamabunta: 1
@@ -1724,6 +2591,9 @@ export const Units = {
     hidden_maki: {
         name: "마키",
         grade: Grades.HIDDEN,
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_kakashi: 1,
             unique_gaara: 1
@@ -1748,6 +2618,9 @@ export const Units = {
         name: "센쥬 토비라마",
         grade: Grades.HIDDEN,
         title: "2대 호카게",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_naruto: 1,
             unique_anko: 1
@@ -1787,6 +2660,9 @@ export const Units = {
         name: "쿠로츠치",
         grade: Grades.HIDDEN,
         title: "3대 츠치카게의 손녀",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_sai: 1,
             unique_deidara: 1
@@ -1802,7 +2678,6 @@ export const Units = {
             }
         ],
     },
-    
     hidden_akatsuchi: {
         name: "아카츠치",
         grade: Grades.HIDDEN,
@@ -1879,6 +2754,9 @@ export const Units = {
         name: "쥬고",
         grade: Grades.HIDDEN,
         title: "완전 주인화",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_juugo: 2
         },
@@ -1893,6 +2771,9 @@ export const Units = {
         name: "카부토",
         grade: Grades.HIDDEN,
         title: "오로치마루 세포 이식",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_anko: 1,
             unique_kurenai: 1
@@ -1907,6 +2788,9 @@ export const Units = {
     hidden_ao: {
         name: "아오",
         grade: Grades.HIDDEN,
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_chojuro: 1,
             unique_kisame: 1
@@ -2036,7 +2920,7 @@ export const Units = {
             hidden_ninjado: 1
         }
     },
-    
+
     // ------------------------------------
     // LEGEND
     // ------------------------------------
@@ -2045,6 +2929,9 @@ export const Units = {
         name: "우즈마키 쿠시나",
         grade: Grades.LEGEND,
         title: "영혼체",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_kushina: 1,
             unique_naruto: 1,
@@ -2060,6 +2947,9 @@ export const Units = {
     legend_minato: {
         name: "나미카제 미나토",
         grade: Grades.LEGEND,
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_kushina: 1,
             unique_killerbee: 1,
@@ -2076,6 +2966,9 @@ export const Units = {
         name: "사루토비 히루젠",
         grade: Grades.LEGEND,
         title: "3대 호카게",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_enma: 1,
             unique_kurenai: 1,
@@ -2096,6 +2989,9 @@ export const Units = {
         name: "츠나데",
         grade: Grades.LEGEND,
         title: "창조재생",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_shizune: 1,
             hidden_hashirama: 1,
@@ -2111,6 +3007,9 @@ export const Units = {
         name: "카카시",
         grade: Grades.LEGEND,
         title: "카무이",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_kakashi: 1,
             unique_zabuza: 1,
@@ -2126,6 +3025,9 @@ export const Units = {
     legend_gui: {
         name: "마이트 가이",
         grade: Grades.LEGEND,
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_rocklee: 1,
             unique_neji: 1,
@@ -2142,6 +3044,9 @@ export const Units = {
         name: "록 리",
         grade: Grades.LEGEND,
         title: "6문 경문 해방",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_rocklee: 1,
             unique_neji: 1,
@@ -2158,6 +3063,9 @@ export const Units = {
         name: "아키미치 쵸지",
         grade: Grades.LEGEND,
         title: "각성",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             magic_shikamaru: 1,
             unique_sai: 1,
@@ -2175,6 +3083,9 @@ export const Units = {
     legend_shikamaru: {
         name: "나라 시카마루",
         grade: Grades.LEGEND,
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_hidan: 1,
             unique_kakuzu: 1,
@@ -2192,6 +3103,9 @@ export const Units = {
         name: "야마토",
         grade: Grades.LEGEND,
         title: "호카게 직속암부",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_yamato: 1,
             unique_sai: 1,
@@ -2221,6 +3135,9 @@ export const Units = {
         name: "사스케",
         grade: Grades.LEGEND,
         title: "스사노오 1단계",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_sasuke: 1,
             unique_chojuro: 1,
@@ -2236,6 +3153,9 @@ export const Units = {
     legend_shisui: {
         name: "우치하 시스이",
         grade: Grades.LEGEND,
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_itachi: 1,
             hidden_danzo: 1,
@@ -2251,6 +3171,9 @@ export const Units = {
         name: "이타치",
         grade: Grades.LEGEND,
         title: "스사노오 1단계",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_itachi: 1,
             hidden_kirin: 1,
@@ -2290,6 +3213,9 @@ export const Units = {
         name: "킬러비",
         grade: Grades.LEGEND,
         title: "미수화",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_killerbee: 1,
             unique_samui: 1,
@@ -2300,6 +3226,9 @@ export const Units = {
         name: "토비",
         grade: Grades.LEGEND,
         title: "달의 눈 계획",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_rin: 1,
             hidden_torune: 1,
@@ -2315,6 +3244,9 @@ export const Units = {
         name: "모모치 자부자",
         grade: Grades.LEGEND,
         title: "안개마을의 살인귀",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_zabuza: 1,
             unique_rocklee: 1,
@@ -2340,6 +3272,9 @@ export const Units = {
         name: "카부토",
         grade: Grades.LEGEND,
         title: "전장의 지배자",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             hidden_spy: 1,
             unique_sasori: 1,
@@ -2358,6 +3293,9 @@ export const Units = {
     legend_chiyo: {
         name: "치요 할멈",
         grade: Grades.LEGEND,
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             hidden_sasori: 1,
             unique_orochimaru: 1,
@@ -2367,6 +3305,9 @@ export const Units = {
         name: "가아라",
         grade: Grades.LEGEND,
         title: "카제카게",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_gaara: 1,
             unique_neji: 1,
@@ -2386,6 +3327,9 @@ export const Units = {
     legend_darui: {
         name: "다루이",
         grade: Grades.LEGEND,
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_samui: 1,
             unique_omoi: 1,
@@ -2402,6 +3346,9 @@ export const Units = {
     legend_dodai: {
         name: "도다이",
         grade: Grades.LEGEND,
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             hidden_temari: 1,
             unique_naruto: 1,
@@ -2411,6 +3358,9 @@ export const Units = {
         name: "니이 유키토",
         grade: Grades.LEGEND,
         title: "2미의 인주력",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             unique_hidan: 1,
             special_tobi: 1,
@@ -2426,6 +3376,9 @@ export const Units = {
         name: "야구라",
         grade: Grades.LEGEND,
         title: "3미의 인주력",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             special_tobi: 1,
             unique_rin: 1,
@@ -2456,6 +3409,9 @@ export const Units = {
         name: "한",
         grade: Grades.LEGEND,
         title: "5미의 인주력",
+        traits: [
+            UnitTraits.STUN_SINGLE
+        ],
         recipe: {
             special_tobi: 1,
             unique_itachi: 1,
@@ -2505,6 +3461,12 @@ export const Units = {
         name: "가리",
         grade: Grades.ELITE,
         title: "폭둔",
+        traits: [
+            UnitTraits.STUN_AOE_MAIN,
+            UnitTraits.ARMORSHRED_GARIPAKURA,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             unique_rocklee: 1,
             legend_deidara: 1,
@@ -2516,6 +3478,12 @@ export const Units = {
         name: "파쿠라",
         grade: Grades.ELITE,
         title: "작둔",
+        traits: [
+            UnitTraits.STUN_AOE_MAIN,
+            UnitTraits.ARMORSHRED_GARIPAKURA,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_maki: 1,
             legend_zabuza: 1,
@@ -2526,6 +3494,12 @@ export const Units = {
         name: "시노",
         grade: Grades.ELITE,
         title: "벌레술사",
+        traits: [
+            UnitTraits.STUN_AOE_MAIN,
+            UnitTraits.ARMORSHRED_KIBASHINO,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             unique_shino: 1,
             hidden_temari: 1,
@@ -2536,6 +3510,12 @@ export const Units = {
         name: "키바",
         grade: Grades.ELITE,
         title: "삼두랑",
+        traits: [
+            UnitTraits.STUN_AOE_MAIN,
+            UnitTraits.ARMORSHRED_KIBASHINO,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_kiba: 1,
             hidden_hinata: 1,
@@ -2548,6 +3528,13 @@ export const Units = {
         name: "하쿠",
         grade: Grades.ELITE,
         title: "마경빙정",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.ARMORSHRED_HAKUGUREN,
+            UnitTraits.SLOW_CONFUSION,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_zabuza: 1,
             legend_kakashi: 1,
@@ -2557,6 +3544,13 @@ export const Units = {
         name: "구렌",
         grade: Grades.ELITE,
         title: "정둔술사",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.ARMORSHRED_HAKUGUREN,
+            UnitTraits.SLOW_CONFUSION,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_kabuto: 1,
             hidden_hinata: 1,
@@ -2568,6 +3562,13 @@ export const Units = {
         name: "호즈키 겐게츠",
         grade: Grades.ELITE,
         title: "2대 미즈카게",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.ARMORSHRED_MUGEN,
+            UnitTraits.SLOW_CONFUSION,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             special_kabuto: 1,
             hidden_ao: 1,
@@ -2578,6 +3579,12 @@ export const Units = {
         name: "무우",
         grade: Grades.ELITE,
         title: "2대 츠치카게",
+        traits: [
+            UnitTraits.ARMORSHRED_MUGEN,
+            UnitTraits.SLOW_CONFUSION,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             special_kabuto: 1,
             legend_dodai: 1,
@@ -2590,6 +3597,12 @@ export const Units = {
         name: "라사",
         grade: Grades.ELITE,
         title: "4대 카제카게",
+        traits: [
+            UnitTraits.ARMORSHRED_RASA3RDA,
+            UnitTraits.SLOW_BINDING,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_gaara: 1,
             hidden_temari: 1,
@@ -2599,6 +3612,12 @@ export const Units = {
     elite_3rda: {
         name: "3대 라이카게",
         grade: Grades.ELITE,
+        traits: [
+            UnitTraits.ARMORSHRED_RASA3RDA,
+            UnitTraits.SLOW_BINDING,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             special_kabuto: 1,
             legend_dodai: 1,
@@ -2610,6 +3629,11 @@ export const Units = {
         name: "금은형제",
         grade: Grades.ELITE,
         title: "킨카쿠",
+        traits: [
+            UnitTraits.SLOW_BINDING,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_choji: 1,
             hidden_tobirama: 1,
@@ -2620,6 +3644,11 @@ export const Units = {
         name: "금은형제",
         grade: Grades.ELITE,
         title: "긴카쿠",
+        traits: [
+            UnitTraits.SLOW_CONFUSION,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_kitsuchi: 1,
             legend_kabuto: 1,
@@ -2630,6 +3659,10 @@ export const Units = {
         name: "나루토",
         grade: Grades.ELITE,
         title: "선인모드",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_sixtails: 1,
             hidden_jiraiya: 1,
@@ -2641,6 +3674,10 @@ export const Units = {
         name: "미후네",
         grade: Grades.ELITE,
         title: "사무라이의 군주",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_hanzo: 1,
             hidden_orochimaru: 1,
@@ -2651,6 +3688,10 @@ export const Units = {
         name: "오로치마루",
         grade: Grades.ELITE,
         title: "야마타의 술",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_orochimaru: 1,
             unique_anko: 1,
@@ -2662,6 +3703,11 @@ export const Units = {
         name: "외도마상",
         grade: Grades.ELITE,
         title: "미수 차크라",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_nagato: 1,
             legend_choji: 1,
@@ -2677,6 +3723,11 @@ export const Units = {
         name: "칸쿠로",
         grade: Grades.ELITE,
         title: "사소리",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             unique_kankuro: 1,
             legend_gaara: 1,
@@ -2687,6 +3738,11 @@ export const Units = {
         name: "테마리",
         grade: Grades.ELITE,
         title: "모래 마을의 고귀한 바람",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_temari: 1,
             legend_shikamaru: 1,
@@ -2697,6 +3753,10 @@ export const Units = {
         name: "키사메",
         grade: Grades.ELITE,
         title: "완전변형",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             unique_kisame: 1,
             hidden_shii: 1,
@@ -2713,6 +3773,12 @@ export const Units = {
         name: "우치하 이타치",
         grade: Grades.EPIC,
         title: "스사노오 3단계",
+        traits: [
+            UnitTraits.STUN_AOE_MAIN,
+            UnitTraits.ARMORSHRED_ITACHI,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_itachi: 1,
             legend_nagato: 1,
@@ -2729,6 +3795,13 @@ export const Units = {
         name: "우치하 시스이",
         grade: Grades.EPIC,
         title: "스사노오 3단계",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.STUN_AOE_MAIN,
+            UnitTraits.ARMORSHRED_SHISUI,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_shisui: 1,
             legend_itachi: 1,
@@ -2745,6 +3818,13 @@ export const Units = {
         name: "우치하 사스케",
         grade: Grades.EPIC,
         title: "스사노오 3단계",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.SLOW_BINDING,
+            UnitTraits.ARMORSHRED_SASUKE,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_sasuke: 1,
             hidden_kirin: 1,
@@ -2762,6 +3842,11 @@ export const Units = {
         name: "마이트 가이",
         grade: Grades.EPIC,
         title: "경문해제",
+        traits: [
+            UnitTraits.SLOW_PARALYSIS,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             legend_gui: 1,
             elite_kisame: 1
@@ -2777,6 +3862,11 @@ export const Units = {
         name: "우치하 오비토",
         grade: Grades.EPIC,
         title: "윤회안",
+        traits: [
+            UnitTraits.SLOW_PARALYSIS,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             legend_tobi: 1,
             legend_gui: 1,
@@ -2793,6 +3883,11 @@ export const Units = {
         name: "센쥬 토비라마",
         grade: Grades.EPIC,
         title: "호승기폭찰",
+        traits: [
+            UnitTraits.SLOW_DULL,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             hidden_tobirama: 1,
             elite_naruto: 1,
@@ -2803,6 +3898,11 @@ export const Units = {
         name: "하타케 카카시",
         grade: Grades.EPIC,
         title: "닌자연합군 1대장",
+        traits: [
+            UnitTraits.SLOW_DULL,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             legend_kakashi: 1,
             legend_choji: 1,
@@ -2819,6 +3919,11 @@ export const Units = {
         name: "이노시카쵸",
         grade: Grades.EPIC,
         title: "콤비네이션",
+        traits: [
+            UnitTraits.SLOW_DULL,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             legend_shikamaru: 1,
             legend_choji: 1,
@@ -2830,6 +3935,11 @@ export const Units = {
         name: "코난",
         grade: Grades.EPIC,
         title: "천사",
+        traits: [
+            UnitTraits.STUN_AOE_SUB,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             legend_nagato: 1,
             hidden_sasori: 1,
@@ -2841,6 +3951,14 @@ export const Units = {
         name: "오오츠츠키 모모시키",
         grade: Grades.EPIC,
         title: "붉은 열매 단을 연성하는 자",
+        traits: [
+            UnitTraits.SLOW_POISON,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
+        traits: [
+            UnitTraits.SLOW_POISON
+        ],
         recipe: {
             hidden_kurotsuchi: 1,
             legend_yamato: 1,
@@ -2858,6 +3976,11 @@ export const Units = {
         name: "카부토",
         grade: Grades.EPIC,
         title: "선인모드",
+        traits: [
+            UnitTraits.STUN_AOE_SUB,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_kabuto: 1,
             hidden_orochimaru: 1,
@@ -2869,6 +3992,11 @@ export const Units = {
         name: "사쿠라",
         grade: Grades.EPIC,
         title: "백호의 술",
+        traits: [
+            UnitTraits.BUFF,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             normal_sakura: 1,
             legend_chiyo: 1,
@@ -2886,6 +4014,11 @@ export const Units = {
         name: "츠나데",
         grade: Grades.EPIC,
         title: "백호의 술",
+        traits: [
+            UnitTraits.BUFF,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             legend_tsunade: 1,
             legend_shikamaru: 1,
@@ -2896,6 +4029,10 @@ export const Units = {
         name: "우치하 마다라",
         grade: Grades.EPIC,
         title: "윤회천생",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             legend_madara: 1,
             legend_tobi: 1,
@@ -2907,6 +4044,10 @@ export const Units = {
         name: "사루토비 히루젠",
         grade: Grades.EPIC,
         title: "예토전생",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             legend_hiruzen: 1,
             legend_yamato: 1,
@@ -2917,6 +4058,10 @@ export const Units = {
         name: "사이",
         grade: Grades.EPIC,
         title: "호시탐탄",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE
+        ],
         recipe: {
             legend_tsunade: 1,
             legend_kakashi: 1,
@@ -2928,6 +4073,11 @@ export const Units = {
         name: "10미",
         grade: Grades.EPIC,
         title: "모든 미수들의 집합체",
+        traits: [
+            UnitTraits.SLOW_PARALYSIS,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             elite_gedo: 1,
             hidden_gamakichi: 1,
@@ -2938,6 +4088,12 @@ export const Units = {
         name: "오오노키",
         grade: Grades.EPIC,
         title: "3대 츠치카게",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.SLOW_PARALYSIS,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_kurotsuchi: 1,
             hidden_akatsuchi: 1,
@@ -2955,6 +4111,11 @@ export const Units = {
         name: "지라이야",
         grade: Grades.EPIC,
         title: "선인모드",
+        traits: [
+            UnitTraits.SLOW_PARALYSIS,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_jiraiya: 1,
             legend_tsunade: 1,
@@ -2972,6 +4133,11 @@ export const Units = {
         name: "킬러에이",
         grade: Grades.EPIC,
         title: "4대 라이카게",
+        traits: [
+            UnitTraits.SLOW_DULL,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_darui: 1,
             legend_killerbee: 1,
@@ -2983,6 +4149,11 @@ export const Units = {
         name: "나루토",
         grade: Grades.EPIC,
         title: "미수화",
+        traits: [
+            UnitTraits.SLOW_DULL,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_sixtails: 1,
             legend_minato: 1,
@@ -3000,6 +4171,11 @@ export const Units = {
         name: "테루미메이",
         grade: Grades.EPIC,
         title: "5대 미즈카게",
+        traits: [
+            UnitTraits.SLOW_DULL,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_ao: 1,
             legend_zabuza: 1,
@@ -3012,6 +4188,11 @@ export const Units = {
         name: "가아라",
         grade: Grades.EPIC,
         title: "닌자 연합군 연대장",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_gaara: 1,
             legend_kakashi: 1,
@@ -3028,6 +4209,11 @@ export const Units = {
         name: "오오츠츠키 토네리",
         grade: Grades.EPIC,
         title: "하무라의 자손",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_hinata: 1,
             hidden_kirin: 1,
@@ -3045,6 +4231,11 @@ export const Units = {
         name: "우치하 마다라",
         grade: Grades.EPIC,
         title: "스사노오 3단계",
+        traits: [
+            UnitTraits.STUN_AOE_SUB,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_madara: 1,
             legend_darui: 1,
@@ -3062,6 +4253,11 @@ export const Units = {
         name: "페인 천도",
         grade: Grades.EPIC,
         title: "아카츠키의 리더",
+        traits: [
+            UnitTraits.SLOW_POISON,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_nagato: 1,
             legend_tobi: 1,
@@ -3073,6 +4269,10 @@ export const Units = {
         name: "소용돌이 제츠",
         grade: Grades.EPIC,
         title: "토비",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             unique_zetsu: 1,
             hidden_orochimaru: 1,
@@ -3084,6 +4284,10 @@ export const Units = {
         name: "센쥬 하시라마",
         grade: Grades.EPIC,
         title: "선인모드",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_tobirama: 1,
             legend_yamato: 1,
@@ -3095,6 +4299,10 @@ export const Units = {
         name: "텐텐",
         grade: Grades.EPIC,
         title: "파초선",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             unique_tenten: 1,
             unique_kakuzu: 1,
@@ -3113,6 +4321,10 @@ export const Units = {
         name: "야마나카 이노",
         grade: Grades.EPIC,
         title: "심전신의 술",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             unique_ino: 1,
             hidden_ao: 1,
@@ -3130,6 +4342,11 @@ export const Units = {
         name: "오로치마루",
         grade: Grades.EPIC,
         title: "선인모드",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_juugo: 1,
             elite_orochimaru: 1
@@ -3139,6 +4356,10 @@ export const Units = {
         name: "나미카제 미나토",
         grade: Grades.EPIC,
         title: "미수화",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             legend_minato: 1,
             legend_kushina: 1,
@@ -3149,6 +4370,10 @@ export const Units = {
         name: "히단",
         grade: Grades.EPIC,
         title: "사신화",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             unique_hidan: 1,
             unique_ino: 1,
@@ -3161,6 +4386,11 @@ export const Units = {
         name: "히나타",
         grade: Grades.EPIC,
         title: "유보쌍사권",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE
+        ],
         recipe: {
             hidden_hinata: 1,
             hidden_sixtails: 1,
@@ -3257,7 +4487,7 @@ export const Units = {
         recipe: {
             epic_sakura: 1,
             infinity_material_hundredseal: 1,
-            etc_chakra_misu: 1     
+            etc_chakra_misu: 1
         }
     },
     infinity_kurotsuchi: {
@@ -3474,7 +4704,7 @@ export const Units = {
         name: "메카나루토",
         grade: Grades.SPECIAL,
         title: "9999",
-        addendum: { 
+        addendum: {
             text: "네지 흡수",
             color: "#80FFFF"
         },
@@ -3493,7 +4723,7 @@ export const Units = {
         name: "메카나루토",
         grade: Grades.SPECIAL,
         title: "9999",
-        addendum: { 
+        addendum: {
             text: "6꼬리 흡수",
             color: "#80FFFF"
         },
@@ -3512,7 +4742,7 @@ export const Units = {
         name: "메카나루토",
         grade: Grades.SPECIAL,
         title: "9999",
-        addendum: { 
+        addendum: {
             text: "토비 흡수",
             color: "#FF0000"
         },
@@ -3531,7 +4761,7 @@ export const Units = {
         name: "메카나루토",
         grade: Grades.SPECIAL,
         title: "9999",
-        addendum: { 
+        addendum: {
             text: "완전체",
             color: "#FF0000"
         },
@@ -3706,7 +4936,7 @@ export const Units = {
             elite_naruto: 1
         }
     },
-    
+
     immortal_naruto: {
         name: "위장 스사노오",
         grade: Grades.IMMORTAL,
@@ -4161,12 +5391,18 @@ export const ActionMenus = {
             shortcut: "q",
             icon: "./images/exchange_normal_1.png",
             label: "노말 교환",
-            shortcutEnabled: false,
-            tooltipName: "노말 교환",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "노말 교환",
+                    color: "white"
+                }
+            ],
             tooltipDescription: [
                 [
                     {
-                        text: "팟쿤을 무작위 노말 유닛으로 교환합니다.",
+                        type: "text",
+                        text: "파쿤을 무작위 노말 유닛으로 교환합니다.",
                         color: "white"
                     }
                 ]
@@ -4179,12 +5415,18 @@ export const ActionMenus = {
             shortcut: "w",
             icon: "./images/exchange_magic_1.png",
             label: "매직 교환",
-            shortcutEnabled: false,
-            tooltipName: "매직 교환",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "매직 교환",
+                    color: "white"
+                }
+            ],
             tooltipDescription: [
                 [
                     {
-                        text: "팟쿤을 무작위 매직 유닛으로 교환합니다.",
+                        type: "text",
+                        text: "파쿤을 무작위 매직 유닛으로 교환합니다.",
                         color: "white"
                     }
                 ]
@@ -4197,12 +5439,18 @@ export const ActionMenus = {
             shortcut: "e",
             icon: "./images/exchange_normal_12.png",
             label: "노말 교환 x12",
-            shortcutEnabled: false,
-            tooltipName: "노말 교환(x12)",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "노말 교환(x12)",
+                    color: "white"
+                }
+            ],
             tooltipDescription: [
                 [
                     {
-                        text: "팟쿤 12마리를 무작위 노말 유닛으로 교환합니다.",
+                        type: "text",
+                        text: "파쿤 12마리를 무작위 노말 유닛으로 교환합니다.",
                         color: "white"
                     }
                 ]
@@ -4215,12 +5463,18 @@ export const ActionMenus = {
             shortcut: "r",
             icon: "./images/exchange_magic_12.png",
             label: "매직 교환 x12",
-            shortcutEnabled: false,
-            tooltipName: "매직 교환(x12)",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "매직 교환(x12)",
+                    color: "white"
+                }
+            ],
             tooltipDescription: [
                 [
                     {
-                        text: "팟쿤 12마리를 무작위 매직 유닛으로 교환합니다.",
+                        type: "text",
+                        text: "파쿤 12마리를 무작위 매직 유닛으로 교환합니다.",
                         color: "white"
                     }
                 ]
@@ -4233,12 +5487,18 @@ export const ActionMenus = {
             shortcut: "c",
             icon: "./images/exchange_normalmagic_half.png",
             label: "노말/매직 반반 교환",
-            shortcutEnabled: false,
-            tooltipName: "노말/매직 반반 교환",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "노말/매직 반반 교환",
+                    color: "white"
+                }
+            ],
             tooltipDescription: [
                 [
                     {
-                        text: "전체 팟쿤을 노말과 매직 유닛 반반으로 교환합니다.",
+                        type: "text",
+                        text: "전체 파쿤을 노말과 매직 유닛 반반으로 교환합니다.",
                         color: "white"
                     }
                 ]
@@ -4250,12 +5510,18 @@ export const ActionMenus = {
             shortcut: "z",
             icon: "./images/exchange_chakra.png",
             label: "기본 차크라",
-            shortcutEnabled: false,
-            tooltipName: "기본 차크라 교환",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "기본 차크라 교환",
+                    color: "white"
+                }
+            ],
             tooltipDescription: [
                 [
                     {
-                        text: "팟쿤을 기본 차크라로 교환합니다.",
+                        type: "text",
+                        text: "파쿤을 기본 차크라로 교환합니다.",
                         color: "white"
                     }
                 ]
@@ -4267,12 +5533,18 @@ export const ActionMenus = {
             shortcut: "x",
             icon: "./images/exchange_lumber.png",
             label: "목재 교환",
-            shortcutEnabled: false,
-            tooltipName: "목재 교환",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "목재 교환",
+                    color: "white"
+                }
+            ],
             tooltipDescription: [
                 [
                     {
-                        text: "팟쿤을 목재로 교환합니다.",
+                        type: "text",
+                        text: "파쿤을 목재로 교환합니다.",
                         color: "white"
                     }
                 ]
@@ -4280,19 +5552,76 @@ export const ActionMenus = {
         }
     ],
 
-    gacha: [
+    ninja: [
         {
             action: "gacha",
             targetId: "normalmagic",
             shortcut: "q",
             icon: "./images/gacha_normalmagic.png",
-            label: "노말/매직 뽑기",
-            tooltipName: "노말/매직 뽑기",
+            label: "하급 유닛 도박",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "하급 유닛 도박",
+                    color: "#C18484"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                    color: "yellow"
+                }
+            ],
             tooltipDescription: [
                 [
                     {
-                        text: "무작위 노말 또는 매직 유닛을 뽑습니다.",
-                        color: "white"
+                        type: "text",
+                        text: "노말 ~ 매직 유닛이 80% 확률로 랜덤 등장합니다.",
+                        color: "yellow"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "★ 하급도박 실패시, ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "0.25% ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "확률로 ",
+                        color: "#80FFFF"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "[???] ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "우즈마키 ",
+                        color: "yellow"
+                    },
+                    {
+                        type: "text",
+                        text: "히마와리 ",
+                        color: "#0279F0"
+                    },
+                    {
+                        type: "text",
+                        text: "등장 !!",
+                        color: "#80FFFF"
                     }
                 ]
             ]
@@ -4302,14 +5631,96 @@ export const ActionMenus = {
             targetId: "rare",
             shortcut: "w",
             icon: "./images/gacha_rare.png",
-            label: "레어 뽑기",
-            tooltipName: "레어 교환",
+            label: "중급 유닛 도박",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "중급 유닛 도박",
+                    color: "#C0C0C0"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "2",
+                    color: "yellow"
+                }
+            ],
             tooltipDescription: [
                 [
                     {
-                        text: "무작위 레어 유닛을 뽑습니다.",
-                        color: "white"
+                        type: "text",
+                        text: "레어 등급의 유닛이 70% 확률로 랜덤 등장합니다.",
+                        color: "yellow"
                     }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "☆ 중급도박 실패시, ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "77% ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "확률로 ",
+                        color: "#80FFFF"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "[닌자] ",
+                        color: GradeColors[Grades.NINJA].grade
+                    },
+                    {
+                        type: "text",
+                        text: "최하급 ",
+                        color: GradeColors[Grades.NINJA].name
+                    },
+                    {
+                        type: "text",
+                        text: "두루마리 ",
+                        color: GradeColors[Grades.NINJA].title
+                    },
+                    {
+                        type: "text",
+                        text: "획득 !!",
+                        color: "#80FFFF"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "★ 중급도박 실패시, 1% 확률로",
+                        color: "#0279F0"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "[???] ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "미츠키 ",
+                        color: "yellow"
+                    },
+                    {
+                        type: "text",
+                        text: "등장 !!",
+                        color: "#0279F0"
+                    }
+
                 ]
             ]
         },
@@ -4318,13 +5729,1129 @@ export const ActionMenus = {
             targetId: "unique",
             shortcut: "e",
             icon: "./images/gacha_unique.png",
-            label: "유니크 뽑기",
-            tooltipName: "유니크 교환",
+            label: "고급 유닛 도박",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "고급 유닛 도박",
+                    color: "#00FF80"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "4",
+                    color: "yellow"
+                }
+            ],
             tooltipDescription: [
                 [
                     {
-                        text: "무작위 유니크 유닛을 뽑습니다.",
-                        color: "white"
+                        type: "text",
+                        text: "유니크 등급의 유닛이 75% 확률로 랜덤 등장합니다.",
+                        color: "yellow"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "(성공시 일정 확률로 스페셜 등급 유닛이 나옵니다.)",
+                        color: "#0279F0"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "★ 고급도박 실패시, ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "2.5% ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "확률로",
+                        color: "#80FFFF"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "[???] ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "우즈마키 ",
+                        color: "yellow"
+                    },
+                    {
+                        type: "text",
+                        text: "보루토 ",
+                        color: "#0279F0"
+                    },
+                    {
+                        type: "text",
+                        text: "등장 !!",
+                        color: "#80FFFF"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "gacha",
+            targetId: "chakra",
+            shortcut: "r",
+            icon: "./images/gacha_chakra.png",
+            label: "차크라 도박",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "차크라 도박",
+                    color: "#008000"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_gold_border.png",
+                },
+                {
+                    type: "text",
+                    text: "100 ",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "3",
+                    color: "yellow"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "당신의 차크라 운은?",
+                        color: "#FFFF80"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "90%의 확률로 속성 차크라가 나옵니다.",
+                        color: "yellow"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "★ 차크라 도박 성공시 ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "각 1% ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "확률로",
+                        color: "#80FFFF"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "특수 차크라 ",
+                        color: "#80FF80"
+                    },
+                    {
+                        type: "text",
+                        text: "등장 !!!",
+                        color: "#80FFFF"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "☆ 차크라 도박 실패시, 7%의 확률로",
+                        color: "#80FFFF"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "[???] ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "사라다 ",
+                        color: "yellow"
+                    },
+                    {
+                        type: "text",
+                        text: "등장 !!",
+                        color: "#0279F0"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "exchange",
+            targetId: "podkun1",
+            shortcut: "u",
+            shortcutEnabled: false,
+            icon: "./images/UI_podkun.png",
+            label: "닌자 긴급 귀환(1)",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "닌자 긴급 귀환 !!!(1)",
+                    color: "red"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "플레이어의 모든 노말 & 매직 유닛을 파쿤으로 전환시킵니다.",
+                        color: "yellow"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "전환 후 복구가 불가능합니다. 신중히 결정하세요!!!",
+                        color: "red"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "※ 게임 플레이 중 1회 사용 가능",
+                        color: "#80FFFF"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "exchange",
+            targetId: "podkun2",
+            shortcut: "f",
+            shortcutEnabled: false,
+            icon: "./images/UI_podkun.png",
+            label: "닌자 긴급 귀환(2)",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "닌자 긴급 귀환 !!!(2)",
+                    color: "red"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "플레이어의 모든 노말 & 매직 유닛을 파쿤으로 전환시킵니다.",
+                        color: "yellow"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "전환 후 복구가 불가능합니다. 신중히 결정하세요!!!",
+                        color: "red"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "※ 게임 플레이 중 1회 사용 가능",
+                        color: "#80FFFF"
+                    }
+                ]
+            ]
+        }
+    ],
+    hokageHouse: [
+        {
+            action: "mission",
+            targetId: "rankD",
+            shortcut: "q",
+            icon: "./images/UI_hokageHouse_kakuzu.png",
+            label: "호카게 집무실_D 랭크 - 카쿠즈",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "D 랭크 ",
+                    color: "#C0C0C0"
+                },
+                {
+                    type: "text",
+                    text: "- ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: "카쿠즈",
+                    color: "#C0C0C0"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "닌자승 치리쿠의 시신을 가져간 카쿠즈를 추격하라!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "골드 50원",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "유니크 1개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankC",
+            reward: {
+                type: "resource",
+                id: Resources.LUMBER,
+                amount: 1
+            },
+            shortcut: "w",
+            icon: "./images/UI_hokageHouse_tobi.png",
+            label: "호카게 집무실_C 랭크 - 토비",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "C 랭크 ",
+                    color: "#FF8040"
+                },
+                {
+                    type: "text",
+                    text: "- ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: "토비",
+                    color: "#FF8040"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "4차 인계대전을 선포한 토비를 포획하라!!!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "나무 1개",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "유니크 2개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankB",
+            reward: {
+                type: "resource",
+                id: Resources.LUMBER,
+                amount: 2
+            },
+            shortcut: "e",
+            icon: "./images/UI_hokageHouse_kisame.png",
+            label: "호카게 집무실_B 랭크 - 호시가키 키사메",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "B 랭크 ",
+                    color: "#6F6FB7"
+                },
+                {
+                    type: "text",
+                    text: "- ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: "호시가키 키사메",
+                    color: "#6F6FB7"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "거북섬의 위치가 적힌 두루마리를 키사메에게서 탈환하라!!!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "나무 2개",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "유니크 2개 이상(단일 스턴 포함) 또는 히든 1개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankA",
+            reward: {
+                type: "resource",
+                id: Resources.LUMBER,
+                amount: 4
+            },
+            shortcut: "r",
+            icon: "./images/UI_hokageHouse_kabuto.png",
+            label: "호카게 집무실_A 랭크 - 카부토 선인모드",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "A 랭크 ",
+                    color: "#C0C0C0"
+                },
+                {
+                    type: "text",
+                    text: "- ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: "카부토 선인모드",
+                    color: "#C0C0C0"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "예토전생을 해제하기 위해 카부토에게서 예토전생의 해제 인을 알아내라!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "나무 4개",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "히든 1개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+    ],
+    infinity_material_1: [
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_hagoromo_plus",
+            shortcut: "q",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_hagoromo_plus.png",
+            label: "인피니티 재료_하고로모 양의 차크라",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "하고로모 양의 차크라",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_gui",
+            shortcut: "w",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_gui.png",
+            label: "인피니티 재료_마이트 가이의 각오",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "마이트 가이의 각오",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_hagoromo_minus",
+            shortcut: "e",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_hagoromo_minus.png",
+            label: "인피니티 재료_하고로모 음의 차크라",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "하고로모 음의 차크라",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_dojutsu_shisui",
+            shortcut: "r",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_dojutsu_shisui.png",
+            label: "인피니티 재료_시스이의 동력",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "시스이의 동력",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_darkzetsu",
+            shortcut: "u",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_darkzetsu.png",
+            label: "인피니티 재료_검은 제츠",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "검은 제츠",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_tentails_madara",
+            shortcut: "f",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_tentails_madara.png",
+            label: "인피니티 재료_10미 [마다라]",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "10미 [마다라]",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_tentails_obito",
+            shortcut: "d",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_tentails_obito.png",
+            label: "인피니티 재료_10미 [오비토]",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "10미 [오비토]",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_dojutsu_itachi",
+            shortcut: "g",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_dojutsu_itachi.png",
+            label: "인피니티 재료_이타치의 동력",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "이타치의 동력",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_dojutsu_obito",
+            shortcut: "z",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_dojutsu_obito.png",
+            label: "인피니티 재료_오비토의 동력",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "오비토의 동력",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_hanabi",
+            shortcut: "x",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_hanabi.png",
+            label: "인피니티 재료_휴우가 하나비",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "휴우가 하나비",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_shukaku",
+            shortcut: "c",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_shukaku.png",
+            label: "인피니티 재료_수학의 유대",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "수학의 유대",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        }
+    ],
+    infinity_material_2: [
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_dojutsu_madara",
+            shortcut: "q",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_dojutsu_madara.png",
+            label: "인피니티 재료_마다라의 동력",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "마다라의 동력",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_dan",
+            shortcut: "w",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_dan.png",
+            label: "인피니티 재료_차크라 열매 단",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "차크라 열매 단",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_hundredseal",
+            shortcut: "e",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_hundredseal.png",
+            label: "인피니티 재료_백호의 술 차크라",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "백호의 술 차크라",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_kinshiki",
+            shortcut: "r",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_kinshiki.png",
+            label: "인피니티 재료_오오츠츠키 킨시키",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "오오츠츠키 킨시키",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_hamura",
+            shortcut: "u",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_hamura.png",
+            label: "인피니티 재료_하무라의 차크라",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "하무라의 차크라",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_treasure",
+            shortcut: "f",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_treasure.png",
+            label: "인피니티 재료_육도 선인의 보구",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "육도 선인의 보구",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_yamanaka",
+            shortcut: "d",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_yamanaka.png",
+            label: "인피니티 재료_일족의 상징 - 보라색 싸리나무",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "일족의 상징 - 보라색 싸리나무",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_tsuchikage",
+            shortcut: "g",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_tsuchikage.png",
+            label: "인피니티 재료_츠치카게의 모자",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "츠치카게의 모자",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
+                    }
+                ]
+            ]
+        },
+        {
+            action: "buyInfinityMaterial",
+            targetId: "infinity_material_kashin",
+            shortcut: "z",
+            shortcutEnabled: false,
+            icon: "./images/infinity_material_kashin.png",
+            label: "인피니티 재료_카신 거사의 가면",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "[인피니티 재료]",
+                    color: GradeColors[Grades.INFINITY_MAT].grade
+                },
+                {
+                    type: "text",
+                    text: "카신 거사의 가면",
+                    color: GradeColors[Grades.INFINITY_MAT].name
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        text: "비용: 300 골드, 인피니티 위습 x 1",
+                        color: "yellow"
                     }
                 ]
             ]
@@ -4336,9 +6863,21 @@ export const CommandMenus = {
     sell: {
         icon: "./images/UI_sell.png",
         label: "판매",
-        tooltipName: {
-            normalMagic: "유닛 판매 노말/매직",
-            unique: "유닛 판매 유니크"
+        tooltipTitle: {
+            normalMagic: [
+                {
+                    type: "text",
+                    text: "유닛 판매 노말/매직",
+                    color: "white"
+                },
+            ],
+            unique: [
+                {
+                    type: "text",
+                    text: "유닛 판매 유니크",
+                    color: "white"
+                },
+            ],
         },
         tooltipDescription: {
             normalMagic: [
@@ -4349,7 +6888,7 @@ export const CommandMenus = {
                     { text: "70% 확률로 성공!", color: "#FF0000" }
                 ],
                 [
-                    { text: "성공시 팟쿤 1개 획득", color: "#FF0000" }
+                    { text: "성공시 파쿤 1개 획득", color: "#FF0000" }
                 ],
                 [
                     { text: "성공시 10%의 확률로 나무 1 획득", color: "#FF0000" }
@@ -4363,7 +6902,7 @@ export const CommandMenus = {
                     { text: "65% 확률로 성공!", color: "#FF0000" }
                 ],
                 [
-                    { text: "성공시 팟쿤 3개 획득", color: "#FF0000" }
+                    { text: "성공시 파쿤 3개 획득", color: "#FF0000" }
                 ],
                 [
                     { text: "성공시 10%의 확률로 나무 4 획득", color: "#FF0000" }
@@ -4381,7 +6920,13 @@ export const CommandMenus = {
     uncraft: {
         icon: "./images/UI_uncraft.png",
         label: "해체",
-        tooltipName: "유닛 해체",
+        tooltipTitle: [
+            {
+                type: "text",
+                text: "유닛 해체",
+                color: "white"
+            },
+        ],
         tooltipDescription: [
             [
                 { text: "유닛을 해체합니다.", color: "#FFFF00" }
