@@ -5,7 +5,7 @@ let currentCommands = new Map();
 
 const COMMAND_SHORTCUTS = [
     "q", "w", "e", "r",
-    "u", "f", "d", "g", 
+    "u", "f", "d", "g",
     "z", "x", "c", "v"
 ];
 
