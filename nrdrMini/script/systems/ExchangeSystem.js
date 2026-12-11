@@ -1,6 +1,8 @@
-import { Resources, PodkunExchangeSettings, UnitsByGrade, Grades } from "../data/GameData.js";
+import { Units, Resources, PodkunExchangeSettings, UnitsByGrade, Grades } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
 import { AddResource, RemoveResource, GetResourceCount } from "./ResourceSystem.js";
+
+const usedPodkunExchanges = new Set();
 
 // 무작위 유닛 선택
 function PickRandom(pool) {
@@ -27,12 +29,11 @@ function RollSuccess(successChance) {
 }
 
 // 교환 실패 결과
-function CreateFailureResult(reason, consumed, inventoryChanges = [], resourceChanges = []) {
+function CreateFailureResult(reason, inventoryChanges = [], resourceChanges = []) {
     return {
         success: false,
         type: "EXCHANGE",
         reason,
-        consumed,
         inventoryChanges,
         resourceChanges
     };
@@ -79,7 +80,7 @@ function ExchangePodkunForUnit(grade) {
     const resourceChange = ConsumePodkun();
 
     if (!resourceChange) {
-        return CreateFailureResult("INSUFFICIENT_RESOURCE", false);
+        return CreateFailureResult("INSUFFICIENT_RESOURCE");
     }
 
     const unitPool = UnitsByGrade[grade];
@@ -89,11 +90,12 @@ function ExchangePodkunForUnit(grade) {
     return {
         success: true,
         type: "EXCHANGE",
-        consumed: true,
-        reward: {
-            type: "unit",
-            unitId: targetId
-        },
+        rewards: [
+            {
+                type: "unit",
+                unitId: targetId
+            }
+        ],
         inventoryChanges: [inventoryChange],
         resourceChanges: [resourceChange]
     };
@@ -112,20 +114,18 @@ function ExchangePodkunForUnits(grade, amount) {
             break;
         }
 
-        rewards.push(result.reward);
+        rewards.push(...result.rewards);
         inventoryChanges.push(...result.inventoryChanges);
         resourceChanges.push(...result.resourceChanges);
     }
 
     if (rewards.length === 0) {
-        return CreateFailureResult("INSUFFICIENT_RESOURCE", false);
+        return CreateFailureResult("INSUFFICIENT_RESOURCE");
     }
 
     return {
         success: true,
         type: "EXCHANGE",
-        consumed: true,
-        consumedAmount: rewards.length,
         rewards,
         inventoryChanges: MergeInventoryChanges(inventoryChanges),
         resourceChanges: MergeResourceChanges(resourceChanges)
@@ -138,7 +138,7 @@ function ExchangePodkunForNormalMagic() {
     const exchangeAmount = Math.floor(podkunCount / 2);
 
     if (exchangeAmount === 0) {
-        return CreateFailureResult("INSUFFICIENT_RESOURCE", false);
+        return CreateFailureResult("INSUFFICIENT_RESOURCE");
     }
 
     const normalResult = ExchangePodkunForUnits(Grades.NORMAL, exchangeAmount);
@@ -162,8 +162,6 @@ function ExchangePodkunForNormalMagic() {
     return {
         success: rewards.length > 0,
         type: "EXCHANGE",
-        consumed: rewards.length > 0,
-        consumedAmount: rewards.length,
         rewards,
         inventoryChanges: MergeInventoryChanges(inventoryChanges),
         resourceChanges: MergeResourceChanges(resourceChanges)
@@ -176,11 +174,11 @@ function ExchangePodkunForBasicChakra() {
     const resourceChange = ConsumePodkun();
 
     if (!resourceChange) {
-        return CreateFailureResult("INSUFFICIENT_RESOURCE", false);
+        return CreateFailureResult("INSUFFICIENT_RESOURCE");
     }
 
     if (!RollSuccess(settings.successChance)) {
-        return CreateFailureResult("EXCHANGE_FAILED_CHAKRA", true, [], [resourceChange]);
+        return CreateFailureResult("EXCHANGE_FAILED_CHAKRA", [], [resourceChange]);
     }
 
     const inventoryChange = Inventory.AddUnit(settings.targetId, 1);
@@ -188,28 +186,28 @@ function ExchangePodkunForBasicChakra() {
     return {
         success: true,
         type: "EXCHANGE",
-        consumed: true,
-        reward: {
-            type: "unit",
-            unitId: settings.targetId
-        },
+        rewards: [
+            {
+                type: "unit",
+                unitId: settings.targetId
+            }
+        ],
         inventoryChanges: [inventoryChange],
         resourceChanges: [resourceChange]
     };
 }
 
 // 목재 교환
-// 목재 교환
 function ExchangePodkunForLumber() {
     const settings = PodkunExchangeSettings.lumber;
     const podkunChange = ConsumePodkun();
 
     if (!podkunChange) {
-        return CreateFailureResult("INSUFFICIENT_RESOURCE", false);
+        return CreateFailureResult("INSUFFICIENT_RESOURCE");
     }
 
     if (!RollSuccess(settings.successChance)) {
-        return CreateFailureResult("EXCHANGE_FAILED_LUMBER", true, [], [podkunChange]);
+        return CreateFailureResult("EXCHANGE_FAILED_LUMBER", [], [podkunChange]);
     }
 
     const amount = settings.amount;
@@ -227,19 +225,101 @@ function ExchangePodkunForLumber() {
     return {
         success: true,
         type: "EXCHANGE",
-        consumed: true,
-        reward: {
-            type: "resource",
-            resourceId: settings.resourceId,
-            amount
-        },
+        rewards: [
+            {
+                type: "resource",
+                resourceId: settings.resourceId,
+                amount
+            }
+        ],
         inventoryChanges: [],
         resourceChanges
     };
 }
 
+function ExchangeEveryNormalMagicUnitForPodkun(targetId) {
+    if (usedPodkunExchanges.has(targetId)) {
+        return {
+            success: false,
+            type: "EXCHANGE",
+            reason: "ALREADY_USED_PODKUN_EXCHANGE",
+            inventoryChanges: [],
+            resourceChanges: []
+        };
+    }
+
+    const inventory = Inventory.GetAll();
+
+    const inventoryChanges = [];
+    let normalCount = 0;
+    let magicCount = 0;
+    let totalPodkun = 0;
+
+
+    for (const [unitId, amount] of Object.entries(inventory)) {
+        const grade = Units[unitId].grade;
+
+        if (grade === Grades.NORMAL) {
+            normalCount += amount;
+        } else if (grade === Grades.MAGIC) {
+            magicCount += amount;
+        } else {
+            continue;
+        }
+
+        totalPodkun += amount;
+
+        inventoryChanges.push(
+            Inventory.RemoveUnit(unitId, amount)
+        );
+    }
+
+    if (totalPodkun === 0) {
+        return {
+            success: false,
+            type: "EXCHANGE",
+            reason: "NO_EXCHANGE_UNIT",
+            inventoryChanges: [],
+            resourceChanges: []
+        };
+    }
+
+    const resourceChanges = [
+        {
+            resourceId: Resources.PODKUN,
+            amount: totalPodkun,
+            count: AddResource(Resources.PODKUN, totalPodkun)
+        }
+    ];
+
+    usedPodkunExchanges.add(targetId);
+
+    return {
+        success: true,
+        type: "EXCHANGE",
+        subType: "PODKUN_BULK_EXCHANGE",
+        rewards: [
+            {
+                type: "resource",
+                resourceId: Resources.PODKUN,
+                amount: totalPodkun
+            }
+        ],
+        inventoryChanges,
+        resourceChanges,
+        exchangeDetails: {
+            normalCount,
+            magicCount
+        }
+    };
+}
+
+function Reset() {
+    usedPodkunExchanges.clear();
+}
+
 // 팟쿤 교환 분기
-export function Exchange(command) {
+function Exchange(command) {
     switch (command.targetId) {
         case "normal":
             return ExchangePodkunForUnits(Grades.NORMAL, command.amount);
@@ -256,7 +336,20 @@ export function Exchange(command) {
         case "lumber":
             return ExchangePodkunForLumber();
 
+        case "podkun1":
+            return ExchangeEveryNormalMagicUnitForPodkun(command.targetId);
+
+        case "podkun2":
+            return ExchangeEveryNormalMagicUnitForPodkun(command.targetId);
+
         default:
-            return CreateFailureResult("INVALID_EXCHANGE_TARGET", false);
+            return CreateFailureResult("INVALID_EXCHANGE_TARGET");
     }
 }
+
+const ExchangeSystem = {
+    Exchange,
+    Reset
+};
+
+export default ExchangeSystem;
