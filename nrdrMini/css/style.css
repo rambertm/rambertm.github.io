@@ -92,6 +92,86 @@ a:hover {
   font-size: 1.4rem;
 }
 
+
+.setup-mode-selector {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.setup-mode-option {
+  position: relative;
+  flex: 1;
+  max-width: 220px;
+  cursor: pointer;
+}
+
+.setup-mode-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.setup-mode-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 75px;
+  padding: 12px;
+
+  background: #252525;
+  border: 2px solid #454545;
+  border-radius: 8px;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.setup-mode-title {
+  color: #cccccc;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.setup-mode-description {
+  color: #999999;
+  font-size: 12px;
+  text-align: center;
+}
+
+.setup-mode-option:hover .setup-mode-content {
+  background: #303030;
+  border-color: #777777;
+}
+
+.setup-mode-option input:checked + .setup-mode-content {
+  background: #34352e;
+  border-color: #c5a94b;
+  box-shadow: 0 0 8px rgba(197, 169, 75, 0.25);
+}
+
+.setup-mode-option input:checked + .setup-mode-content .setup-mode-title {
+  color: #f0d477;
+}
+
+.setup-mode-option input:checked + .setup-mode-content .setup-mode-description {
+  color: #d0c49b;
+}
+
+.setup-mode-option:active .setup-mode-content {
+  transform: scale(0.97);
+}
+
+.setup-mode-option input:focus-visible + .setup-mode-content {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
 .setup-options-button {
   width: 100px;
   height: 50px;
@@ -108,6 +188,24 @@ a:hover {
   height: 64px;
   flex-shrink: 0;
   cursor: grab;
+}
+
+/* --------------------------------
+   Game Screen & Game container
+-------------------------------- */
+#game-screen {
+    position: relative;
+    width: var(--game-width);
+    height: var(--game-height);
+}
+
+.game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  padding: 12px;
+  background: var(--bg);
 }
 
 /* --------------------------------
@@ -188,21 +286,11 @@ a:hover {
    Main Layout
 -------------------------------- */
 
-.game-container {
-  position: relative;
-  width: var(--game-width);
-  height: var(--game-height);
-  margin: 0 auto;
-  padding: 12px;
-  background: var(--bg);
-}
-
 .main-layout {
   display: grid;
   grid-template-columns: 900px 1fr;
   gap: 12px;
   margin-top: 5px;
-  height: 840px;
 }
 
 /* --------------------------------
@@ -332,6 +420,13 @@ a:hover {
   overflow: visible;
 }
 
+.misu-panel,
+.limit-panel,
+.special-panel,
+.elite-panel,
+.epic-panel,
+.infinity-panel,
+.immortal-panel,
 .etc-panel,
 .ninja-panel,
 .special_material-panel,
@@ -486,11 +581,22 @@ a:hover {
 
 .action-panel {
   display: flex;
+  flex-direction: column;
   gap: 12px;
   padding: 12px;
   border: 1px solid var(--panel-border);
   background: var(--panel);
   border-radius: 3px;
+}
+
+.action-main {
+  display: flex;
+  gap: 8px;
+}
+
+.action-infinity-material {
+  display: flex;
+  gap: 8px;
 }
 
 .action-entry {
@@ -594,6 +700,7 @@ a:hover {
     position: absolute;
     bottom: calc(100% + 8px);
     left: 0;
+    width: 343px;
 
     padding: 8px 12px;
     background: #171717;
@@ -602,7 +709,8 @@ a:hover {
     border-radius: 3px;
     font-size: 16px;
 
-    white-space: nowrap;
+    white-space: normal;
+    word-break: keep-all;
     z-index: 100;
     pointer-events: none;
 }
@@ -611,11 +719,6 @@ a:hover {
     display: flex;
     flex-direction: column;
     gap: 10px;
-}
-
-.tooltip-name,
-.tooltip-description {
-    white-space: pre-line;
 }
 
 .tooltip-section-title {
@@ -637,17 +740,8 @@ a:hover {
     gap: 5px;
 }
 
-.tooltip-unit-grade {
-    white-space: nowrap;
-}
-
-.tooltip-unit-name {
-    white-space: nowrap;
-}
-
 .tooltip-unit-extra {
     color: #ffffff;
-    white-space: nowrap;
     font-size: 15px;
 }
 
@@ -655,6 +749,81 @@ a:hover {
     display: flex;
     flex-direction: column;
     gap: 2px;
+}
+
+.tooltip-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.tooltip-title-shortcut {
+    color: #ffff00;
+    font-size: 15px;
+}
+
+.tooltip-cost {
+  display: flex;
+  gap: 5px;
+}
+
+.tooltip-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.tooltip-description {
+  margin-top: 5px;
+}
+
+.main-layout {
+    position: relative;
+}
+
+/* --------------------------------
+   Important message
+-------------------------------- */
+
+#important-message-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    pointer-events: none;
+}
+
+.important-message-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 2px 2px 4px black;
+}
+
+.important-message-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.important-message-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
 }
 
 /* --------------------------------
