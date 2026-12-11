@@ -1,17 +1,18 @@
-﻿import Utils from "../utils/Utils.js";
+import Utils from "../utils/Utils.js";
 
 let contentElement;
 
 const ActionDisplayName = {
     podkun: "팟쿤 교환",
-    gacha: "닌자 도구점"
+    gacha: "닌자 도구점",
+    mission: "호카게 집무실",
 }
 
 function Clear() {
     contentElement.replaceChildren();
 }
 
-function ShowUnitInfo(unitId){
+function ShowUnitInfo(unitId) {
     const displayData = Utils.GetUnitDisplayData(unitId);
     if (!displayData) return null;
 
