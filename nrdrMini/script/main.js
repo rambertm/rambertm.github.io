@@ -1,3 +1,4 @@
+import { GameModes } from "./data/GameData.js";
 import InputController from "./ui/InputController.js";
 import InventoryUI from "./ui/InventoryUI.js";
 import CommandUI from "./ui/CommandUI.js";
@@ -5,12 +6,12 @@ import ResourceUI from "./ui/ResourceUI.js";
 import TooltipUI from "./ui/TooltipUI.js";
 import DialogueUI from "./ui/DialogueUI.js";
 import SetupUI from "./ui/SetupUI.js";
-import GameFlowSystem from "./systems/GameFlowSystem.js";
+import StageGameSystem from "./systems/StageGameSystem.js";
 import AudioManager from "./ui/AudioManager.js";
 import AssetLoader from "./ui/AssetLoader.js";
 import SelectionInfoUI from "./ui/SelectionInfoUI.js";
 
-function InitializeGame(unitOrders) {
+function InitializeGame({ mode, unitOrders }) {
     // 화면 전환
     document.querySelector("#setup-screen").hidden = true;
     document.querySelector("#game-screen").hidden = false;
@@ -27,7 +28,15 @@ function InitializeGame(unitOrders) {
     InputController.Initialize();
 
     // 게임 시작
-    GameFlowSystem.StartGame();
+    switch (mode) {
+        case GameModes.STAGE:
+            StageGameSystem.StartGame();
+            break;
+
+        case GameModes.QUIZ:
+            // 추후 QuizSystem.StartGame() 연결
+            break;
+    }
 }
 
 async function Main() {
