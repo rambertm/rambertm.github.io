@@ -1,4 +1,4 @@
-﻿import { Units } from "../data/GameData.js";
+import { Units } from "../data/GameData.js";
 
 function PreloadImage(src) {
     return new Promise(resolve => {
