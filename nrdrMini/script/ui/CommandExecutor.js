@@ -1,15 +1,19 @@
 import { TextCommandTargets } from "../data/GameData.js";
 import { Craft, Uncraft } from "../systems/RecipeSystem.js";
 import { Sell } from "../systems/SellSystem.js";
-import { Exchange } from "../systems/ExchangeSystem.js";
-import { Gacha } from  "../systems/GachaSystem.js";
+import ExchangeSystem from "../systems/ExchangeSystem.js";
+import { Gacha } from "../systems/GachaSystem.js";
+import InfinityMaterialSystem from "../systems/InfinityMaterialSystem.js";
+import MissionSystem from "../systems/MissionSystem.js";
 
 const commandHandlers = {
     craft: (command) => Craft(command.targetId),
     uncraft: (command) => Uncraft(command.targetId),
     sell: (command) => Sell(command.targetId),
-    exchange: (command) => Exchange(command),
+    exchange: (command) => ExchangeSystem.Exchange(command),
     gacha: (command) => Gacha(command.targetId),
+    buyInfinityMaterial: (command) => InfinityMaterialSystem.Buy(command.targetId),
+    mission: (command) => MissionSystem.Start(command.targetId),
 };
 
 function Execute(command) {
