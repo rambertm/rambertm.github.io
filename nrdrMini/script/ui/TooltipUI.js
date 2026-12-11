@@ -1,18 +1,7 @@
 import { Units, GradeNames, GradeColors } from "../data/GameData.js";
 
-let tooltip = null;
-
-let unitTooltip = null;
-
-let targetSection = null;
-let targetRow = null;
-
-let recipeSection = null;
-let materials = null;
-
-let generalTooltip = null;
-let generalTitle = null;
-let generalDescription = null;
+let tooltip, unitTooltip, targetSection, targetRow, recipeSection, materials;
+let generalTooltip, generalTitle, generalCost, generalDescription;
 
 function CreateUnitRow(unitId, extraText) {
     const unit = Units[unitId];
@@ -110,36 +99,67 @@ function ShowUnitTooltip(targetId, shortcut) {
     tooltip.hidden = false;
 }
 
-function ShowGeneralTooltip(command) {
-    const name = command.tooltipName;
-    const description = command.tooltipDescription;
+function CreateTooltipSegment(segment) {
+    if (segment.type === "icon") {
+        const image = document.createElement("img");
+        image.src = segment.src;
+        image.className = "tooltip-icon";
+        image.alt = segment.alt ?? "";
 
-    generalTitle.textContent = name ?? "";
-    let extra = null;
-    if (command.shortcutEnabled !== false) {
-        extra = document.createElement("span");
-        extra.className = "tooltip-unit-extra";
-        extra.textContent = ` (${command.shortcut.toUpperCase()})`;
+        return image;
     }
-    if (extra) {
+
+    const span = document.createElement("span");
+    span.textContent = segment.text ?? "";
+    span.style.color = segment.color ?? "white";
+
+    return span;
+}
+
+function ShowGeneralTooltip(command) {
+    const title = command.tooltipTitle ?? [];
+    const cost = command.tooltipCost ?? [];
+    const description = command.tooltipDescription ?? [];
+
+    // 제목 생성
+    generalTitle.replaceChildren();
+
+    for (const segment of title) {
+        generalTitle.append(
+            CreateTooltipSegment(segment)
+        );
+    }
+
+    // 단축키 표시
+    if (command.shortcutEnabled !== false && command.shortcut) {
+        const extra = document.createElement("span");
+        extra.className = "tooltip-title-shortcut";
+        extra.textContent = ` (${command.shortcut.toUpperCase()})`;
         generalTitle.append(extra);
     }
 
+    // 비용 생성
+    generalCost.replaceChildren();
+    for (const segment of cost) {
+        generalCost.append(
+            CreateTooltipSegment(segment)
+        );
+    }
+
+
+    // 본문 생성
     generalDescription.replaceChildren();
 
-    for (const line of description ?? []) {
+    for (const line of description) {
         const lineElement = document.createElement("div");
 
         for (const segment of line) {
-            const span = document.createElement("span");
-
-            span.textContent = segment.text;
-            span.style.color = segment.color ?? "white";
-
-            lineElement.appendChild(span);
+            lineElement.append(
+                CreateTooltipSegment(segment)
+            );
         }
 
-        generalDescription.appendChild(lineElement);
+        generalDescription.append(lineElement);
     }
 
     unitTooltip.hidden = true;
@@ -181,6 +201,7 @@ function Initialize() {
 
     generalTooltip = tooltip.querySelector(".tooltip-general");
     generalTitle = generalTooltip.querySelector(".tooltip-title");
+    generalCost = generalTooltip.querySelector(".tooltip-cost");
     generalDescription = generalTooltip.querySelector(".tooltip-description");
 
     Hide();
