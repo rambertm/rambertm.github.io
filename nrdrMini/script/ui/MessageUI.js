@@ -4,8 +4,13 @@ import Utils from "../utils/Utils.js";
 
 const messageOverlay = document.querySelector(".message-overlay");
 const messageLog = document.querySelector(".message-log");
+const importantMessageOverlay = document.querySelector("#important-message-overlay");
+const importantMessageContent = importantMessageOverlay.querySelector(".important-message-content");
 
 const MESSAGE_DURATION = 6000;
+const IMPORTANT_MESSAGE_DURATION = 3500;
+
+let importantMessageTimer = null;
 
 function GetResourceDisplayName(resourceId) {
     switch (resourceId) {
@@ -44,7 +49,6 @@ function CreateMessage(text, color) {
     return message;
 }
 
-
 function CreateResourceRewardMessage(resources) {
     const entries = Object.entries(resources ?? {});
 
@@ -57,7 +61,7 @@ function CreateResourceRewardMessage(resources) {
         return `${name} ${amount}${unit}`;
     });
 
-    return `${message.join(", ")}이 지급되었습니다.`;
+    return `자원 지급: ${message.join(", ")}`;
 }
 
 function CreateStageRewardUnitMessage(unitId, reason) {
@@ -185,7 +189,7 @@ function CreateUncraftMessage(result) {
 
             case "INSUFFICIENT_TARGET":
                 return CreateMessage("해체할 대상이 없습니다.", "red");
-            
+
             case "UNCRAFT_FAILED":
                 return CreateMessage("유닛 해체 실패 ...", "red");
         }
@@ -201,15 +205,18 @@ function CreateUncraftMessage(result) {
             CreateMessage(`10% 확률 당첨!!! (+${result.bonusLumberAmount} 목재)`, "green")
         );
     }
-    
+
     return messages;
 }
 
 function CreateGachaMessage(result) {
     if (!result.success) {
         switch (result.reason) {
-            case "INSUFFICIENT_RESOURCE":
+            case "INSUFFICIENT_RESOURCE_LUMBER":
                 return CreateMessage("목재가 부족합니다.");
+
+            case "INSUFFICIENT_RESOURCE_GOLD":
+                return CreateMessage("골드가 부족합니다.");
 
             case "GACHA_FAILED":
                 return CreateMessage(`${result.gachaName} 실패...`, "red");
@@ -218,11 +225,15 @@ function CreateGachaMessage(result) {
         return null;
     }
 
-    if (result.reward?.type === "unit") {
-        return CreateUnitMessage(result.reward.unitId, "획득!");
+    const messages = [];
+
+    for (const reward of result.rewards ?? []) {
+        if (reward.type === "unit") {
+            messages.push(CreateUnitMessage(reward.unitId, "획득!"));
+        }
     }
 
-    return null;
+    return messages;
 }
 
 function CreateSellMessage(result) {
@@ -271,6 +282,36 @@ function CreateSellMessage(result) {
     return messages;
 }
 
+function CreateNormalExchangeMessage(result) {
+    const rewards = result.rewards;
+    const messages = [];
+
+    if (rewards) {
+        for (const reward of rewards) {
+            if (reward.type === "unit") {
+                messages.push(CreateUnitMessage(reward.unitId, "획득!"));
+            } else if (reward.type === "resource" && reward.resourceId === Resources.LUMBER) {
+                messages.push(CreateMessage(`+${reward.amount} 나무 획득!`, "green"));
+            }
+        }
+    }
+    return messages;
+}
+
+function CreatePodkunBulkExchangeMessage(result) {
+    const { normalCount, magicCount } = result.exchangeDetails;
+    const totalCount = normalCount + magicCount;
+
+    return [
+        CreateMessage(`노말: ${normalCount}개`, "white"),
+        CreateMessage(`매직: ${magicCount}개`, "#0279F0"),
+        CreateMessage(
+            `총 ${totalCount}개의 노말, 매직 유닛이 팟쿤으로 전환되었습니다!`,
+            "yellow"
+        )
+    ];
+}
+
 function CreateExchangeMessage(result) {
     if (!result.success) {
         switch (result.reason) {
@@ -279,23 +320,78 @@ function CreateExchangeMessage(result) {
 
             case "INSUFFICIENT_RESOURCE":
                 return CreateMessage("팟쿤이 부족합니다.", "red");
-            
+
             case "EXCHANGE_FAILED_CHAKRA":
                 return CreateMessage("※ 차크라 획득에 실패하였습니다...", "red");
 
             case "EXCHANGE_FAILED_LUMBER":
                 return CreateMessage("나무 획득 실패!", "red");
+            
+            case "ALREADY_USED_PODKUN_EXCHANGE":
+                return CreateMessage("이미 사용하였습니다.", "red");
+
+            case "NO_EXCHANGE_UNIT":
+                return CreateMessage("교환할 수 있는 노말, 매직 유닛이 없습니다.", "red");
+        }
+    }
+
+    switch (result.subType) {
+        case "PODKUN_BULK_EXCHANGE":
+            return CreatePodkunBulkExchangeMessage(result);
+
+        default:
+            return CreateNormalExchangeMessage(result);
+    }
+}
+
+function CreateBuyInfinityMaterialMessage(result) {
+    if (!result.success) {
+        switch (result.reason) {
+            case "ALREADY_PURCHASED":
+                return CreateMessage("이미 해당 인피니티 재료를 획득했습니다.", "red");
+
+            case "INSUFFICIENT_RESOURCES":
+                return CreateMessage("재료가 부족합니다.(인피니티 위습 + 300 골드 필요)", "red");
+
         }
     }
 
     const reward = result.reward;
-    if (reward){
+    if (reward) {
         if (reward.type === "unit") {
             return CreateUnitMessage(result.reward.unitId, "획득!");
-        }else if (reward.type === "resource" && reward.resourceId === Resources.LUMBER) {
-            return CreateMessage(`+${reward.amount} 나무 획득!`, "green")
         }
     }
+}
+
+function CreateMissionMessage(result) {
+    if (!result.success) {
+        switch (result.reason) {
+            case "INVALID_MISSION":
+                return CreateMessage("임무 정의가 없어 수행할 수 없습니다.", "red");
+
+            case "MISSION_LIMIT_REACHED":
+                return CreateMessage("이미 해당 임무를 수행하였습니다.", "red");
+
+            case "INSUFFICIENT_RESOURCE":
+                return CreateMessage("재료가 부족합니다.", "red");
+
+            case "CONDITION_NOT_MET":
+                return CreateMessage("임무 수행의 필요조건을 충족하지 못했습니다.", "red");
+        }
+    }
+
+    const messages = [];
+
+    for (const reward of result.rewards ?? []) {
+        if (reward.type === "unit") {
+            messages.push(CreateUnitMessage(reward.unitId, "획득!", "임무 완료: "));
+        } else if (reward.type === "resource") {
+            messages.push(CreateMessage(`임무 완료: ${reward.amount} ${GetResourceDisplayName(reward.resourceId)} 획득!!`, "yellow"));
+        }
+    }
+
+    return messages;
 }
 
 function CreateSystemMessage(message) {
@@ -353,6 +449,12 @@ function ShowResult(result) {
         case "EXCHANGE":
             message = CreateExchangeMessage(result);
             break;
+        case "INFINITY_MATERIALS":
+            message = CreateBuyInfinityMaterialMessage(result);
+            break;
+        case "MISSION":
+            message = CreateMissionMessage(result);
+            break;
     }
 
     if (!message) return;
@@ -366,6 +468,56 @@ function ShowResult(result) {
             element.remove();
         }
     }, MESSAGE_DURATION);
+}
+
+function CreateImportantMessageSegment(segment) {
+    if (segment.type === "icon") {
+        const image = document.createElement("img");
+        image.src = segment.src;
+        image.alt = segment.alt ?? "";
+        image.className = "important-message-icon";
+
+        return image;
+    }
+
+    const span = document.createElement("span");
+    span.textContent = segment.text ?? "";
+    span.style.color = segment.color ?? "white";
+
+    return span;
+}
+
+function CreateImportantMessageLine(segments) {
+    const line = document.createElement("div");
+    line.className = "important-message-line";
+
+    for (const segment of segments) {
+        line.appendChild(CreateImportantMessageSegment(segment));
+    }
+
+    return line;
+}
+
+function ShowImportantMessage(lines) {
+    if (!lines?.length) return;
+
+    clearTimeout(importantMessageTimer);
+
+    importantMessageContent.replaceChildren();
+
+    for (const segments of lines) {
+        importantMessageContent.appendChild(
+            CreateImportantMessageLine(segments)
+        );
+    }
+
+    importantMessageOverlay.hidden = false;
+
+    importantMessageTimer = setTimeout(() => {
+        importantMessageOverlay.hidden = true;
+        importantMessageContent.replaceChildren();
+        importantMessageTimer = null;
+    }, IMPORTANT_MESSAGE_DURATION);
 }
 
 function ShowStageStart(settings, rewardResult) {
@@ -399,9 +551,17 @@ function ShowStageStart(settings, rewardResult) {
 
     messageLog.replaceChildren();
     ShowSystemMessages(messages);
+
+    ShowImportantMessage(settings.importantMessage);
 }
 
 function Reset() {
+    clearTimeout(importantMessageTimer);
+    importantMessageTimer = null;
+
+    importantMessageOverlay.hidden = true;
+    importantMessageContent.textContent = "";
+
     messageOverlay.replaceChildren();
     messageLog.replaceChildren();
 }
