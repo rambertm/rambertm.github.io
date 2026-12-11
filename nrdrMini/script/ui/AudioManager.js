@@ -6,6 +6,16 @@ const audioCache = new Map();
 const Sounds = {
     STAGE_1: "./sounds/STAGE_1.mp3",
     STAGE_2: "./sounds/STAGE_2.mp3",
+    STAGE_3: "./sounds/STAGE_3.mp3",
+    STAGE_4: "./sounds/STAGE_4.mp3",
+    STAGE_5: "./sounds/STAGE_5.mp3",
+    STAGE_6: "./sounds/STAGE_6.mp3",
+    STAGE_7: "./sounds/STAGE_7.mp3",
+    STAGE_8: "./sounds/STAGE_8.mp3",
+    STAGE_9: "./sounds/STAGE_9.mp3",
+    STAGE_10: "./sounds/STAGE_10.mp3",
+    STAGE_11: "./sounds/STAGE_11.mp3",
+    STAGE_12: "./sounds/STAGE_12.mp3",
     STAGE_FINISH: "./sounds/STAGE_FINISH.mp3",
     CRAFT_SUCCESS: "./sounds/craft_success.mp3",
 };
@@ -89,7 +99,7 @@ function PlayBGM(soundId) {
     if (!audio) return;
 
     currentBGM = audio.cloneNode();
-    currentBGM.loop = true;
+    currentBGM.loop = false;
     currentBGM.play().catch(console.warn);
 }
 
