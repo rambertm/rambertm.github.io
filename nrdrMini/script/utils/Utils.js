@@ -1,4 +1,4 @@
-﻿import { Units, GradeNames, GradeColors } from "../data/GameData.js";
+import { Units, GradeNames, GradeColors } from "../data/GameData.js";
 
 const HasBatchim = (char) => {
     const code = char.charCodeAt(0);
