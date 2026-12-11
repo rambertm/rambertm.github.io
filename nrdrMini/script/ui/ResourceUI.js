@@ -25,9 +25,7 @@ function Reset() {
 function Initialize() {
     resourceElements.clear();
 
-     const podkunEntry = document.querySelector(
-        '.action-entry[data-action-id="podkun"]'
-    );
+    const podkunEntry = document.querySelector('.action-entry[data-action-id="podkun"]');
 
     if (podkunEntry) {
         resourceElements.set(
