@@ -16,6 +16,13 @@ const ORDERED_GRADES = new Set([
     Grades.MAGIC,
 ]);
 
+const ALWAYS_SHOW_GRADES = new Set([
+    Grades.UNIQUE,
+    Grades.RARE,
+    Grades.HIDDEN,
+    Grades.LEGEND,
+]);
+
 const DYNAMIC_GRADES = [
     Grades.UNIQUE,
     Grades.RARE,
@@ -26,7 +33,7 @@ const DYNAMIC_GRADES = [
     Grades.SPECIAL,
     Grades.ELITE,
     Grades.EPIC,
-    Grades.INFINITY,    
+    Grades.INFINITY,
     Grades.IMMORTAL,
     Grades.INFINITY_MAT,
     Grades.IMMORTAL_MAT,
@@ -143,6 +150,18 @@ function SetUnitOrders(unitOrders) {
     }
 }
 
+function UpdateDynamicGradePanelVisibility(grade) {
+    const panel = dynamicGradePanels.get(grade);
+
+    if (!panel) return;
+
+    if (ALWAYS_SHOW_GRADES.has(grade)) {
+        return;
+    }
+
+    panel.hidden = panel.children.length === 0;
+}
+
 function CreateDynamicUnit(unitId, grade) {
     const panel = dynamicGradePanels.get(grade);
 
@@ -172,6 +191,9 @@ function UpdateDynamicUnit(unitId, grade, amount) {
 
         element.root.parentElement.remove();
         unitElements.delete(unitId);
+
+        UpdateDynamicGradePanelVisibility(grade);
+
         return;
     }
 
@@ -185,6 +207,7 @@ function UpdateDynamicUnit(unitId, grade, amount) {
     }
 
     UpdateUnitDisplay(unitId, element, amount);
+    UpdateDynamicGradePanelVisibility(grade);
 }
 
 function UpdateUnitCount(unitId, amount) {
