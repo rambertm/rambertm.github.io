@@ -2800,6 +2800,10 @@ export const Units = {
             {
                 target: "epic_orochimaru",
                 shortcut: "z"
+            },
+            {
+                target: "limit_kimimaro",
+                shortcut: "x"
             }
         ],
     },
