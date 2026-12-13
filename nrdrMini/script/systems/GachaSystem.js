@@ -67,6 +67,80 @@ function ExecuteGacha(unitPool, settings) {
     };
 }
 
+function ExecuteRareGacha(settings) {
+    // 목재 소비
+    if (!RemoveResource(Resources.LUMBER, settings.lumberCost)) {
+        return {
+            success: false,
+            type: "GACHA",
+            reason: "INSUFFICIENT_RESOURCE_LUMBER",
+            inventoryChanges: [],
+            resourceChanges: []
+        };
+    }
+
+    const lumberCount = GetResourceCount(Resources.LUMBER);
+    const resourceChanges = [
+        {
+            resourceId: Resources.LUMBER,
+            amount: -settings.lumberCost,
+            count: lumberCount
+        }
+    ];
+
+    const unitPool = UnitsByGrade[Grades.RARE];
+
+    // 1차 성공 판정
+    if (Math.random() < settings.successChance) {
+        const targetId = PickRandom(unitPool);
+        const inventoryChange = Inventory.AddUnit(targetId, 1);
+
+        return {
+            success: true,
+            type: "GACHA",
+            rewards: [
+                {
+                    type: "unit",
+                    unitId: targetId
+                }
+            ],
+            inventoryChanges: [inventoryChange],
+            resourceChanges
+        };
+    }
+
+    // 1차 실패 후 2차 보상 판정
+    if (Math.random() < settings.ninjaScrollChance) {
+        const targetId = "ninja_scroll_1";
+        const inventoryChange = Inventory.AddUnit(targetId, 1);
+
+        return {
+            success: false,
+            type: "GACHA",
+            reason: "GACHA_FAILED_BUT_REWARDED",
+            gachaName: settings.gachaName,
+            rewards: [
+                {
+                    type: "unit",
+                    unitId: targetId
+                }
+            ],
+            inventoryChanges: [inventoryChange],
+            resourceChanges
+        };
+    }
+
+    // 1차 실패 및 2차 보상 실패
+    return {
+        success: false,
+        type: "GACHA",
+        reason: "GACHA_FAILED",
+        gachaName: settings.gachaName,
+        inventoryChanges: [],
+        resourceChanges
+    };
+}
+
 function ExecuteUniqueGacha(settings) {
     // 목재 소비
     if (!RemoveResource(Resources.LUMBER, settings.lumberCost)) {
@@ -211,16 +285,10 @@ function ExecuteChakraGacha(settings) {
 export function Gacha(targetId) {
     switch (targetId) {
         case "normalmagic":
-            return ExecuteGacha(
-                NORMAL_MAGIC_POOL,
-                GachaSettings.normalMagic
-            );
+            return ExecuteGacha(NORMAL_MAGIC_POOL, GachaSettings.normalMagic);
 
         case "rare":
-            return ExecuteGacha(
-                UnitsByGrade[Grades.RARE],
-                GachaSettings.rare
-            );
+            return ExecuteRareGacha(GachaSettings.rare);
 
         case "unique":
             return ExecuteUniqueGacha(GachaSettings.unique);

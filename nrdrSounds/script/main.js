@@ -314,6 +314,11 @@ const UNIT_GROUPS = [
         skill: true,
       },
       {
+        id: "infinity_gaara",
+        name: "가아라",
+        skill: false,
+      },
+      {
         id: "infinity_kakashi",
         name: "카카시",
         skill: true,

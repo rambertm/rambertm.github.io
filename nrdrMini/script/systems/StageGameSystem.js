@@ -65,6 +65,27 @@ function ResolveRewardUnitId(reward) {
     }
 }
 
+function GiveUnitBonusRewards(unitId, settings, inventoryChanges, rewardUnits) {
+    const bonusRewards = settings.initialRewards?.bonusRewards;
+
+    if (!bonusRewards?.unitIds.includes(unitId)) return;
+
+    for (const reward of bonusRewards.rewards) {
+        if (reward.type !== "unit") continue;
+
+        for (let i = 0; i < reward.amount; i++) {
+            inventoryChanges.push(
+                Inventory.AddUnit(reward.unitId, 1)
+            );
+
+            rewardUnits.push({
+                unitId: reward.unitId,
+                reason: "추가 보상"
+            });
+        }
+    }
+}
+
 function GiveInitialRewards(settings) {
     const rewardUnits = [];
     const rewardResources = [];
@@ -84,6 +105,8 @@ function GiveInitialRewards(settings) {
                 unitId,
                 reason: reward.reason
             });
+
+            GiveUnitBonusRewards(unitId, settings, inventoryChanges, rewardUnits);
         }
     }
 

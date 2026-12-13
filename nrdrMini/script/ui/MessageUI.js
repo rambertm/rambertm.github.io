@@ -210,6 +210,9 @@ function CreateUncraftMessage(result) {
 }
 
 function CreateGachaMessage(result) {
+    const messages = [];
+    let rewardPrefix = "";
+
     if (!result.success) {
         switch (result.reason) {
             case "INSUFFICIENT_RESOURCE_LUMBER":
@@ -220,16 +223,23 @@ function CreateGachaMessage(result) {
 
             case "GACHA_FAILED":
                 return CreateMessage(`${result.gachaName} 실패...`, "red");
+
+            case "GACHA_FAILED_BUT_REWARDED":
+                messages.push(
+                    CreateMessage(`${result.gachaName} 실패`, "red")
+                );
+                rewardPrefix = `${result.gachaName} 실패로 `;
+                break;
         }
-
-        return null;
     }
-
-    const messages = [];
 
     for (const reward of result.rewards ?? []) {
         if (reward.type === "unit") {
-            messages.push(CreateUnitMessage(reward.unitId, "획득!"));
+            const suffix = rewardPrefix ? "획득!!!" : "획득!";
+
+            messages.push(
+                CreateUnitMessage(reward.unitId, suffix, rewardPrefix)
+            );
         }
     }
 

@@ -329,13 +329,14 @@ export const GachaSettings = {
     normalMagic: {
         gachaName: "하급 도박",
         lumberCost: 1,
-        successChance: 0.7
+        successChance: 0.8
     },
 
     rare: {
         gachaName: "중급 도박",
         lumberCost: 2,
-        successChance: 0.75
+        successChance: 0.70,
+        ninjaScrollChance: 0.77
     },
 
     unique: {
@@ -417,6 +418,12 @@ export const StageSettings = [
                     grade: Grades.UNIQUE,
                     amount: 1,
                     reason: "솔로플레이 보상"
+                },
+                {
+                    type: "fixed",
+                    unitId: "ninja_scroll_1",
+                    amount: 1,
+                    reason: "솔로 플레이 보상"
                 }
             ],
             resources: {
@@ -554,6 +561,18 @@ export const StageSettings = [
                     reason: "난이도 효과 보상"
                 }
             ],
+            bonusRewards: {
+                unitIds: [
+                    "legend_yugito", "legend_yagura", "legend_roshi", "legend_han", "legend_utakata", "legend_fuu"
+                ],
+                rewards: [
+                    {
+                        type: "unit",
+                        unitId: "etc_chakra_element",
+                        amount: 2
+                    }
+                ]
+            },
             resources: {
                 [Resources.PODKUN]: 32,
                 [Resources.LUMBER]: 10,
@@ -1071,6 +1090,7 @@ export const StageSettings = [
                 [Resources.GOLD]: 100,
                 [Resources.PODKUN]: 49,
                 [Resources.LUMBER]: 36,
+                [Resources.INFINITY_WISP]: 3,
             }
         },
 
@@ -1268,7 +1288,23 @@ export const TextCommandTargets = {
     "사소리 조합": "hidden_sasori",
     "sasori": "hidden_sasori",
     "닌자도 조합": "hidden_ninjado",
-    "ninjado": "hidden_ninjado"
+    "ninjado": "hidden_ninjado",
+
+    "육도선인의 눈을 물려받은 자": "limit_indra",
+    "otsutsuki indra": "limit_indra",
+    "육도선인의 육체를 물려받은 자": "limit_asura",
+    "otsutsuki asura": "limit_asura",
+
+    "두 사람의 유대감": "immortal_naruto",
+    "majestic susanoo naruto": "immortal_naruto",
+    "또 한명의 호카게": "immortal_sasuke",
+    "majestic susanoo sasuke": "immortal_sasuke",
+    "안녕과 질서를 가져온 자": "immortal_hagoromo",
+    "otsutsuki hagoromo": "immortal_hagoromo",
+    "신목의 부활을 꾀하는 자": "immortal_momoshiki",
+    "otsutsuki momoshiki": "immortal_momoshiki",
+    "나의 의지는 카구야다": "immortal_kaguya",
+    "otsutsuki kaguya": "immortal_kaguya",
 };
 
 export const Units = {
@@ -2235,7 +2271,7 @@ export const Units = {
                 shortcut: "z"
             },
             {
-                target: "legend_gui",
+                target: "legend_guy",
                 shortcut: "x"
             },
             {
@@ -3022,7 +3058,7 @@ export const Units = {
             }
         ],
     },
-    legend_gui: {
+    legend_guy: {
         name: "마이트 가이",
         grade: Grades.LEGEND,
         traits: [
@@ -3035,7 +3071,7 @@ export const Units = {
         },
         recipeMenu: [
             {
-                target: "epic_gui",
+                target: "epic_guy",
                 shortcut: "z"
             }
         ],
@@ -3461,6 +3497,7 @@ export const Units = {
         name: "가리",
         grade: Grades.ELITE,
         title: "폭둔",
+        entrySound: "./sounds/elite_gari_entry.mp3",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.ARMORSHRED_GARIPAKURA,
@@ -3478,6 +3515,7 @@ export const Units = {
         name: "파쿠라",
         grade: Grades.ELITE,
         title: "작둔",
+        entrySound: "./sounds/elite_pakura_entry.mp3",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.ARMORSHRED_GARIPAKURA,
@@ -3494,6 +3532,7 @@ export const Units = {
         name: "시노",
         grade: Grades.ELITE,
         title: "벌레술사",
+        entrySound: "./sounds/elite_shino_entry.mp3",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.ARMORSHRED_KIBASHINO,
@@ -3510,6 +3549,7 @@ export const Units = {
         name: "키바",
         grade: Grades.ELITE,
         title: "삼두랑",
+        entrySound: "./sounds/elite_kiba_entry.mp3",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.ARMORSHRED_KIBASHINO,
@@ -3528,6 +3568,7 @@ export const Units = {
         name: "하쿠",
         grade: Grades.ELITE,
         title: "마경빙정",
+        entrySound: "./sounds/elite_haku_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.ARMORSHRED_HAKUGUREN,
@@ -3544,6 +3585,7 @@ export const Units = {
         name: "구렌",
         grade: Grades.ELITE,
         title: "정둔술사",
+        entrySound: "./sounds/elite_guren_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.ARMORSHRED_HAKUGUREN,
@@ -3562,6 +3604,7 @@ export const Units = {
         name: "호즈키 겐게츠",
         grade: Grades.ELITE,
         title: "2대 미즈카게",
+        entrySound: "./sounds/elite_gengetsu_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.ARMORSHRED_MUGEN,
@@ -3579,6 +3622,7 @@ export const Units = {
         name: "무우",
         grade: Grades.ELITE,
         title: "2대 츠치카게",
+        entrySound: "./sounds/elite_muu_entry.mp3",
         traits: [
             UnitTraits.ARMORSHRED_MUGEN,
             UnitTraits.SLOW_CONFUSION,
@@ -3597,6 +3641,7 @@ export const Units = {
         name: "라사",
         grade: Grades.ELITE,
         title: "4대 카제카게",
+        entrySound: "./sounds/elite_rasa_entry.mp3",
         traits: [
             UnitTraits.ARMORSHRED_RASA3RDA,
             UnitTraits.SLOW_BINDING,
@@ -3612,6 +3657,7 @@ export const Units = {
     elite_3rda: {
         name: "3대 라이카게",
         grade: Grades.ELITE,
+        entrySound: "./sounds/elite_3rda_entry.mp3",
         traits: [
             UnitTraits.ARMORSHRED_RASA3RDA,
             UnitTraits.SLOW_BINDING,
@@ -3629,6 +3675,7 @@ export const Units = {
         name: "금은형제",
         grade: Grades.ELITE,
         title: "킨카쿠",
+        entrySound: "./sounds/elite_kinkaku_entry.mp3",
         traits: [
             UnitTraits.SLOW_BINDING,
             UnitTraits.LINE_DAMAGE,
@@ -3644,6 +3691,7 @@ export const Units = {
         name: "금은형제",
         grade: Grades.ELITE,
         title: "긴카쿠",
+        entrySound: "./sounds/elite_ginkaku_entry.mp3",
         traits: [
             UnitTraits.SLOW_CONFUSION,
             UnitTraits.LINE_DAMAGE,
@@ -3659,6 +3707,7 @@ export const Units = {
         name: "나루토",
         grade: Grades.ELITE,
         title: "선인모드",
+        entrySound: "./sounds/elite_naruto_entry.mp3",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -3674,6 +3723,7 @@ export const Units = {
         name: "미후네",
         grade: Grades.ELITE,
         title: "사무라이의 군주",
+        entrySound: "./sounds/elite_mifune_entry.mp3",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -3688,6 +3738,7 @@ export const Units = {
         name: "오로치마루",
         grade: Grades.ELITE,
         title: "야마타의 술",
+        entrySound: "./sounds/elite_orochimaru_entry.mp3",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -3703,6 +3754,7 @@ export const Units = {
         name: "외도마상",
         grade: Grades.ELITE,
         title: "미수 차크라",
+        entrySound: "./sounds/elite_gedo_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -3723,6 +3775,7 @@ export const Units = {
         name: "칸쿠로",
         grade: Grades.ELITE,
         title: "사소리",
+        entrySound: "./sounds/elite_kankuro_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -3738,6 +3791,7 @@ export const Units = {
         name: "테마리",
         grade: Grades.ELITE,
         title: "모래 마을의 고귀한 바람",
+        entrySound: "./sounds/elite_temari_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -3753,6 +3807,7 @@ export const Units = {
         name: "키사메",
         grade: Grades.ELITE,
         title: "완전변형",
+        entrySound: "./sounds/elite_kisame_entry.mp3",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -3773,6 +3828,7 @@ export const Units = {
         name: "우치하 이타치",
         grade: Grades.EPIC,
         title: "스사노오 3단계",
+        entrySound: "./sounds/epic_itachi_entry.mp3",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.ARMORSHRED_ITACHI,
@@ -3795,6 +3851,7 @@ export const Units = {
         name: "우치하 시스이",
         grade: Grades.EPIC,
         title: "스사노오 3단계",
+        entrySound: "./sounds/epic_shisui_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.STUN_AOE_MAIN,
@@ -3818,6 +3875,7 @@ export const Units = {
         name: "우치하 사스케",
         grade: Grades.EPIC,
         title: "스사노오 3단계",
+        entrySound: "./sounds/epic_sasuke_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.SLOW_BINDING,
@@ -3838,22 +3896,23 @@ export const Units = {
             }
         ]
     },
-    epic_gui: {
+    epic_guy: {
         name: "마이트 가이",
         grade: Grades.EPIC,
         title: "경문해제",
+        entrySound: "./sounds/epic_guy_entry.mp3",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE
         ],
         recipe: {
-            legend_gui: 1,
+            legend_guy: 1,
             elite_kisame: 1
         },
         recipeMenu: [
             {
-                target: "infinity_gui",
+                target: "infinity_guy",
                 shortcut: "z"
             }
         ]
@@ -3862,6 +3921,7 @@ export const Units = {
         name: "우치하 오비토",
         grade: Grades.EPIC,
         title: "윤회안",
+        entrySound: "./sounds/epic_obito_entry.mp3",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -3869,7 +3929,7 @@ export const Units = {
         ],
         recipe: {
             legend_tobi: 1,
-            legend_gui: 1,
+            legend_guy: 1,
             legend_minato: 1
         },
         recipeMenu: [
@@ -3883,6 +3943,7 @@ export const Units = {
         name: "센쥬 토비라마",
         grade: Grades.EPIC,
         title: "호승기폭찰",
+        entrySound: "./sounds/epic_tobirama_entry.mp3",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -3898,6 +3959,7 @@ export const Units = {
         name: "하타케 카카시",
         grade: Grades.EPIC,
         title: "닌자연합군 1대장",
+        entrySound: "./sounds/epic_kakashi_entry.mp3",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -3919,6 +3981,7 @@ export const Units = {
         name: "이노시카쵸",
         grade: Grades.EPIC,
         title: "콤비네이션",
+        entrySound: "./sounds/epic_inoshikacho_entry.mp3",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -3935,6 +3998,7 @@ export const Units = {
         name: "코난",
         grade: Grades.EPIC,
         title: "천사",
+        entrySound: "./sounds/epic_konan_entry.mp3",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.LINE_DAMAGE,
@@ -3951,6 +4015,7 @@ export const Units = {
         name: "오오츠츠키 모모시키",
         grade: Grades.EPIC,
         title: "붉은 열매 단을 연성하는 자",
+        entrySound: "./sounds/epic_momoshiki_entry.mp3",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.LINE_DAMAGE,
@@ -3976,6 +4041,7 @@ export const Units = {
         name: "카부토",
         grade: Grades.EPIC,
         title: "선인모드",
+        entrySound: "./sounds/epic_kabuto_entry.mp3",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.LINE_DAMAGE,
@@ -3992,6 +4058,7 @@ export const Units = {
         name: "사쿠라",
         grade: Grades.EPIC,
         title: "백호의 술",
+        entrySound: "./sounds/epic_sakura_entry.mp3",
         traits: [
             UnitTraits.BUFF,
             UnitTraits.LINE_DAMAGE,
@@ -4014,6 +4081,7 @@ export const Units = {
         name: "츠나데",
         grade: Grades.EPIC,
         title: "백호의 술",
+        entrySound: "./sounds/epic_tsunade_entry.mp3",
         traits: [
             UnitTraits.BUFF,
             UnitTraits.LINE_DAMAGE,
@@ -4029,6 +4097,7 @@ export const Units = {
         name: "우치하 마다라",
         grade: Grades.EPIC,
         title: "윤회천생",
+        entrySound: "./sounds/epic_madaraRebirth_entry.mp3",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE
@@ -4044,6 +4113,7 @@ export const Units = {
         name: "사루토비 히루젠",
         grade: Grades.EPIC,
         title: "예토전생",
+        entrySound: "./sounds/epic_hiruzen_entry.mp3",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE
@@ -4058,6 +4128,7 @@ export const Units = {
         name: "사이",
         grade: Grades.EPIC,
         title: "호시탐탄",
+        entrySound: "./sounds/epic_sai_entry.mp3",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE
@@ -4073,6 +4144,7 @@ export const Units = {
         name: "10미",
         grade: Grades.EPIC,
         title: "모든 미수들의 집합체",
+        entrySound: "./sounds/epic_tentails_entry.mp3",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -4088,6 +4160,7 @@ export const Units = {
         name: "오오노키",
         grade: Grades.EPIC,
         title: "3대 츠치카게",
+        entrySound: "./sounds/epic_ohnoki_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.SLOW_PARALYSIS,
@@ -4111,6 +4184,7 @@ export const Units = {
         name: "지라이야",
         grade: Grades.EPIC,
         title: "선인모드",
+        entrySound: "./sounds/epic_jiraiya_entry.mp3",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -4119,7 +4193,7 @@ export const Units = {
         recipe: {
             hidden_jiraiya: 1,
             legend_tsunade: 1,
-            legend_gui: 1,
+            legend_guy: 1,
             unique_enma: 1
         },
         recipeMenu: [
@@ -4133,6 +4207,7 @@ export const Units = {
         name: "킬러에이",
         grade: Grades.EPIC,
         title: "4대 라이카게",
+        entrySound: "./sounds/epic_killerA_entry.mp3",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -4149,6 +4224,7 @@ export const Units = {
         name: "나루토",
         grade: Grades.EPIC,
         title: "미수화",
+        entrySound: "./sounds/epic_naruto_entry.mp3",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -4171,6 +4247,7 @@ export const Units = {
         name: "테루미메이",
         grade: Grades.EPIC,
         title: "5대 미즈카게",
+        entrySound: "./sounds/epic_terumi_entry.mp3",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -4188,6 +4265,7 @@ export const Units = {
         name: "가아라",
         grade: Grades.EPIC,
         title: "닌자 연합군 연대장",
+        entrySound: "./sounds/epic_gaara_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -4209,6 +4287,7 @@ export const Units = {
         name: "오오츠츠키 토네리",
         grade: Grades.EPIC,
         title: "하무라의 자손",
+        entrySound: "./sounds/epic_toneri_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -4231,6 +4310,7 @@ export const Units = {
         name: "우치하 마다라",
         grade: Grades.EPIC,
         title: "스사노오 3단계",
+        entrySound: "./sounds/epic_madaraSusanoo_entry.mp3",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.LINE_DAMAGE,
@@ -4253,6 +4333,7 @@ export const Units = {
         name: "페인 천도",
         grade: Grades.EPIC,
         title: "아카츠키의 리더",
+        entrySound: "./sounds/epic_pain_entry.mp3",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.LINE_DAMAGE,
@@ -4269,6 +4350,7 @@ export const Units = {
         name: "소용돌이 제츠",
         grade: Grades.EPIC,
         title: "토비",
+        entrySound: "./sounds/epic_zetsu_entry.mp3",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4284,6 +4366,7 @@ export const Units = {
         name: "센쥬 하시라마",
         grade: Grades.EPIC,
         title: "선인모드",
+        entrySound: "./sounds/epic_hashirama_entry.mp3",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4299,6 +4382,7 @@ export const Units = {
         name: "텐텐",
         grade: Grades.EPIC,
         title: "파초선",
+        entrySound: "./sounds/epic_tenten_entry.mp3",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4321,6 +4405,7 @@ export const Units = {
         name: "야마나카 이노",
         grade: Grades.EPIC,
         title: "심전신의 술",
+        entrySound: "./sounds/epic_ino_entry.mp3",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4342,6 +4427,7 @@ export const Units = {
         name: "오로치마루",
         grade: Grades.EPIC,
         title: "선인모드",
+        entrySound: "./sounds/epic_orochimaru_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.BOSS_DAMAGE,
@@ -4356,6 +4442,7 @@ export const Units = {
         name: "나미카제 미나토",
         grade: Grades.EPIC,
         title: "미수화",
+        entrySound: "./sounds/epic_minato_entry.mp3",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4370,6 +4457,7 @@ export const Units = {
         name: "히단",
         grade: Grades.EPIC,
         title: "사신화",
+        entrySound: "./sounds/epic_hidan_entry.mp3",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4386,6 +4474,7 @@ export const Units = {
         name: "히나타",
         grade: Grades.EPIC,
         title: "유보쌍사권",
+        entrySound: "./sounds/epic_hinata_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.BOSS_DAMAGE,
@@ -4414,6 +4503,14 @@ export const Units = {
         name: "이타치",
         grade: Grades.INFINITY,
         title: "완성체 스사노오",
+        entrySound: "./sounds/infinity_itachi_entry.mp3",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.STUN_AOE_MAIN,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+            UnitTraits.ARMORSHRED_ITACHI
+        ],
         recipe: {
             epic_itachi: 1,
             infinity_material_dojutsu_itachi: 1,
@@ -4424,6 +4521,13 @@ export const Units = {
         name: "시스이",
         grade: Grades.INFINITY,
         title: "완성체 스사노오",
+        entrySound: "./sounds/infinity_shisui_entry.mp3",
+        traits: [
+            UnitTraits.STUN_AOE_MAIN,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+            UnitTraits.ARMORSHRED_SHISUI
+        ],
         recipe: {
             epic_shisui: 1,
             infinity_material_dojutsu_shisui: 1,
@@ -4434,19 +4538,32 @@ export const Units = {
         name: "사스케",
         grade: Grades.INFINITY,
         title: "음의 힘",
+        entrySound: "./sounds/infinity_sasuke_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_BINDING,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+            UnitTraits.ARMORSHRED_SASUKE
+        ],
         recipe: {
             epic_sasuke: 1,
             infinity_material_hagoromo_minus: 1,
             etc_chakra_misu: 1
         }
     },
-    infinity_gui: {
+    infinity_guy: {
         name: "마이트 가이",
         grade: Grades.INFINITY,
         title: "사문",
+        entrySound: "./sounds/infinity_guy_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_PARALYSIS,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+        ],
         recipe: {
-            epic_gui: 1,
-            infinity_material_gui: 1,
+            epic_guy: 1,
+            infinity_material_guy: 1,
             etc_chakra_misu: 1
         }
     },
@@ -4454,6 +4571,12 @@ export const Units = {
         name: "우치하 오비토",
         grade: Grades.INFINITY,
         title: "10미의 인주력",
+        entrySound: "./sounds/infinity_obito_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_PARALYSIS,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+        ],
         recipe: {
             epic_obito: 1,
             infinity_material_tentails_obito: 1,
@@ -4464,6 +4587,12 @@ export const Units = {
         name: "카카시",
         grade: Grades.INFINITY,
         title: "완성체 스사노오",
+        entrySound: "./sounds/infinity_kakashi_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_DULL,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+        ],
         recipe: {
             epic_kakashi: 1,
             infinity_material_dojutsu_obito: 1,
@@ -4474,6 +4603,12 @@ export const Units = {
         name: "오오츠츠키 모모시키",
         grade: Grades.INFINITY,
         title: "킨시키의 단을 흡수",
+        entrySound: "./sounds/infinity_momoshiki_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_POISON,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+        ],
         recipe: {
             epic_momoshiki: 1,
             infinity_material_dan: 1,
@@ -4484,6 +4619,12 @@ export const Units = {
         name: "하루노 사쿠라",
         grade: Grades.INFINITY,
         title: "백호의 술 The Last",
+        entrySound: "./sounds/infinity_sakura_entry.mp3",
+        traits: [
+            UnitTraits.BUFF,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+        ],
         recipe: {
             epic_sakura: 1,
             infinity_material_hundredseal: 1,
@@ -4494,6 +4635,13 @@ export const Units = {
         name: "쿠로츠치",
         grade: Grades.INFINITY,
         title: "4대 츠치카게",
+        entrySound: "./sounds/infinity_kurotsuchi_entry.mp3",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.SLOW_PARALYSIS,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_ohnoki: 1,
             infinity_material_tsuchikage: 1,
@@ -4504,6 +4652,12 @@ export const Units = {
         name: "카신 거사",
         grade: Grades.INFINITY,
         title: "지라이야의 클론",
+        entrySound: "./sounds/infinity_kashin_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_PARALYSIS,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_jiraiya: 1,
             infinity_material_kashin: 1,
@@ -4514,6 +4668,11 @@ export const Units = {
         name: "나루토",
         grade: Grades.INFINITY,
         title: "양의 힘",
+        entrySound: "./sounds/infinity_naruto_entry.mp3",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_naruto: 1,
             infinity_material_hagoromo_plus: 1,
@@ -4524,6 +4683,12 @@ export const Units = {
         name: "사폭의 가아라",
         grade: Grades.INFINITY,
         title: "5대 카제카게",
+        entrySound: "./sounds/infinity_gaara_entry.mp3",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_gaara: 1,
             infinity_material_shukaku: 1,
@@ -4534,6 +4699,11 @@ export const Units = {
         name: "오오츠츠키 토네리",
         grade: Grades.INFINITY,
         title: "전생안",
+        entrySound: "./sounds/infinity_toneri_entry.mp3",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_toneri: 1,
             infinity_material_hanabi: 1,
@@ -4544,6 +4714,12 @@ export const Units = {
         name: "우치하 마다라",
         grade: Grades.INFINITY,
         title: "완성체 스사노오",
+        entrySound: "./sounds/infinity_madara_entry.mp3",
+        traits: [
+            UnitTraits.STUN_AOE_SUB,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_madara_susanoo: 1,
             infinity_material_dojutsu_madara: 1,
@@ -4554,6 +4730,11 @@ export const Units = {
         name: "텐텐",
         grade: Grades.INFINITY,
         title: "The Last",
+        entrySound: "./sounds/infinity_tenten_entry.mp3",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_tenten: 1,
             infinity_material_treasure: 1,
@@ -4564,6 +4745,11 @@ export const Units = {
         name: "야마나카 이노",
         grade: Grades.INFINITY,
         title: "The Last",
+        entrySound: "./sounds/infinity_ino_entry.mp3",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_ino: 1,
             infinity_material_yamanaka: 1,
@@ -4574,6 +4760,11 @@ export const Units = {
         name: "휴우가 히나타",
         grade: Grades.INFINITY,
         title: "The Last",
+        entrySound: "./sounds/infinity_hinata_entry.mp3",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_hinata: 1,
             infinity_material_hamura: 1,
@@ -4585,9 +4776,15 @@ export const Units = {
         name: "록리",
         grade: Grades.SPECIAL,
         title: "취권",
+        entrySound: "./sounds/special_rocklee_entry.mp3",
+        traits: [
+            UnitTraits.STUN_AOE_MAIN,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_rocklee: 1,
-            legend_gui: 1,
+            legend_guy: 1,
             unique_sai: 1,
             unique_orochimaru: 1
         }
@@ -4596,6 +4793,11 @@ export const Units = {
         name: "카쿠즈",
         grade: Grades.SPECIAL,
         title: "예토전생",
+        entrySound: "./sounds/special_kakuzu_entry.mp3",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             unique_kakuzu: 1,
             unique_kakashi: 1,
@@ -4608,6 +4810,12 @@ export const Units = {
         name: "테루미메이",
         grade: Grades.SPECIAL,
         title: "노처녀 히스테리",
+        entrySound: "./sounds/special_terumi_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_DULL,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_terumi: 1,
             special_material_mizukage: 1,
@@ -4618,6 +4826,12 @@ export const Units = {
         name: "나가토",
         grade: Grades.SPECIAL,
         title: "예토전생",
+        entrySound: "./sounds/special_nagato_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_POISON,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_pain: 1,
             special_material_nagato: 1
@@ -4627,6 +4841,12 @@ export const Units = {
         name: "Killer A",
         grade: Grades.SPECIAL,
         title: "뇌둔 차크라 MAX",
+        entrySound: "./sounds/special_killerA_entry.mp3",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_killera: 1,
             special_material_raikage: 1,
@@ -4636,6 +4856,11 @@ export const Units = {
     special_kinshiki: {
         name: "오오츠츠키 킨시키",
         grade: Grades.SPECIAL,
+        entrySound: "./sounds/special_kinshiki_entry.mp3",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+        ],
         recipe: {
             hidden_kitsuchi: 1,
             legend_gaara: 1,
@@ -4648,6 +4873,12 @@ export const Units = {
         name: "네지",
         grade: Grades.SPECIAL,
         title: "정해진 운명을 극복한 자",
+        entrySound: "./sounds/special_neji_entry.mp3",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             hidden_kiba: 1,
             legend_rocklee: 1,
@@ -4659,6 +4890,11 @@ export const Units = {
         name: "휴우가",
         grade: Grades.SPECIAL,
         title: "하나비",
+        traits: [
+            UnitTraits.STUN_SINGLE,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             hidden_hinata: 1,
             legend_shikamaru: 1,
@@ -4670,6 +4906,11 @@ export const Units = {
     special_gamakichi: {
         name: "가마키치",
         grade: Grades.SPECIAL,
+        entrySound: "./sounds/special_gamakichi_entry.mp3",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             hidden_gamakichi: 1,
             legend_minato: 1,
@@ -4681,6 +4922,11 @@ export const Units = {
         name: "메카나루토",
         grade: Grades.SPECIAL,
         title: "7610",
+        entrySound: "./sounds/special_mechanaruto7610_entry.mp3",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             hidden_sixtails: 1,
             legend_gaara: 1,
@@ -4761,6 +5007,11 @@ export const Units = {
         name: "메카나루토",
         grade: Grades.SPECIAL,
         title: "9999",
+        entrySound: "./sounds/special_mechanaruto9999_entry.mp3",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         addendum: {
             text: "완전체",
             color: "#FF0000"
@@ -4831,6 +5082,12 @@ export const Units = {
         name: "이루카",
         grade: Grades.LIMIT,
         title: "닌자 아카데미의 교사",
+        entrySound: "./sounds/limit_iruka_entry.mp3",
+        traits: [
+            UnitTraits.STUN_AOE_SUB,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_hiruzen: 1,
             hidden_jiraiya: 1,
@@ -4842,6 +5099,12 @@ export const Units = {
         name: "우즈마키 쿠시나",
         grade: Grades.LIMIT,
         title: "로드 투 닌자",
+        entrySound: "./sounds/limit_kushina_entry.mp3",
+        traits: [
+            UnitTraits.STUN_AOE_SUB,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+        ],
         recipe: {
             legend_kushina: 1,
             legend_tobi: 1,
@@ -4852,6 +5115,12 @@ export const Units = {
         name: "남문의 지로보",
         grade: Grades.LIMIT,
         title: "소리마을 5인방",
+        entrySound: "./sounds/limit_jirobo_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_POISON,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             hidden_orochimaru: 1,
             legend_choji: 1,
@@ -4863,6 +5132,12 @@ export const Units = {
         name: "동문의 키도마루",
         grade: Grades.LIMIT,
         title: "소리마을 5인방",
+        entrySound: "./sounds/limit_kidomaru_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_POISON,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+        ],
         recipe: {
             hidden_orochimaru: 1,
             unique_neji: 1,
@@ -4875,6 +5150,12 @@ export const Units = {
         name: "서문의 사콘&우콘",
         grade: Grades.LIMIT,
         title: "소리마을 5인방",
+        entrySound: "./sounds/limit_sakonukon_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_POISON,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             hidden_kiba: 1,
             hidden_sasori: 1,
@@ -4887,6 +5168,12 @@ export const Units = {
         name: "북문의 타유야",
         grade: Grades.LIMIT,
         title: "소리마을 5인방",
+        entrySound: "./sounds/limit_tayuya_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_POISON,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_shikamaru: 1,
             legend_chiyo: 1,
@@ -4898,6 +5185,11 @@ export const Units = {
         name: "우치하 사스케",
         grade: Grades.LIMIT,
         title: "아카츠키",
+        entrySound: "./sounds/limit_sasuke_entry.mp3",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             hidden_kirin: 1,
             hidden_danzo: 1,
@@ -4910,6 +5202,12 @@ export const Units = {
         name: "카구야 키미마로",
         grade: Grades.LIMIT,
         title: "소리 5인방의 리더",
+        entrySound: "./sounds/limit_kimimaro_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_POISON,
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             hidden_juugo: 1,
             legend_rocklee: 1,
@@ -4921,6 +5219,12 @@ export const Units = {
         name: "오오츠츠키 인드라",
         grade: Grades.LIMIT,
         title: "태고의 투신",
+        entrySound: "./sounds/limit_indra_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_PARALYSIS,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_sasuke: 1,
             legend_tobi: 1,
@@ -4931,6 +5235,12 @@ export const Units = {
         name: "오오츠츠키 아수라",
         grade: Grades.LIMIT,
         title: "인종을 계승하는 자",
+        entrySound: "./sounds/limit_asura_entry.mp3",
+        traits: [
+            UnitTraits.SLOW_DULL,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             hidden_hashirama: 1,
             elite_naruto: 1
@@ -4941,6 +5251,13 @@ export const Units = {
         name: "위장 스사노오",
         grade: Grades.IMMORTAL,
         title: "닌자 세계의 두 영웅",
+        entrySound: "./sounds/immortal_kuramaSusanoo_entry.mp3",
+        traits: [
+            UnitTraits.STUN_AOE_SUB,
+            UnitTraits.SLOW_DULL,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_naruto: 1,
             immortal_material_naruto: 1,
@@ -4954,6 +5271,14 @@ export const Units = {
         name: "위장 스사노오",
         grade: Grades.IMMORTAL,
         title: "닌자 세계의 두 영웅",
+        entrySound: "./sounds/immortal_kuramaSusanoo_entry.mp3",
+        traits: [
+            UnitTraits.STUN_AOE_SUB,
+            UnitTraits.SLOW_CONFUSION,
+            UnitTraits.ARMORSHRED_SASUKE,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_sasuke: 1,
             immortal_material_naruto: 1,
@@ -4967,6 +5292,11 @@ export const Units = {
         name: "우치하 마다라",
         grade: Grades.IMMORTAL,
         title: "10미의 인주력",
+        entrySound: "./sounds/immortal_madara_entry.mp3",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+        ],
         recipe: {
             epic_madara_rebirth: 1,
             infinity_material_tentails_madara: 1,
@@ -4978,6 +5308,11 @@ export const Units = {
         name: "카구야",
         grade: Grades.IMMORTAL,
         title: "윤회사륜안",
+        entrySound: "./sounds/immortal_kaguya_entry.mp3",
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             epic_tentails: 1,
             infinity_material_darkzetsu: 2,
@@ -4988,6 +5323,11 @@ export const Units = {
         name: "모모시키",
         grade: Grades.IMMORTAL,
         title: "신목의 부활을 꾀하는 자",
+        entrySound: "./sounds/immortal_momoshiki_entry.mp3",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.PHYSICAL_DAMAGE,
+        ],
         recipe: {
             special_kinshiki: 1,
             infinity_material_dan: 1,
@@ -4999,6 +5339,11 @@ export const Units = {
         name: "하고로모",
         grade: Grades.IMMORTAL,
         title: "안녕과 질서를 가져온 자",
+        entrySound: "./sounds/immortal_hagoromo_entry.mp3",
+        traits: [
+            UnitTraits.BOSS_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_madara: 1,
             legend_sasuke: 1,
@@ -5012,6 +5357,11 @@ export const Units = {
     misu_shukaku: {
         name: "1미 : 수학",
         grade: Grades.MISU,
+        traits: [
+            UnitTraits.STUN_AOE_SUB,
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             unique_gaara: 1,
             special_tobi: 1,
@@ -5021,6 +5371,10 @@ export const Units = {
     misu_matatabi: {
         name: "2미 : 마타타비",
         grade: Grades.MISU,
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_yugito: 1,
             etc_chakra_misu: 1,
@@ -5029,6 +5383,10 @@ export const Units = {
     misu_isobu: {
         name: "3미 : 이소부",
         grade: Grades.MISU,
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_yagura: 1,
             etc_chakra_misu: 1,
@@ -5037,6 +5395,10 @@ export const Units = {
     misu_songoku: {
         name: "4미 : 손오공",
         grade: Grades.MISU,
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_roshi: 1,
             etc_chakra_misu: 1,
@@ -5045,6 +5407,10 @@ export const Units = {
     misu_kokuo: {
         name: "5미 : 코쿠오",
         grade: Grades.MISU,
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_han: 1,
             etc_chakra_misu: 1,
@@ -5053,6 +5419,10 @@ export const Units = {
     misu_saiken: {
         name: "6미 : 사이켄",
         grade: Grades.MISU,
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_utakata: 1,
             etc_chakra_misu: 1,
@@ -5061,6 +5431,10 @@ export const Units = {
     misu_chomei: {
         name: "7미: 쵸우메이",
         grade: Grades.MISU,
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             legend_fuu: 1,
             etc_chakra_misu: 1,
@@ -5069,6 +5443,10 @@ export const Units = {
     misu_gyuki: {
         name: "8미 : 규키",
         grade: Grades.MISU,
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             unique_killerbee: 1,
             special_tobi: 1,
@@ -5078,6 +5456,10 @@ export const Units = {
     misu_kurama: {
         name: "9미 : 쿠라마",
         grade: Grades.MISU,
+        traits: [
+            UnitTraits.LINE_DAMAGE,
+            UnitTraits.MAGIC_DAMAGE,
+        ],
         recipe: {
             hidden_sixtails: 1,
             etc_chakra_misu: 1,
@@ -5279,7 +5661,7 @@ export const Units = {
         name: "하고로모 양의 차크라",
         grade: Grades.INFINITY_MAT
     },
-    infinity_material_gui: {
+    infinity_material_guy: {
         name: "마이트 가이의 각오",
         grade: Grades.INFINITY_MAT
     },
@@ -6324,10 +6706,10 @@ export const ActionMenus = {
         },
         {
             action: "buyInfinityMaterial",
-            targetId: "infinity_material_gui",
+            targetId: "infinity_material_guy",
             shortcut: "w",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_gui.png",
+            icon: "./images/infinity_material_guy.png",
             label: "인피니티 재료_마이트 가이의 각오",
             tooltipTitle: [
                 {

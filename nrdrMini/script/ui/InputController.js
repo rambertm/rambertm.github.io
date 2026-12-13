@@ -194,13 +194,14 @@ function HandleCommandClick(event) {
 function HandleShortcut(event) {
     if (event.repeat) return;
 
-    const command = CommandUI.GetCommandByShortcut(event.key);
+    const key = event.key.toLowerCase();
+    const command = CommandUI.GetCommandByShortcut(key);
 
     if (!command) return;
     if (command.shortcutEnabled === false) return;
     if (!CanProcessInput()) return;
 
-    const commandElement = CommandUI.GetCommandElementByShortcut(event.key);
+    const commandElement = CommandUI.GetCommandElementByShortcut(key);
     PlayPressEffect(commandElement);
 
     event.preventDefault();
