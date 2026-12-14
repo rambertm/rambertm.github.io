@@ -104,8 +104,7 @@ function StartTimerDisplay() {
 function PickRandomTarget() {
     const randomIndex = Math.floor(Math.random() * TargetPoolLength);
 
-    return "immortal_hagoromo"
-    //return TargetPool[randomIndex];
+    return TargetPool[randomIndex];
 }
 
 function PickRandomUniqueUnits(uniqueUnits, keepCount) {
