@@ -18,6 +18,7 @@ const Sounds = {
     STAGE_12: "./sounds/STAGE_12.mp3",
     STAGE_FINISH: "./sounds/STAGE_FINISH.mp3",
     CRAFT_SUCCESS: "./sounds/craft_success.mp3",
+    BGM_1: "./sounds/BGM_1.mp3",
 };
 
 function PreloadAudioFile(src) {

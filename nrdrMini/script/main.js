@@ -7,6 +7,7 @@ import TooltipUI from "./ui/TooltipUI.js";
 import DialogueUI from "./ui/DialogueUI.js";
 import SetupUI from "./ui/SetupUI.js";
 import StageGameSystem from "./systems/StageGameSystem.js";
+import QuizSystem from "./systems/QuizSystem.js";
 import AudioManager from "./ui/AudioManager.js";
 import AssetLoader from "./ui/AssetLoader.js";
 import SelectionInfoUI from "./ui/SelectionInfoUI.js";
@@ -40,7 +41,7 @@ function InitializeGame({ mode, unitOrders }) {
             break;
 
         case GameModes.QUIZ:
-            // 추후 QuizSystem.StartGame() 연결
+            QuizSystem.StartGame();
             break;
     }
 }

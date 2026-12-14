@@ -188,14 +188,18 @@ function FormatTime(seconds) {
     return `${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`;
 }
 
-function UpdateTimerDisplay() {
-    if (!timerElement) {
-        return;
+function GetRemainingTime() {
+    if (gameState !== GameStates.PREPARING || endsAt === null) {
+        return 0;
     }
 
-    timerElement.textContent = FormatTime(
-        GetRemainingTime()
-    );
+    return Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+}
+
+function UpdateTimerDisplay() {
+    if (!timerElement) return;
+
+    timerElement.textContent = FormatTime(GetRemainingTime());
 }
 
 function StartTimerDisplay() {
@@ -207,7 +211,7 @@ function StartTimerDisplay() {
     );
 }
 
-function ClearStageTimers() {
+function ClearTimers() {
     if (timerId !== null) {
         clearTimeout(timerId);
         timerId = null;
@@ -217,6 +221,9 @@ function ClearStageTimers() {
         clearInterval(displayTimerId);
         displayTimerId = null;
     }
+
+    startedAt = null;
+    endsAt = null;
 }
 
 // ----------------------------------------
@@ -280,7 +287,7 @@ function StartStage(stageId) {
         return false;
     }
 
-    ClearStageTimers();
+    ClearTimers();
     MissionSystem.Reset(GameModes.STAGE);
 
     currentStageId = settings.id;
@@ -314,7 +321,7 @@ function CompleteStage() {
         return;
     }
 
-    ClearStageTimers();
+    ClearTimers();
 
     stageResult = EvaluateStage(currentStageId);
     gameState = stageResult.passed
@@ -336,7 +343,7 @@ function CompleteStage() {
 // ----------------------------------------
 
 function ResetGame() {
-    ClearStageTimers();
+    ClearTimers();
 
     Inventory.ClearInventory();
     InventoryUI.Reset();
@@ -355,8 +362,6 @@ function ResetGame() {
 
     gameState = GameStates.IDLE;
     currentStageId = null;
-    startedAt = null;
-    endsAt = null;
     stageResult = null;
 
     UpdateTimerDisplay();
@@ -393,17 +398,6 @@ function StartGame() {
         stageId: currentStageId,
         duration: firstStage.duration
     };
-}
-
-function GetRemainingTime() {
-    if (gameState !== GameStates.PREPARING || endsAt === null) {
-        return 0;
-    }
-
-    return Math.max(
-        0,
-        Math.ceil((endsAt - Date.now()) / 1000)
-    );
 }
 
 function GetGameState() {

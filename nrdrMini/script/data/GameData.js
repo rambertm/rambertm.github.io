@@ -139,6 +139,12 @@ export const GradeColors = {
 };
 
 export const GradeTiers = {
+    [Grades.SPECIAL_MAT]: 0,
+    [Grades.INFINITY_MAT]: 0,
+    [Grades.IMMORTAL_MAT]: 0,
+    [Grades.NINJA]: 0,
+    [Grades.ETC]: 0,
+    [Grades.SPECIAL_UNIQUE]: 0,
     [Grades.NORMAL]: 1,
     [Grades.MAGIC]: 2,
     [Grades.RARE]: 3,
@@ -204,6 +210,11 @@ export const InfinityMaterialSettings = {
         [Resources.INFINITY_WISP]: 1,
         [Resources.GOLD]: 300
     }
+};
+
+export const QuizSettings = {
+    uniqueKeepCount: 3,
+    duration: 120
 };
 
 export const MissionSettings = {
@@ -2290,7 +2301,7 @@ export const Units = {
         title: "예언의 아이",
         recipe: {
             rare_katsuyu: 1,
-            magic_jiraiya: 1
+            magic_jiraiya: 2
         },
         recipeMenu: [
             {

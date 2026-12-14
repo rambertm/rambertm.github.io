@@ -7,6 +7,7 @@ import ResourceUI from "./ResourceUI.js";
 import MessageUI from "./MessageUI.js";
 import AudioManager from "./AudioManager.js";
 import SelectionInfoUI from "./SelectionInfoUI.js";
+import QuizSystem from "../systems/QuizSystem.js";
 
 const SELL_SHORTCUTS = {
     [Grades.NORMAL]: "f",
@@ -166,6 +167,7 @@ function HandleExecutionResult(result) {
 
     MessageUI.ShowResult(result);
     AudioManager.PlayResult(result);
+    QuizSystem.HandleExecutionResult(result);
 }
 
 function ExecuteCommand(command) {
