@@ -327,7 +327,7 @@ function Exchange(command) {
         case "magic":
             return ExchangePodkunForUnits(Grades.MAGIC, command.amount);
 
-        case "normalmagic":
+        case "normalMagic":
             return ExchangePodkunForNormalMagic();
 
         case "basic_chakra":

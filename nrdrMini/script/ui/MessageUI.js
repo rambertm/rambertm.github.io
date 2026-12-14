@@ -25,6 +25,19 @@ function GetResourceDisplayName(resourceId) {
     }
 }
 
+function GetGachaDisplayName(gachaId) {
+    switch (gachaId) {
+        case "normalMagic":
+            return "하급 도박";
+        case "rare":
+            return "중급 도박";
+        case "unique":
+            return "고급 도박";
+        default:
+            return gachaId;
+    }
+}
+
 function GetResourceUnit(resourceId) {
     switch (resourceId) {
         case Resources.PODKUN:
@@ -163,9 +176,17 @@ function CreateInsufficientMaterialsMessage(result) {
     }
 
     const missingResource = result.missingResources?.[0];
-    if (!missingResource) return null;
-
-    // 자원 부족 메시지는 추후 Resource 데이터에 맞춰 구현
+    if (missingResource) {
+        const message = document.createElement("div");
+        const resourceDisplayName = GetResourceDisplayName(missingResource.resourceId);
+        const particle = Utils.GetSubjectParticle(resourceDisplayName);
+        message.className = "message-overlay-item";
+        message.append(
+            Utils.CreateSpan(`${resourceDisplayName}${particle} 부족합니다.`, "red")
+        );
+        return message;
+    }
+    
     return null;
 }
 
@@ -404,6 +425,22 @@ function CreateMissionMessage(result) {
     return messages;
 }
 
+function CreateStatisticMessage(result) {
+    const message = document.createElement("div");
+    message.className = "message-overlay-item";
+
+    message.append(
+        Utils.CreateSpan(`${GetGachaDisplayName(result.targetId)} : `, "white")
+    );
+    message.append(
+        Utils.CreateSpan(` 성공: ${result.data.success} 회,`, "green")
+    )
+    message.append(
+        Utils.CreateSpan(` 실패: ${result.data.failure} 회`, "red")
+    )
+    return message;
+}
+
 function CreateSystemMessage(message) {
     const element = document.createElement("div");
     element.className = "message-log-item";
@@ -464,6 +501,9 @@ function ShowResult(result) {
             break;
         case "MISSION":
             message = CreateMissionMessage(result);
+            break;
+        case "STATISTIC":
+            message = CreateStatisticMessage(result);
             break;
     }
 

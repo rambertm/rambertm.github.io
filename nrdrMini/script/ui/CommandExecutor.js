@@ -2,7 +2,7 @@ import { TextCommandTargets } from "../data/GameData.js";
 import { Craft, Uncraft } from "../systems/RecipeSystem.js";
 import { Sell } from "../systems/SellSystem.js";
 import ExchangeSystem from "../systems/ExchangeSystem.js";
-import { Gacha } from "../systems/GachaSystem.js";
+import GachaSystem from "../systems/GachaSystem.js";
 import InfinityMaterialSystem from "../systems/InfinityMaterialSystem.js";
 import MissionSystem from "../systems/MissionSystem.js";
 
@@ -11,9 +11,10 @@ const commandHandlers = {
     uncraft: (command) => Uncraft(command.targetId),
     sell: (command) => Sell(command.targetId),
     exchange: (command) => ExchangeSystem.Exchange(command),
-    gacha: (command) => Gacha(command.targetId),
+    gacha: (command) => GachaSystem.Gacha(command.targetId),
     buyInfinityMaterial: (command) => InfinityMaterialSystem.Buy(command.targetId),
     mission: (command) => MissionSystem.Start(command.targetId),
+    statistic: (command) => GachaSystem.GetStatistics(command.targetId),
 };
 
 function Execute(command) {
@@ -25,14 +26,11 @@ function Execute(command) {
 }
 
 function ExecuteText(text) {
-    const targetId = TextCommandTargets[text];
+    const command = TextCommandTargets[text];
 
-    if (!targetId) return;
+    if (!command) return;
 
-    return Execute({
-        action: "craft",
-        targetId
-    });
+    return Execute(command);
 }
 
 const CommandExecutor = {

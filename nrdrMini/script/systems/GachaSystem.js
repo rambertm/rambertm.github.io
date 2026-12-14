@@ -2,20 +2,46 @@ import { Grades, UnitsByGrade, GachaSettings, Resources } from "../data/GameData
 import Inventory from "./Inventory.js";
 import { RemoveResource, GetResourceCount, HasResource } from "./ResourceSystem.js";
 
-// 노말 + 매직 통합 추첨 풀
+const gachaStatistics = {
+    normalMagic: {
+        success: 0,
+        failure: 0
+    },
+    rare: {
+        success: 0,
+        failure: 0
+    },
+    unique: {
+        success: 0,
+        failure: 0
+    }   
+};
+
 const NORMAL_MAGIC_POOL = [
     ...UnitsByGrade[Grades.NORMAL],
     ...UnitsByGrade[Grades.MAGIC]
 ];
 
-// 무작위 유닛 선택
 function PickRandom(pool) {
     const index = Math.floor(Math.random() * pool.length);
     return pool[index];
 }
 
-// 갓챠 공통 처리
-function ExecuteGacha(unitPool, settings) {
+function GetStatistics(targetId) {
+    const statistics = gachaStatistics[targetId];
+
+    if (!statistics) return null;
+
+    return {
+        type: "STATISTIC",
+        targetId,
+        data: { ...statistics }
+    }
+}
+
+function ExecuteNormalMagicGacha() {
+    const settings = GachaSettings.normalMagic;
+
     // 목재 소비
     if (!RemoveResource(Resources.LUMBER, settings.lumberCost)) {
         return {
@@ -38,6 +64,7 @@ function ExecuteGacha(unitPool, settings) {
 
     // 성공 확률 판정
     if (Math.random() >= settings.successChance) {
+        gachaStatistics.normalMagic.failure++;
         return {
             success: false,
             type: "GACHA",
@@ -49,8 +76,10 @@ function ExecuteGacha(unitPool, settings) {
     }
 
     // 무작위 유닛 지급
+    const unitPool = NORMAL_MAGIC_POOL;
     const targetId = PickRandom(unitPool);
     const inventoryChange = Inventory.AddUnit(targetId, 1);
+    gachaStatistics.normalMagic.success++;
 
     return {
         success: true,
@@ -67,7 +96,9 @@ function ExecuteGacha(unitPool, settings) {
     };
 }
 
-function ExecuteRareGacha(settings) {
+function ExecuteRareGacha() {
+    const settings = GachaSettings.rare;
+
     // 목재 소비
     if (!RemoveResource(Resources.LUMBER, settings.lumberCost)) {
         return {
@@ -94,6 +125,7 @@ function ExecuteRareGacha(settings) {
     if (Math.random() < settings.successChance) {
         const targetId = PickRandom(unitPool);
         const inventoryChange = Inventory.AddUnit(targetId, 1);
+        gachaStatistics.rare.success++;
 
         return {
             success: true,
@@ -108,6 +140,8 @@ function ExecuteRareGacha(settings) {
             resourceChanges
         };
     }
+
+    gachaStatistics.rare.failure++;
 
     // 1차 실패 후 2차 보상 판정
     if (Math.random() < settings.ninjaScrollChance) {
@@ -141,7 +175,9 @@ function ExecuteRareGacha(settings) {
     };
 }
 
-function ExecuteUniqueGacha(settings) {
+function ExecuteUniqueGacha() {
+    const settings = GachaSettings.unique;
+
     // 목재 소비
     if (!RemoveResource(Resources.LUMBER, settings.lumberCost)) {
         return {
@@ -172,6 +208,7 @@ function ExecuteUniqueGacha(settings) {
     } else if (roll < settings.uniqueChance + settings.specialUniqueChance) {
         unitPool = UnitsByGrade[Grades.SPECIAL_UNIQUE];
     } else {
+        gachaStatistics.unique.failure++;
         return {
             success: false,
             type: "GACHA",
@@ -185,6 +222,7 @@ function ExecuteUniqueGacha(settings) {
     // 무작위 유닛 지급
     const targetId = PickRandom(unitPool);
     const inventoryChange = Inventory.AddUnit(targetId, 1);
+    gachaStatistics.unique.success++;
 
     return {
         success: true,
@@ -200,7 +238,9 @@ function ExecuteUniqueGacha(settings) {
     };
 }
 
-function ExecuteChakraGacha(settings) {
+function ExecuteChakraGacha() {
+    const settings = GachaSettings.chakra;
+
     // 자원 보유량 확인
     if (!HasResource(Resources.GOLD, settings.goldCost)) {
         return {
@@ -282,19 +322,19 @@ function ExecuteChakraGacha(settings) {
 }
 
 // 갓챠 분기
-export function Gacha(targetId) {
+function Gacha(targetId) {
     switch (targetId) {
-        case "normalmagic":
-            return ExecuteGacha(NORMAL_MAGIC_POOL, GachaSettings.normalMagic);
+        case "normalMagic":
+            return ExecuteNormalMagicGacha();
 
         case "rare":
-            return ExecuteRareGacha(GachaSettings.rare);
+            return ExecuteRareGacha();
 
         case "unique":
-            return ExecuteUniqueGacha(GachaSettings.unique);
+            return ExecuteUniqueGacha();
 
         case "chakra":
-            return ExecuteChakraGacha(GachaSettings.chakra);
+            return ExecuteChakraGacha();
 
         default:
             return {
@@ -306,3 +346,18 @@ export function Gacha(targetId) {
             };
     }
 }
+
+function Reset() {
+    for (const statistics of Object.values(gachaStatistics)) {
+        statistics.success = 0;
+        statistics.failure = 0;
+    }
+}
+
+const GachaSystem = {
+    Gacha,
+    GetStatistics,
+    Reset
+};
+
+export default GachaSystem;

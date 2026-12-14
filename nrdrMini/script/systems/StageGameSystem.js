@@ -13,6 +13,7 @@ import SelectionInfoUI from "../ui/SelectionInfoUI.js";
 import MissionSystem from "./MissionSystem.js";
 import ConditionSystem from "./ConditionSystem.js";
 import ExchangeSystem from "./ExchangeSystem.js";
+import GachaSystem from "./GachaSystem.js";
 
 const GameStates = {
     IDLE: "idle",
@@ -350,6 +351,7 @@ function ResetGame() {
     ShopSystem.ClearPurchaseHistory();
     ExchangeSystem.Reset();
     MissionSystem.ResetAll();
+    GachaSystem.Reset();
 
     gameState = GameStates.IDLE;
     currentStageId = null;
@@ -418,7 +420,8 @@ function GetGameState() {
 const StageGameSystem = {
     StartGame,
     GetRemainingTime,
-    GetGameState
+    GetGameState,
+    CompleteStage
 };
 
 export default StageGameSystem;

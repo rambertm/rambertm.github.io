@@ -156,8 +156,14 @@ function CreateUnitCommands(unitId) {
 function HandleExecutionResult(result) {
     if (!result) return;
 
-    InventoryUI.ApplyChanges(result.inventoryChanges);
-    ResourceUI.ApplyChanges(result.resourceChanges);
+    if (result.inventoryChanges) {
+        InventoryUI.ApplyChanges(result.inventoryChanges);
+    }
+
+    if (result.resourceChanges) {
+        ResourceUI.ApplyChanges(result.resourceChanges);
+    }
+
     MessageUI.ShowResult(result);
     AudioManager.PlayResult(result);
 }

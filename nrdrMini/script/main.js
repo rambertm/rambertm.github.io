@@ -11,6 +11,12 @@ import AudioManager from "./ui/AudioManager.js";
 import AssetLoader from "./ui/AssetLoader.js";
 import SelectionInfoUI from "./ui/SelectionInfoUI.js";
 
+function InitializeStageSkipButton(mode) {
+    const button = document.querySelector("#stage-skip-button");
+
+    button.hidden = mode !== GameModes.STAGE;
+}
+
 function InitializeGame({ mode, unitOrders }) {
     // 화면 전환
     document.querySelector("#setup-screen").hidden = true;
@@ -19,13 +25,13 @@ function InitializeGame({ mode, unitOrders }) {
     // UI 초기화
     InventoryUI.Initialize();
     InventoryUI.SetUnitOrders(unitOrders);
-    InventoryUI.Initialize();
     CommandUI.Initialize();
     ResourceUI.Initialize();
     TooltipUI.Initialize();
     DialogueUI.Initialize();
     SelectionInfoUI.Initialize();
     InputController.Initialize();
+    InitializeStageSkipButton(mode);
 
     // 게임 시작
     switch (mode) {
@@ -40,6 +46,12 @@ function InitializeGame({ mode, unitOrders }) {
 }
 
 async function Main() {
+    const skipStageButton = document.querySelector("#stage-skip-button");
+
+    skipStageButton.addEventListener("click", () => {
+        StageGameSystem.CompleteStage();
+    });
+
     SetupUI.Initialize(InitializeGame);
     await Promise.all([
         AssetLoader.PreloadImages(),

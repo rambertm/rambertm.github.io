@@ -1243,68 +1243,280 @@ export const StageSettings = [
 ];
 
 export const TextCommandTargets = {
-    "6꼬리 조합": "hidden_sixtails",
-    "sixtails": "hidden_sixtails",
-    "히나타 조합": "hidden_hinata",
-    "hinata": "hidden_hinata",
-    "가마키치 조합": "hidden_gamakichi",
-    "gamakichi": "hidden_gamakichi",
-    "지라이야 조합": "hidden_jiraiya",
-    "jiraiya": "hidden_jiraiya",
-    "키바 조합": "hidden_kiba",
-    "kiba": "hidden_kiba",
-    "기린 조합": "hidden_kirin",
-    "kirin": "hidden_kirin",
-    "마키 조합": "hidden_maki",
-    "maki": "hidden_maki",
-    "하시라마 조합": "hidden_hashirama",
-    "hashirama": "hidden_hashirama",
-    "토비라마 조합": "hidden_tobirama",
-    "tobirama": "hidden_tobirama",
-    "테마리 조합": "hidden_temari",
-    "temari": "hidden_temari",
-    "쿠로츠치 조합": "hidden_kurotsuchi",
-    "kurotsuchi": "hidden_kurotsuchi",
-    "아카츠치 조합": "hidden_akatsuchi",
-    "akatsuchi": "hidden_akatsuchi",
-    "키츠치 조합": "hidden_kitsuchi",
-    "kitsuchi": "hidden_kitsuchi",
-    "토루네 조합": "hidden_torune",
-    "torune": "hidden_torune",
-    "단조 조합": "hidden_danzo",
-    "danzo": "hidden_danzo",
-    "한조 조합": "hidden_hanzo",
-    "hanzo": "hidden_hanzo",
-    "오로치마루 조합": "hidden_orochimaru",
-    "orochimaru": "hidden_orochimaru",
-    "쥬고 조합": "hidden_juugo",
-    "jugo": "hidden_juugo",
-    "스파이 조합": "hidden_spy",
-    "spy": "hidden_spy",
-    "아오 조합": "hidden_ao",
-    "ao": "hidden_ao",
-    "시이 조합": "hidden_shii",
-    "shii": "hidden_shii",
-    "사소리 조합": "hidden_sasori",
-    "sasori": "hidden_sasori",
-    "닌자도 조합": "hidden_ninjado",
-    "ninjado": "hidden_ninjado",
+    "!고도": {
+        action: "statistic",
+        targetId: "unique"
+    },
+    "!godo": {
+        action: "statistic",
+        targetId: "unique"
+    },
+    "!중도": {
+        action: "statistic",
+        targetId: "rare"
+    },
+    "!jungdo": {
+        action: "statistic",
+        targetId: "rare"
+    },
+    "!하도": {
+        action: "statistic",
+        targetId: "normalMagic"
+    },
+    "!hado": {
+        action: "statistic",
+        targetId: "normalMagic"
+    },
+    "-토비 구매": {
+        action: "craft",
+        targetId: "special_tobi"
+    },
+    "-카부토 구매": {
+        action: "craft",
+        targetId: "special_kabuto"
+    },
+    "6꼬리 조합": {
+        action: "craft",
+        targetId: "hidden_sixtails"
+    },
+    "sixtails": {
+        action: "craft",
+        targetId: "hidden_sixtails"
+    },
+    "히나타 조합": {
+        action: "craft",
+        targetId: "hidden_hinata"
+    },
+    "hinata": {
+        action: "craft",
+        targetId: "hidden_hinata"
+    },
+    "가마키치 조합": {
+        action: "craft",
+        targetId: "hidden_gamakichi"
+    },
+    "gamakichi": {
+        action: "craft",
+        targetId: "hidden_gamakichi"
+    },
+    "지라이야 조합": {
+        action: "craft",
+        targetId: "hidden_jiraiya"
+    },
+    "jiraiya": {
+        action: "craft",
+        targetId: "hidden_jiraiya"
+    },
+    "키바 조합": {
+        action: "craft",
+        targetId: "hidden_kiba"
+    },
+    "kiba": {
+        action: "craft",
+        targetId: "hidden_kiba"
+    },
+    "기린 조합": {
+        action: "craft",
+        targetId: "hidden_kirin"
+    },
+    "kirin": {
+        action: "craft",
+        targetId: "hidden_kirin"
+    },
+    "마키 조합": {
+        action: "craft",
+        targetId: "hidden_maki"
+    },
+    "maki": {
+        action: "craft",
+        targetId: "hidden_maki"
+    },
+    "하시라마 조합": {
+        action: "craft",
+        targetId: "hidden_hashirama"
+    },
+    "hashirama": {
+        action: "craft",
+        targetId: "hidden_hashirama"
+    },
+    "토비라마 조합": {
+        action: "craft",
+        targetId: "hidden_tobirama"
+    },
+    "tobirama": {
+        action: "craft",
+        targetId: "hidden_tobirama"
+    },
+    "테마리 조합": {
+        action: "craft",
+        targetId: "hidden_temari"
+    },
+    "temari": {
+        action: "craft",
+        targetId: "hidden_temari"
+    },
+    "쿠로츠치 조합": {
+        action: "craft",
+        targetId: "hidden_kurotsuchi"
+    },
+    "kurotsuchi": {
+        action: "craft",
+        targetId: "hidden_kurotsuchi"
+    },
+    "아카츠치 조합": {
+        action: "craft",
+        targetId: "hidden_akatsuchi"
+    },
+    "akatsuchi": {
+        action: "craft",
+        targetId: "hidden_akatsuchi"
+    },
+    "키츠치 조합": {
+        action: "craft",
+        targetId: "hidden_kitsuchi"
+    },
+    "kitsuchi": {
+        action: "craft",
+        targetId: "hidden_kitsuchi"
+    },
+    "토루네 조합": {
+        action: "craft",
+        targetId: "hidden_torune"
+    },
+    "torune": {
+        action: "craft",
+        targetId: "hidden_torune"
+    },
+    "단조 조합": {
+        action: "craft",
+        targetId: "hidden_danzo"
+    },
+    "danzo": {
+        action: "craft",
+        targetId: "hidden_danzo"
+    },
+    "한조 조합": {
+        action: "craft",
+        targetId: "hidden_hanzo"
+    },
+    "hanzo": {
+        action: "craft",
+        targetId: "hidden_hanzo"
+    },
+    "오로치마루 조합": {
+        action: "craft",
+        targetId: "hidden_orochimaru"
+    },
+    "orochimaru": {
+        action: "craft",
+        targetId: "hidden_orochimaru"
+    },
+    "쥬고 조합": {
+        action: "craft",
+        targetId: "hidden_juugo"
+    },
+    "jugo": {
+        action: "craft",
+        targetId: "hidden_juugo"
+    },
+    "스파이 조합": {
+        action: "craft",
+        targetId: "hidden_spy"
+    },
+    "spy": {
+        action: "craft",
+        targetId: "hidden_spy"
+    },
+    "아오 조합": {
+        action: "craft",
+        targetId: "hidden_ao"
+    },
+    "ao": {
+        action: "craft",
+        targetId: "hidden_ao"
+    },
+    "시이 조합": {
+        action: "craft",
+        targetId: "hidden_shii"
+    },
+    "shii": {
+        action: "craft",
+        targetId: "hidden_shii"
+    },
+    "사소리 조합": {
+        action: "craft",
+        targetId: "hidden_sasori"
+    },
+    "sasori": {
+        action: "craft",
+        targetId: "hidden_sasori"
+    },
+    "닌자도 조합": {
+        action: "craft",
+        targetId: "hidden_ninjado"
+    },
+    "ninjado": {
+        action: "craft",
+        targetId: "hidden_ninjado"
+    },
 
-    "육도선인의 눈을 물려받은 자": "limit_indra",
-    "otsutsuki indra": "limit_indra",
-    "육도선인의 육체를 물려받은 자": "limit_asura",
-    "otsutsuki asura": "limit_asura",
+    "육도선인의 눈을 물려받은 자": {
+        action: "craft",
+        targetId: "limit_indra"
+    },
+    "otsutsuki indra": {
+        action: "craft",
+        targetId: "limit_indra"
+    },
+    "육도선인의 육체를 물려받은 자": {
+        action: "craft",
+        targetId: "limit_asura"
+    },
+    "otsutsuki asura": {
+        action: "craft",
+        targetId: "limit_asura"
+    },
 
-    "두 사람의 유대감": "immortal_naruto",
-    "majestic susanoo naruto": "immortal_naruto",
-    "또 한명의 호카게": "immortal_sasuke",
-    "majestic susanoo sasuke": "immortal_sasuke",
-    "안녕과 질서를 가져온 자": "immortal_hagoromo",
-    "otsutsuki hagoromo": "immortal_hagoromo",
-    "신목의 부활을 꾀하는 자": "immortal_momoshiki",
-    "otsutsuki momoshiki": "immortal_momoshiki",
-    "나의 의지는 카구야다": "immortal_kaguya",
-    "otsutsuki kaguya": "immortal_kaguya",
+    "두 사람의 유대감": {
+        action: "craft",
+        targetId: "immortal_naruto"
+    },
+    "majestic susanoo naruto": {
+        action: "craft",
+        targetId: "immortal_naruto"
+    },
+    "또 한명의 호카게": {
+        action: "craft",
+        targetId: "immortal_sasuke"
+    },
+    "majestic susanoo sasuke": {
+        action: "craft",
+        targetId: "immortal_sasuke"
+    },
+    "안녕과 질서를 가져온 자": {
+        action: "craft",
+        targetId: "immortal_hagoromo"
+    },
+    "otsutsuki hagoromo": {
+        action: "craft",
+        targetId: "immortal_hagoromo"
+    },
+    "신목의 부활을 꾀하는 자": {
+        action: "craft",
+        targetId: "immortal_momoshiki"
+    },
+    "otsutsuki momoshiki": {
+        action: "craft",
+        targetId: "immortal_momoshiki"
+    },
+    "나의 의지는 카구야다": {
+        action: "craft",
+        targetId: "immortal_kaguya"
+    },
+    "otsutsuki kaguya": {
+        action: "craft",
+        targetId: "immortal_kaguya"
+    },
 };
 
 export const Units = {
@@ -5868,10 +6080,10 @@ export const ActionMenus = {
         },
         {
             action: "exchange",
-            targetId: "normalmagic",
+            targetId: "normalMagic",
             mode: "half",
             shortcut: "c",
-            icon: "./images/exchange_normalmagic_half.png",
+            icon: "./images/exchange_normalMagic_half.png",
             label: "노말/매직 반반 교환",
             tooltipTitle: [
                 {
@@ -5941,9 +6153,9 @@ export const ActionMenus = {
     ninja: [
         {
             action: "gacha",
-            targetId: "normalmagic",
+            targetId: "normalMagic",
             shortcut: "q",
-            icon: "./images/gacha_normalmagic.png",
+            icon: "./images/gacha_normalMagic.png",
             label: "하급 유닛 도박",
             tooltipTitle: [
                 {
