@@ -29,9 +29,17 @@ const TargetGrades = [
         Grades.LIMIT,
     ];
 
-const TargetPool = TargetGrades.flatMap(
-    grade => UnitsByGrade[grade] ?? []
-);
+const ExcludedTargetIds = [
+    "special_mechanaruto9999", "special_mechanaruto9999_neji", "special_mechanaruto9999_sixtails",
+    "special_mechanaruto9999_tobi", "special_mechanaruto9999_perfect"
+];
+
+const ExcludedTargetSet = new Set(ExcludedTargetIds);
+
+const TargetPool = TargetGrades
+    .flatMap(grade => UnitsByGrade[grade] ?? [])
+    .filter(unitId => !ExcludedTargetSet.has(unitId));
+
 const TargetPoolLength = TargetPool.length;
 
 let quizState = QuizStates.IDLE;

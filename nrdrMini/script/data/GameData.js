@@ -3263,6 +3263,10 @@ export const Units = {
             {
                 target: "epic_tsunade",
                 shortcut: "z"
+            },
+            {
+                target: "epic_sai",
+                shortcut: "x"
             }
         ],
     },
