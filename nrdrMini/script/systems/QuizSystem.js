@@ -1,4 +1,4 @@
-﻿import { Units, UnitsByGrade, Grades, GradeTiers, QuizSettings } from "../data/GameData.js";
+﻿import { Units, UnitsByGrade, Grades, GradeTiers, QuizSettings, UnitTraits } from "../data/GameData.js";
 
 import Inventory from "./Inventory.js";
 import { AddResource, ClearResources } from "./ResourceSystem.js";
@@ -14,6 +14,7 @@ import SelectionInfoUI from "../ui/SelectionInfoUI.js";
 import MissionSystem from "./MissionSystem.js";
 import ExchangeSystem from "./ExchangeSystem.js";
 import GachaSystem from "./GachaSystem.js";
+import Utils from "../utils/Utils.js";
 
 const QuizStates = {
     IDLE: "idle",
@@ -31,31 +32,93 @@ const TargetGrades = [
 
 const ExcludedTargetIds = [
     "special_mechanaruto9999", "special_mechanaruto9999_neji", "special_mechanaruto9999_sixtails",
-    "special_mechanaruto9999_tobi", "special_mechanaruto9999_perfect"
+    "special_mechanaruto9999_tobi", "special_mechanaruto9999_perfect",
+    "special_terumi", "special_nagato", "special_killera"
 ];
 
 const ExcludedTargetSet = new Set(ExcludedTargetIds);
+
+const HintTraitPriority = [
+    UnitTraits.BOSS_DAMAGE,
+
+    UnitTraits.ARMORSHRED_SHISUI,
+    UnitTraits.ARMORSHRED_ITACHI,
+    UnitTraits.ARMORSHRED_SASUKE,
+    UnitTraits.ARMORSHRED_GARIPAKURA,
+    UnitTraits.ARMORSHRED_KIBASHINO,
+    UnitTraits.ARMORSHRED_RASA3RDA,
+    UnitTraits.ARMORSHRED_HAKUGUREN,
+    UnitTraits.ARMORSHRED_MUGEN,
+
+    UnitTraits.STUN_AOE_MAIN,
+
+    UnitTraits.SLOW_CONFUSION,
+    UnitTraits.SLOW_BINDING,
+    UnitTraits.SLOW_DULL,
+    UnitTraits.SLOW_PARALYSIS,
+    
+    UnitTraits.STUN_AOE_SUB,
+    UnitTraits.SLOW_POISON,
+
+    UnitTraits.BUFF,
+
+    UnitTraits.PHYSICAL_DAMAGE,
+    UnitTraits.MAGIC_DAMAGE
+];
 
 const TargetPool = TargetGrades
     .flatMap(grade => UnitsByGrade[grade] ?? [])
     .filter(unitId => !ExcludedTargetSet.has(unitId));
 
 const TargetPoolLength = TargetPool.length;
+const UniqueTier = GradeTiers[Grades.UNIQUE];
 
 let quizState = QuizStates.IDLE;
 
 let currentTargetId = null;
+let stageId = 0;
 let score = 0;
 
 let startedAt = null;
 let endsAt = null;
 
 let timerId = null;
+let hintTimerId = null;
 let displayTimerId = null;
+
+const stageElement = document.querySelector("[data-stage]");
+
+function SetStageId() {
+    stageElement.textContent = stageId;
+}
 
 function GetUniqueKeepCount() {
     // 추후 점수에 따라 난이도를 조절
     return QuizSettings.uniqueKeepCount;
+}
+
+function CreateUnitMessage(unitId) {
+    const displayData = Utils.GetUnitDisplayData(unitId);
+    if (!displayData) return null;
+
+    const message = document.createElement("div");
+    message.className = "message-log-item";
+
+    message.append(
+        document.createTextNode(`에구구~ 정답은 바로~ `),
+        ...(displayData.gradeName
+            ? [Utils.CreateSpan(`[${displayData.gradeName}] `, displayData.gradeColor)]
+            : []),
+        Utils.CreateSpan(displayData.name, displayData.nameColor)
+    );
+
+    if (displayData.title) {
+        message.append(
+            Utils.CreateSpan(` ${displayData.title}`, displayData.titleColor)
+        );
+    }
+
+    return message;
 }
 
 // ----------------------------------------
@@ -91,6 +154,11 @@ function ClearTimers() {
         timerId = null;
     }
 
+    if (hintTimerId !== null) {
+        clearTimeout(hintTimerId);
+        hintTimerId = null;
+    }
+
     if (displayTimerId !== null) {
         clearInterval(displayTimerId);
         displayTimerId = null;
@@ -107,6 +175,82 @@ function StartTimerDisplay() {
         UpdateTimerDisplay,
         1000
     );
+}
+
+function GetHighestPriorityTrait(unitId) {
+    const unit = Units[unitId];
+
+    return HintTraitPriority.find(trait =>
+        unit.traits.includes(trait)
+    ) ?? null;
+}
+
+function GenerateHint(unitId) {
+    const trait = GetHighestPriorityTrait(unitId);
+    let hint = "";
+
+    switch (trait) {
+        case UnitTraits.BOSS_DAMAGE:
+            hint = "보스 딜러가 필요합니다!";
+            break;
+
+        case UnitTraits.ARMORSHRED_SHISUI:
+        case UnitTraits.ARMORSHRED_ITACHI:
+        case UnitTraits.ARMORSHRED_SASUKE:
+        case UnitTraits.ARMORSHRED_GARIPAKURA:
+        case UnitTraits.ARMORSHRED_KIBASHINO:
+        case UnitTraits.ARMORSHRED_RASA3RDA:
+        case UnitTraits.ARMORSHRED_HAKUGUREN:
+        case UnitTraits.ARMORSHRED_MUGEN:
+            hint = "방깍이 필요합니다!"
+            break;
+        
+        case UnitTraits.STUN_AOE_MAIN:
+            hint = "메인 스턴이 필요합니다!";
+            break;
+
+        case UnitTraits.SLOW_CONFUSION:
+        case UnitTraits.SLOW_BINDING:
+        case UnitTraits.SLOW_DULL:
+        case UnitTraits.SLOW_PARALYSIS:
+            hint = "이감이 필요합니다!"
+            break; 
+        
+        case UnitTraits.BUFF:
+            hint = "공벞이 필요합니다!";
+            break;
+
+        case UnitTraits.STUN_AOE_SUB:
+            hint = "보조 스턴이 필요합니다!";
+            break;
+
+        case UnitTraits.PHYSICAL_DAMAGE:
+            hint = "라인 물딜이 필요합니다!";
+            break;
+        
+        case UnitTraits.MAGIC_DAMAGE:
+            hint = "라인 마딜이 부족합니다!"
+            break;
+    }
+
+    return [
+        [
+            {
+                type: "text",
+                text: hint,
+                color: "red"
+            },
+        ]
+    ];
+}
+
+function ShowHint() {
+    if (quizState !== QuizStates.PLAYING) return;
+
+    const hint = GenerateHint(currentTargetId);
+
+    MessageUI.ShowImportantMessage(hint);
+    AudioManager.Play("WARNING");
 }
 
 function PickRandomTarget() {
@@ -147,7 +291,7 @@ function AddLowerUnit(lowerUnits, unitId, count) {
     }
 }
 
-function DecomposeToUnique(unitId, count, uniqueUnits, lowerUnits) {
+function DecomposeToUnique(unitId, count, uniqueUnits, lowerUnits, resourceNeeds) {
     const unit = Units[unitId];
 
     if (unit.grade === Grades.UNIQUE) {
@@ -159,11 +303,16 @@ function DecomposeToUnique(unitId, count, uniqueUnits, lowerUnits) {
     }
 
     const unitTier = GradeTiers[unit.grade];
-    const uniqueTier = GradeTiers[Grades.UNIQUE];
 
-    if (unitTier !== undefined && unitTier < uniqueTier) {
+    if (unitTier !== undefined && unitTier < UniqueTier) {
         DecomposeToLowest(unitId, count, lowerUnits);
         return;
+    }
+
+    if (unit.resourceNeed) {
+        for (const [resourceId, amount] of Object.entries(unit.resourceNeed)) {
+            resourceNeeds[resourceId] = (resourceNeeds[resourceId] ?? 0) + amount * count;
+        }
     }
 
     if (!unit.recipe) {
@@ -197,6 +346,7 @@ function DecomposeToLowest(unitId, count, lowerUnits) {
 
 function GiveQuizMaterials(quizMaterials) {
     const inventoryChanges = [];
+    const resourceChanges = [];
 
     for (const unitId of quizMaterials.keptUnits) {
         inventoryChanges.push(
@@ -210,7 +360,16 @@ function GiveQuizMaterials(quizMaterials) {
         );
     }
 
+    for (const [resourceId, amount] of Object.entries(quizMaterials.resourceNeeds)) {
+        resourceChanges.push({
+            resourceId,
+            amount,
+            count: AddResource(resourceId, amount)
+        });
+    }
+
     InventoryUI.ApplyChanges(inventoryChanges);
+    ResourceUI.ApplyChanges(resourceChanges);
 }
 
 function GenerateQuizMaterials() {
@@ -219,16 +378,17 @@ function GenerateQuizMaterials() {
 
     const uniqueUnits = [];
     const lowerUnits = [];
+    const resourceNeeds = {};
 
-    // 1. 대상 유닛을 UNIQUE 등급까지 분해한다.
-    DecomposeToUnique(targetId, 1, uniqueUnits, lowerUnits);
+    // 대상 유닛을 UNIQUE 등급까지 분해한다.
+    DecomposeToUnique(targetId, 1, uniqueUnits, lowerUnits, resourceNeeds);
 
-    // 2. UNIQUE 중 일부를 랜덤으로 남긴다.
+    // UNIQUE 중 일부를 랜덤으로 남긴다.
     const uniqueKeepCount = GetUniqueKeepCount();
 
     const { keptUnits, remainingUnits } = PickRandomUniqueUnits(uniqueUnits, uniqueKeepCount);
 
-    // 3. 남은 UNIQUE를 MAGIC/NORMAL까지 분해한다.
+    // 남은 UNIQUE를 MAGIC/NORMAL까지 분해한다.
     for (const unitId of remainingUnits) {
         DecomposeToLowest(unitId, 1, lowerUnits);
     }
@@ -237,6 +397,7 @@ function GenerateQuizMaterials() {
         targetId,
         keptUnits,
         lowerUnits,
+        resourceNeeds
     };
 }
 
@@ -249,10 +410,25 @@ function FinishGame() {
     currentTargetId = null;
 
     MessageUI.ShowSystemMessage(`퀴즈 종료! 최종 점수: ${score}점`);
+    AudioManager.StopBGM();
+    AudioManager.Play("TSUKUYOMI");
+
+    DialogueUI.ShowConfirm({
+        title: "퀴즈 종료",
+        message: "퀴즈 게임이 종료되었습니다.\n처음부터 다시 도전하시겠습니까?",
+        confirmText: "재도전",
+        cancelText: "그만하기",
+
+        onConfirm: () => {
+            StartGame();
+        }
+    });
 }
 
 function HandleQuizTimeout() {
     if (quizState !== QuizStates.PLAYING) return;
+
+    MessageUI.ShowSystemMessage(CreateUnitMessage(currentTargetId));
 
     FinishGame();
 }
@@ -264,8 +440,9 @@ function StartTimer() {
 
     startedAt = Date.now();
     endsAt = startedAt + duration * 1000;
-
+    
     timerId = setTimeout(HandleQuizTimeout, duration * 1000);
+    hintTimerId = setTimeout(ShowHint, 30 * 1000);
 
     StartTimerDisplay();
 }
@@ -283,12 +460,6 @@ function HandleQuizPass() {
     );
 
     StartQuiz();
-}
-
-function HandleQuizFail() {
-    const unit = Units[currentTargetId];
-    MessageUI.ShowSystemMessage(`에구구~ 정답은 바로~ ${unit.name} !!!`);
-    FinishGame();
 }
 
 function ResetStage() {
@@ -318,6 +489,8 @@ function StartQuiz() {
     if (quizState !== QuizStates.PLAYING) return;
 
     ResetStage();
+    stageId++;
+    SetStageId();
 
     const quizMaterials = GenerateQuizMaterials();
 
@@ -334,10 +507,18 @@ function StartQuiz() {
 }
 
 function StartGame() {
+    MessageUI.Reset();
+
     quizState = QuizStates.PLAYING;
     score = 0;
-
+    stageId = 0;
+    
     StartQuiz();
+
+    MessageUI.ShowSystemMessage({
+        text: "퀴즈게임을 시작합니다! 주어진 재료로 2분 안에 정답을 맞추세요!",
+        color: "red"
+    })
     AudioManager.PlayBGM("BGM_1");
 }
 

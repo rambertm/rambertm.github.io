@@ -42,6 +42,7 @@ export const GradeNames = {
     [Grades.MISU]: "미수",
     [Grades.INFINITY_MAT]: "인피니티 재료",
     [Grades.IMMORTAL_MAT]: "영멸 재료",
+    [Grades.SPECIAL_MAT]: "스페셜 재료",
     [Grades.NINJA]: "닌자",
 };
 
@@ -124,6 +125,11 @@ export const GradeColors = {
     [Grades.IMMORTAL_MAT]: {
         grade: "#8000FF",
         name: "#808040",
+        title: "#0080FF",
+    },
+    [Grades.SPECIAL_MAT]: {
+        grade: "#FFFF00",
+        name: "#FFFFFF",
         title: "#0080FF",
     },
     [Grades.NINJA]: {
@@ -4252,9 +4258,6 @@ export const Units = {
             UnitTraits.LINE_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE
         ],
-        traits: [
-            UnitTraits.SLOW_POISON
-        ],
         recipe: {
             hidden_kurotsuchi: 1,
             legend_yamato: 1,
@@ -4727,7 +4730,7 @@ export const Units = {
     },
 
     // ------------------------------------
-    // ETC
+    // Infinity
     // ------------------------------------
 
     infinity_itachi: {
@@ -5121,6 +5124,7 @@ export const Units = {
         name: "휴우가",
         grade: Grades.SPECIAL,
         title: "하나비",
+        entrySound: "./sounds/special_hanabi_entry.mp3",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,

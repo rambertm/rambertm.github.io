@@ -25,7 +25,8 @@
 body {
   margin: 0;
   min-width: 320px;
-  height: 920px;
+  width: var(--game-width);
+  height: var(--game-height);
   background: #101216;
   color: var(--text);
   font-family: Arial, "Malgun Gothic", sans-serif;
@@ -306,6 +307,8 @@ a:hover {
 .main-layout {
   display: grid;
   grid-template-columns: 900px 1fr;
+  height: calc(100% - 61px);
+  min-height: 0;
   gap: 12px;
   margin-top: 5px;
 }
@@ -484,6 +487,7 @@ a:hover {
   grid-template-columns: 500px 1fr;
   gap: 12px;
   min-height: 0;
+  min-width: 0;
 }
 
 .message-area {

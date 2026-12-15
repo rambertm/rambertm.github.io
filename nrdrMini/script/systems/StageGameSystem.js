@@ -310,7 +310,7 @@ function StartStage(stageId) {
     StartTimerDisplay();
 
     if (settings.bgm) {
-        AudioManager.Play(settings.bgm);
+        AudioManager.PlayBGM(settings.bgm);
     }
 
     return true;

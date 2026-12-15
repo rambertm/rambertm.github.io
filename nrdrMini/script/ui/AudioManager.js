@@ -19,6 +19,8 @@ const Sounds = {
     STAGE_FINISH: "./sounds/STAGE_FINISH.mp3",
     CRAFT_SUCCESS: "./sounds/craft_success.mp3",
     BGM_1: "./sounds/BGM_1.mp3",
+    TSUKUYOMI: "./sounds/infinite_tsukuyomi.mp3",
+    WARNING: "./sounds/warning.ogg",
 };
 
 function PreloadAudioFile(src) {
@@ -100,7 +102,7 @@ function PlayBGM(soundId) {
     if (!audio) return;
 
     currentBGM = audio.cloneNode();
-    currentBGM.loop = false;
+    currentBGM.loop = true;
     currentBGM.play().catch(console.warn);
 }
 
@@ -108,6 +110,7 @@ function StopBGM() {
     if (!currentBGM) return;
 
     currentBGM.pause();
+    currentBGM.currentTime = 0;
     currentBGM = null;
 }
 

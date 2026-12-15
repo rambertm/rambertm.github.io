@@ -442,16 +442,16 @@ function CreateStatisticMessage(result) {
 }
 
 function CreateSystemMessage(message) {
+    if (message instanceof HTMLElement) {
+        return message;
+    }
+
     const element = document.createElement("div");
     element.className = "message-log-item";
 
     if (typeof message === "string") {
         element.textContent = message;
         return element;
-    }
-
-    if (message instanceof HTMLElement) {
-        return message;
     }
 
     element.textContent = message.text ?? "";
@@ -620,6 +620,7 @@ const MessageUI = {
     ShowResult,
     ShowSystemMessage,
     ShowStageStart,
+    ShowImportantMessage,
     Reset
 };
 
