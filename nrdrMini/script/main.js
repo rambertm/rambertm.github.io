@@ -63,3 +63,23 @@ async function Main() {
 }
 
 document.addEventListener("DOMContentLoaded", Main);
+
+const GAME_WIDTH = 1280;
+const GAME_HEIGHT = 900;
+
+function ResizeGameScreen() {
+    const screen = document.getElementById("game-screen");
+    const setupScreen = document.getElementById("setup-screen");
+
+    const scaleX = window.innerWidth / GAME_WIDTH;
+    const scaleY = window.innerHeight / GAME_HEIGHT;
+
+    const scale = Math.min(scaleX, scaleY);
+
+    screen.style.transform = `scale(${scale})`;
+    setupScreen.style.transform = `scale(${scale})`;
+}
+
+window.addEventListener("resize", ResizeGameScreen);
+
+ResizeGameScreen();
