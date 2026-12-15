@@ -58,7 +58,6 @@ const HintTraitPriority = [
     UnitTraits.SLOW_PARALYSIS,
     
     UnitTraits.STUN_AOE_SUB,
-    UnitTraits.SLOW_POISON,
 
     UnitTraits.BUFF,
 
@@ -233,15 +232,7 @@ function GenerateHint(unitId) {
             break;
     }
 
-    return [
-        [
-            {
-                type: "text",
-                text: hint,
-                color: "red"
-            },
-        ]
-    ];
+    return hint
 }
 
 function ShowHint() {
@@ -249,8 +240,18 @@ function ShowHint() {
 
     const hint = GenerateHint(currentTargetId);
 
-    MessageUI.ShowImportantMessage(hint);
-    AudioManager.Play("WARNING");
+    if (hint) {
+        MessageUI.ShowImportantMessage([
+            [
+                {
+                    type: "text",
+                    text: hint,
+                    color: "red"
+                },
+            ]
+        ]);
+        AudioManager.Play("WARNING");
+    }
 }
 
 function PickRandomTarget() {
