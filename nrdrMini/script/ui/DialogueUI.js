@@ -1,15 +1,6 @@
 let dialogueLayer;
 let dialogueContainer;
 
-function Initialize() {
-    dialogueLayer = document.querySelector("#dialogue-layer");
-    dialogueContainer = document.querySelector(".dialogue-container");
-
-    if (!dialogueLayer || !dialogueContainer) {
-        throw new Error("DialogueUI: Required DOM elements not found.");
-    }
-}
-
 function CreateButton(text, className, onClick) {
     const button = document.createElement("button");
 
@@ -105,6 +96,15 @@ function Hide() {
 
     dialogueContainer.replaceChildren();
     dialogueLayer.hidden = true;
+}
+
+function Initialize() {
+    dialogueLayer = document.querySelector("#dialogue-layer");
+    dialogueContainer = document.querySelector(".dialogue-container");
+
+    if (!dialogueLayer || !dialogueContainer) {
+        throw new Error("DialogueUI: Required DOM elements not found.");
+    }
 }
 
 const DialogueUI = {

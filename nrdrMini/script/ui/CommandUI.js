@@ -2,6 +2,8 @@ import TooltipUI from "./TooltipUI.js";
 
 const commandSlots = new Map();
 let currentCommands = new Map();
+let commandPanel;
+let displayMode, interactionMode;
 
 const COMMAND_SHORTCUTS = [
     "q", "w", "e", "r",
@@ -42,6 +44,10 @@ function SetCommands(commands) {
     }
 
     RenderCommands();
+
+    if (displayMode === "popup") {
+        commandPanel.hidden = false;
+    }
 }
 
 function Clear() {
@@ -49,9 +55,24 @@ function Clear() {
 
     RenderCommands();
     TooltipUI.Hide();
+
+    if (displayMode === "popup") {
+        commandPanel.hidden = true;
+    }
 }
 
-function Initialize() {
+function Initialize(options = {}) {
+    ({
+        displayMode = "fixed",
+        interactionMode = "hover-click"
+    } = options);
+
+    commandPanel = document.querySelector(".command-panel");
+
+    if (displayMode === "popup") {
+        commandPanel.hidden = true;
+    }
+
     const elements = document.querySelectorAll(".command-slot");
 
     elements.forEach((element, index) => {
@@ -65,15 +86,17 @@ function Initialize() {
 
         element.dataset.shortcut = shortcut;
 
-        element.addEventListener("mouseenter", () => {
-            const command = GetCommandByShortcut(shortcut);
+        if (interactionMode === "hover-click") {
+            element.addEventListener("mouseenter", () => {
+                const command = GetCommandByShortcut(shortcut);
 
-            if (!command) return;
+                if (!command) return;
 
-            TooltipUI.Show(command);
-        });
+                TooltipUI.Show(command);
+            });
 
-        element.addEventListener("mouseleave", TooltipUI.Hide);
+            element.addEventListener("mouseleave", TooltipUI.Hide);
+        }
     });
 }
 

@@ -4341,7 +4341,13 @@ export const Units = {
             legend_tobi: 1,
             hidden_tobirama: 1,
             unique_zetsu: 1
-        }
+        },
+        recipeMenu: [
+            {
+                target: "immortal_madara",
+                shortcut: "z"
+            }
+        ],
     },
     epic_hiruzen: {
         name: "사루토비 히루젠",

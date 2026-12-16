@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>나랜디 리버스</title>
+        <link rel="stylesheet" href="./css/style_mobile.css">
+    </head>
+
+    <body>
+        <section id="setup-screen">
+            <div class="setup-normal-unit"></div>
+            <div class="setup-options">
+                <div class="setup-options-message">유닛의 배치를 원하는 대로 조정해주세요.</div>
+                <div class="setup-mode-selector">
+                    <label class="setup-mode-option">
+                        <input type="radio" name="game-mode" value="stage" checked />
+                        <span class="setup-mode-content">
+                            <span class="setup-mode-title">스테이지 모드</span>
+                            <span class="setup-mode-description">유닛을 조합하여 스테이지를 돌파하세요.</span>
+                        </span>
+                    </label>
+
+                    <label class="setup-mode-option">
+                        <input type="radio" name="game-mode" value="quiz" />
+                        <span class="setup-mode-content">
+                            <span class="setup-mode-title">퀴즈 모드</span>
+                            <span class="setup-mode-description">제한 시간 안에 목표 유닛을 조합하세요.</span>
+                        </span>
+                    </label>
+                </div>
+                <div class="setup-options-loading">게임 자료 로딩 중...</div>
+                <button class="setup-options-button" type="button" hidden>게임 시작</button>
+            </div>
+            <div class="setup-magic-unit"></div>
+        </section>
+        
+        <section id="game-screen" hidden>
+            <div class="game-container">
+                <header class="top-bar">
+                    <div class="game-logo">
+                        <a href="/nrdrMini/index.html">NRD</a>
+                    </div>
+                     <div class="resource-panel">
+                        <div class="resource-entry" data-resource-id="gold">
+                            <img src="./images/UI_gold.png" alt="coin">
+                            <strong class="resource-count">0</strong>
+                        </div>
+
+                        <div class="resource-entry" data-resource-id="lumber">
+                            <img src="./images/UI_lumber.png" alt="lumber">
+                            <strong class="resource-count">0</strong>
+                        </div>
+
+                        <div class="resource-entry" data-resource-id="infinity_wisp">
+                            <img src="./images/UI_infinitywisp.png" alt="infinity_wisp">
+                            <strong class="resource-count">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="stage-panel">
+                        <div class="stage-info">
+                            <span>Lv</span>
+                            <strong data-stage>1</strong>
+                        </div>
+
+                        <div class="timer-info">
+                            <strong data-time>00:00</strong>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="submit" id="stage-skip-button">NEXT</button>
+                    </div>
+                </header>
+                <!-- 메인 게임 영역 -->
+                <main class="main-layout">
+                    <section class="inventory-panel normal-panel"></section>
+                    <section class="inventory-panel high-grade-panel">
+                        <div class="message-overlay"></div>
+                    </section>
+                    <section class="inventory-panel magic-panel"></section>
+                    <section class="action-panel">
+                        <div class="action-main">
+                            <div class="action-entry" data-action-id="podkun">
+                                <img src="./images/UI_podkun.png" alt="팟쿤 교환소">
+                                <span class="resource-count stack-count-left-bottom">0</span>
+                            </div>
+                            <div class="action-entry" data-action-id="ninja">
+                                <img src="./images/UI_ninjahouse.png" alt="닌자 도구점">
+                            </div>
+                            <div class="action-entry" data-action-id="hokageHouse">
+                                <img src="./images/UI_hokageHouse.png" alt="호카게 집무실">
+                            </div>
+                        </div>
+                        <div class="action-infinity-material">
+                            <div class="action-entry" data-action-id="infinity_material_1">
+                                <img src="./images/UI_infinitywisp.png" alt="임무">
+                            </div>
+                            <div class="action-entry" data-action-id="infinity_material_2">
+                                <img src="./images/UI_infinitywisp.png" alt="임무">
+                            </div>
+                        </div>
+                    </section>
+                </main>
+                <div id="important-message-overlay">
+                    <div class="important-message-content"></div>
+                </div>
+                <section class="command-panel" hidden>
+                    <div class="command-slots">
+                        <section class="selection-info">
+                            <div class="selection-info-content"></div>
+                        </section>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div class="command-slot"><img class="command-icon" hidden></div>
+                        <div id="tooltip" class="command-tooltip" hidden>
+                            <div class="tooltip-content">
+                                <!-- Unit Tooltip -->
+                                <div class="tooltip-unit" hidden>
+                                    <div class="tooltip-target">
+                                        <div class="tooltip-section-title"></div>
+                                        <div class="tooltip-unit-row"></div>
+                                    </div>
+
+                                    <div class="tooltip-recipe">
+                                        <div class="tooltip-section-title"></div>
+                                        <div class="tooltip-materials"></div>
+                                    </div>
+                                </div>
+
+                                <!-- General Tooltip -->
+                                <div class="tooltip-general" hidden>
+                                    <div class="tooltip-title"></div>
+                                    <div class="tooltip-cost"></div>
+                                    <div class="tooltip-description"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <div id="dialogue-layer" hidden>
+            <div class="dialogue-backdrop"></div>
+            <div class="dialogue-container"></div>
+        </div>
+
+        <script type="module" src="./script/main_mobile.js"></script>
+    </body>
+
+</html>

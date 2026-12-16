@@ -1,6 +1,8 @@
 
 import { Units, Grades } from "../data/GameData.js";
 
+let maxStackImages = 5;
+
 const unitElements = new Map();
 const fixedGradePanels = new Map();
 const dynamicGradePanels = new Map();
@@ -78,7 +80,7 @@ function CreateUnitElement(unitId) {
 
         root.appendChild(image);
     } else {
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < maxStackImages; i++) {
             const image = document.createElement("img");
 
             image.src = `./images/${unitId}.png`;
@@ -106,7 +108,7 @@ function UpdateStackDisplay(element, amount) {
 
     root.hidden = amount <= 0;
 
-    const visibleCount = Math.min(amount, 5);
+    const visibleCount = Math.min(amount, maxStackImages);
 
     images.forEach((image, index) => {
         image.hidden = index >= visibleCount;
@@ -240,8 +242,11 @@ function Reset() {
         }
     }
 
-    for (const panel of dynamicGradePanels.values()) {
+    for (const [grade, panel] of dynamicGradePanels) {
         panel.replaceChildren();
+        if (!ALWAYS_SHOW_GRADES.has(grade)) {
+            panel.hidden = true;
+        }
     }
 }
 
@@ -281,16 +286,15 @@ function InitializeFixedUnits() {
 
         if (!unit || unit.grade !== Grades.SPECIAL_UNIQUE) return;
 
-        unitElements.set(
-            unitId,
-            CreateElementReference(unitId, root)
-        );
+        unitElements.set(unitId, CreateElementReference(unitId, root));
 
         root.hidden = true;
     });
 }
 
-function Initialize() {
+function Initialize(config = {}) {
+    maxStackImages = config.maxStackImages ?? 5;
+
     InitializeFixedGradePanels();
     InitializeDynamicGradePanels();
     InitializeFixedUnits();

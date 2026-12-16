@@ -4,6 +4,7 @@ import InventoryUI from "./ui/InventoryUI.js";
 import CommandUI from "./ui/CommandUI.js";
 import ResourceUI from "./ui/ResourceUI.js";
 import TooltipUI from "./ui/TooltipUI.js";
+import MessageUI from "./ui/MessageUI.js";
 import DialogueUI from "./ui/DialogueUI.js";
 import SetupUI from "./ui/SetupUI.js";
 import StageGameSystem from "./systems/StageGameSystem.js";
@@ -30,6 +31,7 @@ function InitializeGame({ mode, unitOrders }) {
     ResourceUI.Initialize();
     TooltipUI.Initialize();
     DialogueUI.Initialize();
+    MessageUI.Initialize();
     SelectionInfoUI.Initialize();
     InputController.Initialize();
     InitializeStageSkipButton(mode);

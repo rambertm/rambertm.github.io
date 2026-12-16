@@ -57,9 +57,9 @@ const HintTraitPriority = [
     UnitTraits.SLOW_DULL,
     UnitTraits.SLOW_PARALYSIS,
     
-    UnitTraits.STUN_AOE_SUB,
-
     UnitTraits.BUFF,
+    
+    UnitTraits.STUN_AOE_SUB,
 
     UnitTraits.PHYSICAL_DAMAGE,
     UnitTraits.MAGIC_DAMAGE

@@ -2,10 +2,8 @@
 import { Resources } from "../data/GameData.js";
 import Utils from "../utils/Utils.js";
 
-const messageOverlay = document.querySelector(".message-overlay");
-const messageLog = document.querySelector(".message-log");
-const importantMessageOverlay = document.querySelector("#important-message-overlay");
-const importantMessageContent = importantMessageOverlay.querySelector(".important-message-content");
+let messageOverlay, messageLog, importantMessageOverlay, importantMessageContent;
+let useMessageLog;
 
 const MESSAGE_DURATION = 6000;
 const IMPORTANT_MESSAGE_DURATION = 3500;
@@ -51,6 +49,12 @@ function GetResourceUnit(resourceId) {
     }
 }
 
+function GetSystemMessageClassName() {
+    return useMessageLog
+        ? "message-log-item"
+        : "message-overlay-item";
+}
+
 function CreateMessage(text, color) {
     const message = document.createElement("div");
     message.className = "message-overlay-item";
@@ -82,7 +86,7 @@ function CreateStageRewardUnitMessage(unitId, reason) {
     if (!displayData) return null;
 
     const message = document.createElement("div");
-    message.className = "message-log-item";
+    message.className = GetSystemMessageClassName();
 
     message.append(
         document.createTextNode(`${reason}: `),
@@ -447,7 +451,7 @@ function CreateSystemMessage(message) {
     }
 
     const element = document.createElement("div");
-    element.className = "message-log-item";
+    element.className = GetSystemMessageClassName();
 
     if (typeof message === "string") {
         element.textContent = message;
@@ -462,17 +466,40 @@ function CreateSystemMessage(message) {
     return element;
 }
 
+function ShowOverlayMessage(element) {
+    ShowOverlayMessages([element]);
+}
+
+function ShowOverlayMessages(elements) {
+    messageOverlay.append(...elements);
+
+    setTimeout(() => {
+        for (const element of elements) {
+            element.remove();
+        }
+    }, MESSAGE_DURATION);
+}
+
 function ShowSystemMessage(message) {
-    messageLog.appendChild(CreateSystemMessage(message));
-    messageLog.scrollTop = messageLog.scrollHeight;
+    const element = CreateSystemMessage(message);
+
+    if (useMessageLog) {
+        messageLog.appendChild(element);
+        messageLog.scrollTop = messageLog.scrollHeight;
+    } else {
+        ShowOverlayMessage(element);
+    }
 }
 
 function ShowSystemMessages(messages) {
-    for (const message of messages) {
-        messageLog.appendChild(CreateSystemMessage(message));
-    }
+    const elements = messages.map(CreateSystemMessage);
 
-    messageLog.scrollTop = messageLog.scrollHeight;
+    if (useMessageLog) {
+        messageLog.replaceChildren(...elements);
+        messageLog.scrollTop = messageLog.scrollHeight;
+    } else {
+        ShowOverlayMessages(elements);
+    }
 }
 
 function ShowResult(result) {
@@ -511,13 +538,7 @@ function ShowResult(result) {
 
     const messages = Array.isArray(message) ? message : [message];
 
-    messageOverlay.append(...messages);
-
-    setTimeout(() => {
-        for (const element of messages) {
-            element.remove();
-        }
-    }, MESSAGE_DURATION);
+    ShowOverlayMessages(messages);
 }
 
 function CreateImportantMessageSegment(segment) {
@@ -599,10 +620,10 @@ function ShowStageStart(settings, rewardResult) {
         messages.push(settings.startMessage.objective);
     }
 
-    messageLog.replaceChildren();
     ShowSystemMessages(messages);
-
-    ShowImportantMessage(settings.importantMessage);
+    if (useMessageLog) {
+        ShowImportantMessage(settings.importantMessage);
+    }
 }
 
 function Reset() {
@@ -613,10 +634,28 @@ function Reset() {
     importantMessageContent.textContent = "";
 
     messageOverlay.replaceChildren();
-    messageLog.replaceChildren();
+    
+    if (useMessageLog) {
+        messageLog.replaceChildren();
+    }
+}
+
+function Initialize(options = {}) {
+    ({
+        useMessageLog = true
+    } = options);
+
+    messageOverlay = document.querySelector(".message-overlay");
+
+    if (useMessageLog) {
+        messageLog = document.querySelector(".message-log");
+    }
+    importantMessageOverlay = document.querySelector("#important-message-overlay");
+    importantMessageContent = importantMessageOverlay.querySelector(".important-message-content");
 }
 
 const MessageUI = {
+    Initialize,
     ShowResult,
     ShowSystemMessage,
     ShowStageStart,
