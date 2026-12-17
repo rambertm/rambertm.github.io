@@ -1,6 +1,6 @@
 ﻿import { GameModes } from "./data/GameData.js";
 import SetupUI from "./ui/SetupUI.js";
-//import InputController from "./ui/InputController.js";
+import InputController from "./ui/InputController.js";
 import InventoryUI from "./ui/InventoryUI.js";
 import CommandUI from "./ui/CommandUI.js";
 import ResourceUI from "./ui/ResourceUI.js";
@@ -26,7 +26,7 @@ function InitializeGame({ mode, unitOrders }) {
 
     // UI 초기화
     InventoryUI.Initialize({
-        maxStackImages: 2
+        maxStackImages: 3
     });
     InventoryUI.SetUnitOrders(unitOrders);
     CommandUI.Initialize({
@@ -37,11 +37,13 @@ function InitializeGame({ mode, unitOrders }) {
     TooltipUI.Initialize();
     DialogueUI.Initialize();
     MessageUI.Initialize({
-        useMessageLog: false
+        displayMode: "popup"
     });
     SelectionInfoUI.Initialize();
     InitializeStageSkipButton(mode);
-    //InputController.Initialize();
+    InputController.Initialize({
+        interactionMode: "select-execute"
+    });
     
 
     switch (mode) {
@@ -56,11 +58,11 @@ function InitializeGame({ mode, unitOrders }) {
 }
 
 async function Main() {
-    //const skipStageButton = document.querySelector("#stage-skip-button");
+    const skipStageButton = document.querySelector("#stage-skip-button");
 
-    //skipStageButton.addEventListener("click", () => {
-    //    StageGameSystem.CompleteStage();
-    //});
+    skipStageButton.addEventListener("click", () => {
+        StageGameSystem.CompleteStage();
+    });
 
     SetupUI.Initialize(InitializeGame);
     await Promise.all([

@@ -188,7 +188,7 @@ function Initialize() {
     unitTooltip = tooltip.querySelector(".tooltip-unit");
 
     targetSection = unitTooltip.querySelector(".tooltip-target");
-    targetRow = targetSection.querySelector(".tooltip-unit-row");
+    targetRow = targetSection.querySelector(".tooltip-target-row");
 
     recipeSection = unitTooltip.querySelector(".tooltip-recipe");
     materials = recipeSection.querySelector(".tooltip-materials");

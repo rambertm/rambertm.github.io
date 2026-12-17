@@ -21,8 +21,9 @@ const GLOBAL_INPUT_LOCK_DURATION = 80;
 let lastInputTime = -Infinity;
 
 let selectedUnitId = null;
-let mainInventory, sideInventory, actionPanel, commandPanel, messageInput, messageInputField;
-
+let selectedCommandShortcut = null;
+let messageInputField;
+let interactionMode;
 
 // --------------------------------------------------
 // Internal Helper
@@ -179,20 +180,39 @@ function ExecuteCommand(command) {
     RefreshSelection();
 }
 
-function HandleCommandClick(event) {
+function HandleCommandPointerUp(event) {
     const slot = event.target.closest(".command-slot");
 
     if (!slot || !event.currentTarget.contains(slot)) {
+        if (interactionMode === "select-execute" && !event.target.closest(".command-slots")) {
+            selectedCommandShortcut = null;
+            CommandUI.Clear();
+        }
         return;
     }
 
     if (!CanProcessInput()) return;
+
     PlayPressEffect(slot);
 
     const shortcut = slot.dataset.shortcut;
     const command = CommandUI.GetCommandByShortcut(shortcut);
 
-    ExecuteCommand(command);
+    if (!command) return;
+
+    if (interactionMode === "hover-click") {
+        ExecuteCommand(command);
+        return;
+    }
+
+    if (interactionMode === "select-execute") {
+        if (selectedCommandShortcut === shortcut) {
+            ExecuteCommand(command);
+        } else {
+            selectedCommandShortcut = shortcut;
+            CommandUI.SelectCommand(shortcut);
+        }
+    }
 }
 
 // --------------------------------------------------
@@ -271,7 +291,24 @@ function HandleGlobalKeydown(event) {
 // Panel interactions
 // --------------------------------------------------
 
-function HandleActionClick(event) {
+const ActionHandlers = {
+    openMenu(actionId) {
+        const commands = ActionMenus[actionId] ?? [];
+
+        selectedUnitId = null;
+        CommandUI.SetCommands(commands);
+        SelectionInfoUI.SetSelection({
+            type: "action",
+            id: actionId
+        });
+    },
+
+    openOverlay(actionId) {
+        MessageUI.ShowMessagePanel();
+    },
+};
+
+function HandleActionPointerUp(event) {
     const actionEntry = event.target.closest(".action-entry");
 
     if (!actionEntry || !event.currentTarget.contains(actionEntry)) {
@@ -282,17 +319,12 @@ function HandleActionClick(event) {
     PlayPressEffect(actionEntry);
 
     const actionId = actionEntry.dataset.actionId;
-    const commands = ActionMenus[actionId] ?? [];
+    const handlerName = actionEntry.dataset.actionHandler;
 
-    selectedUnitId = null;
-    CommandUI.SetCommands(commands);
-    SelectionInfoUI.SetSelection({
-        type: "action",
-        id: actionId
-    });
+    ActionHandlers[handlerName]?.(actionId);
 }
 
-function HandleInventoryClick(event) {
+function HandleInventoryPointerUp(event) {
     const unitEntry = event.target.closest(".unit-entry");
 
     if (!unitEntry || !event.currentTarget.contains(unitEntry)) {
@@ -318,22 +350,25 @@ function HandleInventoryClick(event) {
 // Initialization
 // --------------------------------------------------
 
-function Initialize() {
-    mainInventory = document.querySelector(".main-inventory");
-    sideInventory = document.querySelector(".side-inventory");
-    actionPanel = document.querySelector(".action-panel");
-    commandPanel = document.querySelector(".command-panel");
+function Initialize(options = {}) {
+    ({
+        interactionMode = "hover-click"
+    } = options);
 
-    messageInput = document.querySelector(".message-input");
-    messageInputField = document.querySelector(".message-input-field");
+    if (interactionMode === "hover-click") {
+        messageInputField = document.querySelector(".message-input-field");
+        document.querySelector(".main-inventory").addEventListener("pointerup", HandleInventoryPointerUp);
+        document.querySelector(".side-inventory").addEventListener("pointerup", HandleInventoryPointerUp);
+        document.querySelector(".message-input").addEventListener("submit", HandleMessageInputSubmit);
+        document.addEventListener("keydown", HandleGlobalKeydown);
+    }else if (interactionMode === "select-execute") {
+        document.querySelector(".normal-panel").addEventListener("pointerup", HandleInventoryPointerUp);
+        document.querySelector(".upper-grade-panel").addEventListener("pointerup", HandleInventoryPointerUp);
+        document.querySelector(".magic-panel").addEventListener("pointerup", HandleInventoryPointerUp);
+    }
 
-    mainInventory.addEventListener("click", HandleInventoryClick);
-    sideInventory.addEventListener("click", HandleInventoryClick);
-    actionPanel.addEventListener("click", HandleActionClick);
-    commandPanel.addEventListener("click", HandleCommandClick);
-    messageInput.addEventListener("submit", HandleMessageInputSubmit);
-
-    document.addEventListener("keydown", HandleGlobalKeydown);
+    document.querySelector(".action-panel").addEventListener("pointerup", HandleActionPointerUp);
+    document.querySelector(".command-panel").addEventListener("pointerup", HandleCommandPointerUp);
 }
 
 const InputController = {

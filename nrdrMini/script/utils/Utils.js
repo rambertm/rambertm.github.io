@@ -35,6 +35,20 @@ function CreateSpan(text, color) {
     return span;
 }
 
+function FitText(element, maxFontSize = 16, minFontSize = 10) {
+    let fontSize = maxFontSize;
+
+    element.style.fontSize = `${fontSize}px`;
+
+    while (
+        element.scrollWidth > element.clientWidth &&
+        fontSize > minFontSize
+    ) {
+        fontSize--;
+        element.style.fontSize = `${fontSize}px`;
+    }
+}
+
 function GetUnitDisplayData(unitId) {
     const unit = Units[unitId];
     if (!unit) return null;
@@ -55,7 +69,8 @@ function GetUnitDisplayData(unitId) {
 const Utils = {
     GetSubjectParticle,
     CreateSpan,
-    GetUnitDisplayData
+    GetUnitDisplayData,
+    FitText
 };
 
 export default Utils;

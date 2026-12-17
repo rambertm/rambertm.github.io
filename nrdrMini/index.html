@@ -134,7 +134,6 @@
                         <section class="left-bottom">
                             <section class="message-area">
                                 <div class="message-log"></div>
-
                                 <form class="message-input">
                                     <input type="text" class="message-input-field" placeholder="" autocomplete="off" />
                                     <button type="submit" class="message-input-button">입력</button>
@@ -143,22 +142,25 @@
 
                             <section class="action-panel">
                                 <div class="action-main">
-                                    <div class="action-entry" data-action-id="podkun">
+                                    <div class="action-entry" data-action-id="podkun" data-action-handler="openMenu">
                                         <img src="./images/UI_podkun.png" alt="팟쿤 교환소">
                                         <span class="resource-count stack-count-left-bottom">0</span>
                                     </div>
-                                    <div class="action-entry" data-action-id="ninja">
+                                    <div class="action-entry" data-action-id="ninja" data-action-handler="openMenu">
                                         <img src="./images/UI_ninjahouse.png" alt="닌자 도구점">
                                     </div>
-                                    <div class="action-entry" data-action-id="hokageHouse">
+                                    <div class="action-entry" data-action-id="hokageHouse" data-action-handler="openMenu">
                                         <img src="./images/UI_hokageHouse.png" alt="호카게 집무실">
+                                    </div>
+                                    <div class="action-entry" data-action-id="kageSummit" data-action-handler="openMenu">
+                                        <img src="./images/UI_kageSummit.png" alt="5카게 회담">
                                     </div>
                                 </div>
                                 <div class="action-infinity-material">
-                                    <div class="action-entry" data-action-id="infinity_material_1">
+                                    <div class="action-entry" data-action-id="infinity_material_1" data-action-handler="openMenu">
                                         <img src="./images/UI_infinitywisp.png" alt="임무">
                                     </div>
-                                    <div class="action-entry" data-action-id="infinity_material_2">
+                                    <div class="action-entry" data-action-id="infinity_material_2" data-action-handler="openMenu">
                                         <img src="./images/UI_infinitywisp.png" alt="임무">
                                     </div>
                                 </div>
@@ -207,7 +209,7 @@
                                     <div class="tooltip-unit" hidden>
                                         <div class="tooltip-target">
                                             <div class="tooltip-section-title"></div>
-                                            <div class="tooltip-unit-row"></div>
+                                            <div class="tooltip-target-row"></div>
                                         </div>
 
                                         <div class="tooltip-recipe">

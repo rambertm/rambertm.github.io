@@ -309,6 +309,275 @@ export const MissionSettings = {
                 amount: 4
             },
         ]
+    },
+    rankS1: {
+        limit: 1,
+        resetType: GameModes.STAGE,
+        cost: {
+            [Resources.LUMBER]:  7
+        },
+        clearCondition: {
+            all: [
+                {
+                    type: "trait",
+                    trait: UnitTraits.STUN_SINGLE,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    requiredCount: 2
+                }
+            ]
+        },
+        rewards: [
+            {
+                type: "unit",
+                unitId: "special_material_mizukage",
+                amount: 1
+            },
+        ]
+    },
+    rankS2: {
+        limit: 1,
+        resetType: GameModes.STAGE,
+        cost: {
+            [Resources.LUMBER]:  7
+        },
+        clearCondition: {
+            all: [
+                {
+                    type: "trait",
+                    trait: UnitTraits.STUN_SINGLE,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    requiredCount: 2
+                }
+            ]
+        },
+        rewards: [
+            {
+                type: "unit",
+                unitId: "special_material_hanabi",
+                amount: 1
+            },
+        ]
+    },
+    rankS3: {
+        limit: 1,
+        resetType: GameModes.STAGE,
+        cost: {
+            [Resources.LUMBER]:  10
+        },
+        clearCondition: {
+            all: [
+                {
+                    type: "trait",
+                    trait: UnitTraits.STUN_SINGLE,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    requiredCount: 2
+                }
+            ]
+        },
+        rewards: [
+            {
+                type: "unit",
+                unitId: "special_material_nagato",
+                amount: 1
+            },
+        ]
+    },
+    rankS4: {
+        limit: 1,
+        resetType: GameModes.STAGE,
+        cost: {
+            [Resources.LUMBER]:  7
+        },
+        clearCondition: {
+            all: [
+                {
+                    type: "trait",
+                    trait: UnitTraits.STUN_SINGLE,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    requiredCount: 2
+                }
+            ]
+        },
+        rewards: [
+            {
+                type: "unit",
+                unitId: "special_material_raikage",
+                amount: 1
+            },
+        ]
+    },
+    rankX1: {
+        limit: 1,
+        resetType: null,
+        cost: {},
+        clearCondition: {
+            all: [
+                {
+                    type: "trait",
+                    trait: UnitTraits.STUN_SINGLE,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    requiredCount: 3
+                }
+            ]
+        },
+        rewards: [
+            {
+                type: "randomUnit",
+                unitIds: ["special_kabuto", "special_tobi"],
+            },
+        ]
+    },
+    rankX2: {
+        limit: 1,
+        resetType: null,
+        cost: {},
+        clearCondition: {
+            all: [
+                {
+                    type: "trait",
+                    trait: UnitTraits.STUN_SINGLE,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    requiredCount: 3
+                }
+            ]
+        },
+        rewards: [
+            
+        ]
+    },
+    rankX3: {
+        limit: 1,
+        resetType: null,
+        cost: {},
+        clearCondition: {
+            all: [
+                {
+                    type: "trait",
+                    trait: UnitTraits.STUN_SINGLE,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    requiredCount: 3
+                }
+            ]
+        },
+        rewards: [
+            {
+                type: "unit",
+                unitId: "ninja_scroll_1",
+                amount: 3
+            },
+        ]
+    },
+    rankX4: {
+        limit: 1,
+        resetType: null,
+        cost: {
+            [Resources.LUMBER]: 10
+        },
+        clearCondition: {
+            all: [
+                {
+                    type: "trait",
+                    trait: UnitTraits.STUN_SINGLE,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    requiredCount: 3
+                }
+            ]
+        },
+        rewards: [
+            {
+                type: "unit",
+                unitId: "immortal_material_naruto",
+                amount: 1
+            }
+        ]
+    },
+    rankX5: {
+        limit: 1,
+        resetType: null,
+        cost: {
+            [Resources.LUMBER]: 10
+        },
+        clearCondition: {
+            all: [
+                {
+                    type: "trait",
+                    trait: UnitTraits.STUN_SINGLE,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    requiredCount: 3
+                }
+            ]
+        },
+        rewards: [
+            {
+                type: "unit",
+                unitId: "immortal_material_sasuke",
+                amount: 1
+            }
+        ]
+    },
+    rankX6: {
+        limit: 1,
+        resetType: null,
+        cost: {
+            [Resources.LUMBER]: 10
+        },
+        clearCondition: {
+            all: [
+                {
+                    type: "trait",
+                    trait: UnitTraits.STUN_SINGLE,
+                    requiredCount: 1
+                },
+                {
+                    type: "damageDealer",
+                    targetTrait: UnitTraits.BOSS_DAMAGE,
+                    requiredCount: 3
+                }
+            ]
+        },
+        rewards: [
+            {
+                type: "unit",
+                unitId: "infinity_material_darkzetsu",
+                amount: 1
+            }
+        ]
     }
 }
 
@@ -440,7 +709,7 @@ export const StageSettings = [
                     type: "fixed",
                     unitId: "ninja_scroll_1",
                     amount: 1,
-                    reason: "솔로 플레이 보상"
+                    reason: "솔로플레이 보상"
                 }
             ],
             resources: {
@@ -6684,11 +6953,6 @@ export const ActionMenus = {
         {
             action: "mission",
             targetId: "rankC",
-            reward: {
-                type: "resource",
-                id: Resources.LUMBER,
-                amount: 1
-            },
             shortcut: "w",
             icon: "./images/UI_hokageHouse_tobi.png",
             label: "호카게 집무실_C 랭크 - 토비",
@@ -6762,11 +7026,6 @@ export const ActionMenus = {
         {
             action: "mission",
             targetId: "rankB",
-            reward: {
-                type: "resource",
-                id: Resources.LUMBER,
-                amount: 2
-            },
             shortcut: "e",
             icon: "./images/UI_hokageHouse_kisame.png",
             label: "호카게 집무실_B 랭크 - 호시가키 키사메",
@@ -6840,11 +7099,6 @@ export const ActionMenus = {
         {
             action: "mission",
             targetId: "rankA",
-            reward: {
-                type: "resource",
-                id: Resources.LUMBER,
-                amount: 4
-            },
             shortcut: "r",
             icon: "./images/UI_hokageHouse_kabuto.png",
             label: "호카게 집무실_A 랭크 - 카부토 선인모드",
@@ -6910,6 +7164,869 @@ export const ActionMenus = {
                     {
                         type: "text",
                         text: "히든 1개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankS1",
+            shortcut: "u",
+            shortcutEnabled: false,
+            icon: "./images/UI_hokageHouse_terumi.png",
+            label: "호카게 집무실_S 랭크 - 우치하 마다라 예토전생",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "S 랭크 ",
+                    color: "#0279F0"
+                },
+                {
+                    type: "text",
+                    text: "- ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: "우치하 마다라",
+                    color: "#0279F0"
+                },
+                {
+                    type: "text",
+                    text: "예토전생",
+                    color: "#FF8040"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "7",
+                    color: "yellow"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "전쟁 도중 마다라가 예토전생 되고 말았다!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "5대 미즈카게 테루미 메이를 선봉으로 오오노키와 가아라의 회복이 끝날때까지 마다라를 막아라!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "미즈카게 모자",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "단일스턴 + 보스딜러 2개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankS2",
+            shortcut: "f",
+            shortcutEnabled: false,
+            icon: "./images/UI_hokageHouse_hanabi.png",
+            label: "호카게 집무실_S 랭크 - 오오츠츠키 토네리 전생안",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "S 랭크 ",
+                    color: "#0279F0"
+                },
+                {
+                    type: "text",
+                    text: "- ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: "오오츠츠키 토네리",
+                    color: "#0279F0"
+                },
+                {
+                    type: "text",
+                    text: "전생안",
+                    color: "#FF8040"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "7",
+                    color: "yellow"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "달에서 오오츠츠키 토네리가 나뭇잎 마을에 쳐들어와 하나비를 납치해 백안을 적출하였다. 토네리를 제압하여 하나비의 백안을 회수하라!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "하나비의 수리검",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "단일스턴 + 보스딜러 2개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankS3",
+            shortcut: "d",
+            shortcutEnabled: false,
+            icon: "./images/UI_hokageHouse_nagato.png",
+            label: "호카게 집무실_S 랭크 - 야쿠시 카부토 전장의 지배자",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "S 랭크 ",
+                    color: "#0279F0"
+                },
+                {
+                    type: "text",
+                    text: "- ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: "야쿠시 카부토",
+                    color: "#0279F0"
+                },
+                {
+                    type: "text",
+                    text: "전장의 지배자",
+                    color: "#FF8040"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "10",
+                    color: "yellow"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "야쿠시 카부토가 나가토를 예토전생의 힘으로 조종하기 시작했다!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "우치하 이타치와 함께 카부토의 조종으로부터 나가토를 해방시켜라!",
+                        color: "yellow"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "나가토의 관",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "단일스턴 + 보스딜러 2개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankS4",
+            shortcut: "g",
+            shortcutEnabled: false,
+            icon: "./images/UI_hokageHouse_killera.png",
+            label: "호카게 집무실_S 랭크 - 우치하 사스케 스사노오",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "S 랭크 ",
+                    color: "#0279F0"
+                },
+                {
+                    type: "text",
+                    text: "- ",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: "우치하 사스케",
+                    color: "#0279F0"
+                },
+                {
+                    type: "text",
+                    text: "스사노오",
+                    color: "#FF8040"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "7",
+                    color: "yellow"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "우치하 사스케가 단조를 처치하기 위해 카게 회담장에 난입했다!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "탈주닌자인 우치하 사스케를 처치해라!",
+                        color: "yellow"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "라이카게의 모자",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "단일스턴 + 보스딜러 2개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+    ],
+    kageSummit: [
+        {
+            action: "mission",
+            targetId: "rankX1",
+            shortcut: "q",
+            shortcutEnabled: false,
+            icon: "./images/UI_kageSummit_obito.png",
+            label: "5카게 회담_X1 랭크 - 우치하 오비토 윤회안",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "우치하 오비토",
+                    color: "#8080FF"
+                },
+                {
+                    type: "text",
+                    text: "윤회안",
+                    color: "#FF8080"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "토비의 정체는 우치하 오비토였다. 오비토가 실행하려는 무한 츠쿠요미를 저지하라!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "[스페셜]카부토 또는 토비",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "단일스턴 + 보스딜러 3개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankX2",
+            shortcut: "w",
+            shortcutEnabled: false,
+            icon: "./images/UI_kageSummit_danzo.png",
+            label: "5카게 회담_X2 랭크 - 시무라 단조 이자나기",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "시무라 단조",
+                    color: "#8080FF"
+                },
+                {
+                    type: "text",
+                    text: "이자나기",
+                    color: "#FF8080"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "5카게 회담에서 도망친 단조의 앞에 토비와 사스케가 나타난다!",
+                        color: "yellow"
+                    },
+
+                ],
+                [ 
+                    {
+                        type: "text",
+                        text: "우치하 일족의 과거를 확인 후 단조를 처치하라!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "체내 차크라 활성화 포인트 1",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "단일스턴 + 보스딜러 3개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankX3",
+            shortcut: "e",
+            shortcutEnabled: false,
+            icon: "./images/UI_kageSummit_kisame.png",
+            label: "5카게 회담_X3 랭크 - 호시가키 키사메 사마하다 융합",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "호시가키 키사메",
+                    color: "#8080FF"
+                },
+                {
+                    type: "text",
+                    text: "사메하다 융합",
+                    color: "#FF8080"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "아카츠키 호시가키 키사메가 킬러비를 생포하기 위해 공격해왔다!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "키사메를 처치하라!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "[닌자]최하급 두루마리 3개",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "단일스턴 + 보스딜러 3개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankX4",
+            shortcut: "u",
+            shortcutEnabled: false,
+            icon: "./images/UI_kageSummit_momoshiki.png",
+            label: "5카게 회담_X4 랭크 - 오오츠츠키 모모시키",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "오오츠츠키",
+                    color: "#8080FF"
+                },
+                {
+                    type: "text",
+                    text: "모모시키",
+                    color: "#FF8080"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "10",
+                    color: "yellow"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "중급닌자 시험 도중 오오츠츠키 모모시키가 구미를 찾기 위해 나뭇잎 마을을 침공했다!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "전 닌자와 협동하여 모모시키를 막아라!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "우즈마키 나루토 - 7대 호카게",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "단일스턴 + 보스딜러 3개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankX5",
+            shortcut: "f",
+            shortcutEnabled: false,
+            icon: "./images/UI_kageSummit_kinshiki.png",
+            label: "5카게 회담_X5 랭크 - 오오츠츠키 킨시키",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "오오츠츠키",
+                    color: "#8080FF"
+                },
+                {
+                    type: "text",
+                    text: "킨시키",
+                    color: "#FF8080"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "10",
+                    color: "yellow"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "카구야의 아공간중 한곳인 얼음 지역을 조사하던 도중, 오오츠츠키 킨시키와 대치했다!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "킨시키에게 승리하여 나루토에게 정보를 전달하라!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "우치하 사스케 - 또 한명의 호카게",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "단일스턴 + 보스딜러 3개 이상",
+                        color: "#0279F0"
+                    },
+                ],
+            ]
+        },
+        {
+            action: "mission",
+            targetId: "rankX6",
+            shortcut: "d",
+            shortcutEnabled: false,
+            icon: "./images/UI_kageSummit_madara.png",
+            label: "5카게 회담_X6 랭크 - 우치하 마다라 10미의 인주력",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "우치하 마다라",
+                    color: "#8080FF"
+                },
+                {
+                    type: "text",
+                    text: "10미의 인주력",
+                    color: "#FF8080"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "icon",
+                    src: "./images/UI_lumber_border.png",
+                },
+                {
+                    type: "text",
+                    text: "10",
+                    color: "yellow"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "우치하 마다라가 결국 무한 츠쿠요미를 발동시키고 말았다! 육도선인에게 받은 양과 음의 힘을 이용하여 마다라를 봉인하라!",
+                        color: "yellow"
+                    },
+
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "보상 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "검은 제츠",
+                        color: "#C0C0C0"
+                    },
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "◆ ",
+                        color: "#80FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "필요조건 : ",
+                        color: "red"
+                    },
+                    {
+                        type: "text",
+                        text: "단일스턴 + 보스딜러 3개 이상",
                         color: "#0279F0"
                     },
                 ],

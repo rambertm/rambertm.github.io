@@ -90,6 +90,26 @@ function GrantRewards(rewardSettings) {
 
                 break;
             }
+
+            case "randomUnit": {
+                const randomIndex = Math.floor(
+                    Math.random() * reward.unitIds.length
+                );
+
+                const unitId = reward.unitIds[randomIndex];
+
+                const inventoryChange = Inventory.AddUnit(unitId, 1);
+
+                inventoryChanges.push(inventoryChange);
+
+                rewards.push({
+                    type: "unit",
+                    unitId,
+                    amount: 1,
+                });
+
+                break;
+            }
         }
     }
 

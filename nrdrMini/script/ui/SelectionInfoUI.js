@@ -4,8 +4,11 @@ let contentElement;
 
 const ActionDisplayName = {
     podkun: "팟쿤 교환",
-    gacha: "닌자 도구점",
-    mission: "호카게 집무실",
+    ninja: "닌자 도구점",
+    hokageHouse: "호카게 집무실",
+    kageSummit: "5카게 회담",
+    infinity_material_1: "인피니티 재료",
+    infinity_material_2: "인피니티 재료"
 }
 
 function Clear() {
@@ -30,6 +33,7 @@ function ShowUnitInfo(unitId) {
             Utils.CreateSpan(` ${displayData.title}`, displayData.titleColor)
         );
     }
+    Utils.FitText(contentElement);
 }
 
 function ShowActionInfo(actionId) {

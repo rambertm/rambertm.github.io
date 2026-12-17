@@ -50,11 +50,35 @@ function SetCommands(commands) {
     }
 }
 
+function ClearSelection() {
+    for (const slot of commandSlots.values()) {
+        slot.root.classList.remove("command-slot-selected");
+        slot.root.classList.remove("button-press");
+    }
+
+    TooltipUI.Hide();
+}
+
+function SelectCommand(shortcut) {
+    const command = GetCommandByShortcut(shortcut);
+
+    if (!command) return;
+
+    ClearSelection();
+
+    const element = GetCommandElementByShortcut(shortcut);
+
+    element.classList.add("command-slot-selected");
+
+    TooltipUI.Show(command);
+}
+
 function Clear() {
     currentCommands.clear();
 
     RenderCommands();
     TooltipUI.Hide();
+    ClearSelection();
 
     if (displayMode === "popup") {
         commandPanel.hidden = true;
@@ -105,7 +129,9 @@ const CommandUI = {
     SetCommands,
     Clear,
     GetCommandByShortcut,
-    GetCommandElementByShortcut
+    GetCommandElementByShortcut,
+    SelectCommand,
+    ClearSelection
 };
 
 export default CommandUI;

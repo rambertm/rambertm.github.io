@@ -712,6 +712,7 @@ a:hover {
 .selection-info {
     display: grid;
     place-items: center;
+    min-width: 0;
     padding: 6px;
     border: 1px solid var(--panel-border);
     background: rgba(12, 15, 20, 0.88);
@@ -787,10 +788,10 @@ a:hover {
     color: #ff7f84;
 }
 
-.tooltip-unit-row {
-    display: flex;
-    align-items: center;
-    gap: 5px;
+.tooltip-unit-row > span {
+    display: inline;
+    vertical-align: middle;
+    margin-right: 5px;
 }
 
 .tooltip-unit-extra {
@@ -804,16 +805,20 @@ a:hover {
     gap: 2px;
 }
 
-.tooltip-title {
+.tooltip-general {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 5px;
-    margin-bottom: 5px;
 }
 
 .tooltip-title-shortcut {
     color: #ffff00;
-    font-size: 15px;
+}
+
+.tooltip-title > span {
+    display: inline;
+    vertical-align: middle;
+    margin-right: 5px;
 }
 
 .tooltip-cost {
@@ -826,10 +831,6 @@ a:hover {
     height: 18px;
     object-fit: contain;
     vertical-align: middle;
-}
-
-.tooltip-description {
-    margin-top: 5px;
 }
 
 /* --------------------------------

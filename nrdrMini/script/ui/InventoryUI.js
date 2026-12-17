@@ -292,8 +292,10 @@ function InitializeFixedUnits() {
     });
 }
 
-function Initialize(config = {}) {
-    maxStackImages = config.maxStackImages ?? 5;
+function Initialize(options = {}) {
+    ({
+        maxStackImages = 5,
+    } = options);
 
     InitializeFixedGradePanels();
     InitializeDynamicGradePanels();

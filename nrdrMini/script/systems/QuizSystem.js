@@ -96,30 +96,6 @@ function GetUniqueKeepCount() {
     return QuizSettings.uniqueKeepCount;
 }
 
-function CreateUnitMessage(unitId) {
-    const displayData = Utils.GetUnitDisplayData(unitId);
-    if (!displayData) return null;
-
-    const message = document.createElement("div");
-    message.className = "message-log-item";
-
-    message.append(
-        document.createTextNode(`에구구~ 정답은 바로~ `),
-        ...(displayData.gradeName
-            ? [Utils.CreateSpan(`[${displayData.gradeName}] `, displayData.gradeColor)]
-            : []),
-        Utils.CreateSpan(displayData.name, displayData.nameColor)
-    );
-
-    if (displayData.title) {
-        message.append(
-            Utils.CreateSpan(` ${displayData.title}`, displayData.titleColor)
-        );
-    }
-
-    return message;
-}
-
 // ----------------------------------------
 // Timer
 // ----------------------------------------
@@ -429,7 +405,10 @@ function FinishGame() {
 function HandleQuizTimeout() {
     if (quizState !== QuizStates.PLAYING) return;
 
-    MessageUI.ShowSystemMessage(CreateUnitMessage(currentTargetId));
+    MessageUI.ShowResult({
+        type: "QUIZ",
+        currentTargetId
+    });
 
     FinishGame();
 }

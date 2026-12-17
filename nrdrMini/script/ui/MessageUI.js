@@ -2,8 +2,8 @@
 import { Resources } from "../data/GameData.js";
 import Utils from "../utils/Utils.js";
 
-let messageOverlay, messageLog, importantMessageOverlay, importantMessageContent;
-let useMessageLog;
+let messageOverlay, messagePanel, messageLog, importantMessageOverlay, importantMessageContent;
+let displayMode;
 
 const MESSAGE_DURATION = 6000;
 const IMPORTANT_MESSAGE_DURATION = 3500;
@@ -49,12 +49,6 @@ function GetResourceUnit(resourceId) {
     }
 }
 
-function GetSystemMessageClassName() {
-    return useMessageLog
-        ? "message-log-item"
-        : "message-overlay-item";
-}
-
 function CreateMessage(text, color) {
     const message = document.createElement("div");
     message.className = "message-overlay-item";
@@ -86,7 +80,7 @@ function CreateStageRewardUnitMessage(unitId, reason) {
     if (!displayData) return null;
 
     const message = document.createElement("div");
-    message.className = GetSystemMessageClassName();
+    message.className = "message-log-item";
 
     message.append(
         document.createTextNode(`${reason}: `),
@@ -105,12 +99,12 @@ function CreateStageRewardUnitMessage(unitId, reason) {
     return message;
 }
 
-function CreateUnitMessage(unitId, suffix, prefix = "") {
+function CreateUnitMessage(unitId, suffix, prefix = "", className = "message-overlay-item") {
     const displayData = Utils.GetUnitDisplayData(unitId);
     if (!displayData) return null;
 
     const message = document.createElement("div");
-    message.className = "message-overlay-item";
+    message.className = className;
 
     if (prefix) {
         message.append(
@@ -445,13 +439,18 @@ function CreateStatisticMessage(result) {
     return message;
 }
 
-function CreateSystemMessage(message) {
+function CreateQuizMessage(result, className) {
+    return CreateUnitMessage(result.currentTargetId, "", "에구구~ 정답은 바로~ ", className)
+}
+
+function CreateSystemMessage(message, className = "message-log-item") {
     if (message instanceof HTMLElement) {
+        message.className = className;
         return message;
     }
 
     const element = document.createElement("div");
-    element.className = GetSystemMessageClassName();
+    element.className = className;
 
     if (typeof message === "string") {
         element.textContent = message;
@@ -481,24 +480,35 @@ function ShowOverlayMessages(elements) {
 }
 
 function ShowSystemMessage(message) {
-    const element = CreateSystemMessage(message);
+    const element = CreateSystemMessage(message, "message-log-item");
 
-    if (useMessageLog) {
-        messageLog.appendChild(element);
-        messageLog.scrollTop = messageLog.scrollHeight;
-    } else {
-        ShowOverlayMessage(element);
+    messageLog.appendChild(element);
+    messageLog.scrollTop = messageLog.scrollHeight;
+
+    if (displayMode === "popup") {
+        const overlayElement = element.cloneNode(true);
+        overlayElement.className = "message-overlay-item";
+
+        ShowOverlayMessage(overlayElement);
     }
 }
 
 function ShowSystemMessages(messages) {
-    const elements = messages.map(CreateSystemMessage);
+    const elements = messages.map(message =>
+        CreateSystemMessage(message, "message-log-item")
+    );
 
-    if (useMessageLog) {
-        messageLog.replaceChildren(...elements);
-        messageLog.scrollTop = messageLog.scrollHeight;
-    } else {
-        ShowOverlayMessages(elements);
+    messageLog.replaceChildren(...elements);
+    messageLog.scrollTop = messageLog.scrollHeight;
+
+    if (displayMode === "popup") {
+        const overlayElements = elements.map(element => {
+            const clone = element.cloneNode(true);
+            clone.className = "message-overlay-item";
+            return clone;
+        });
+
+        ShowOverlayMessages(overlayElements);
     }
 }
 
@@ -532,7 +542,10 @@ function ShowResult(result) {
         case "STATISTIC":
             message = CreateStatisticMessage(result);
             break;
-    }
+        case "QUIZ":
+            ShowSystemMessage(CreateQuizMessage(result, "message-log-item"));
+            return;
+        }
 
     if (!message) return;
 
@@ -621,9 +634,7 @@ function ShowStageStart(settings, rewardResult) {
     }
 
     ShowSystemMessages(messages);
-    if (useMessageLog) {
-        ShowImportantMessage(settings.importantMessage);
-    }
+    ShowImportantMessage(settings.importantMessage);
 }
 
 function Reset() {
@@ -634,24 +645,34 @@ function Reset() {
     importantMessageContent.textContent = "";
 
     messageOverlay.replaceChildren();
-    
-    if (useMessageLog) {
-        messageLog.replaceChildren();
+    messageLog.replaceChildren();
+}
+
+function ShowMessagePanel() {
+    if (displayMode === "popup") {
+        messagePanel.hidden = false;
+    }
+}
+
+function HideMessagePanel() {
+    if (displayMode === "popup") {
+        messagePanel.hidden = true;
     }
 }
 
 function Initialize(options = {}) {
     ({
-        useMessageLog = true
+        displayMode = "fixed"
     } = options);
 
     messageOverlay = document.querySelector(".message-overlay");
-
-    if (useMessageLog) {
-        messageLog = document.querySelector(".message-log");
-    }
+    messageLog = document.querySelector(".message-log");
     importantMessageOverlay = document.querySelector("#important-message-overlay");
     importantMessageContent = importantMessageOverlay.querySelector(".important-message-content");
+
+    if (displayMode === "popup") {
+        messagePanel = document.querySelector(".message-panel");
+    }
 }
 
 const MessageUI = {
@@ -660,7 +681,9 @@ const MessageUI = {
     ShowSystemMessage,
     ShowStageStart,
     ShowImportantMessage,
-    Reset
+    Reset,
+    ShowMessagePanel,
+    HideMessagePanel
 };
 
 export default MessageUI;
