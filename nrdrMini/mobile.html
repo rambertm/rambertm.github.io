@@ -129,7 +129,7 @@
                         </div>
                         <div class="action-message">
                             <div class="action-entry" data-action-id="message" data-action-handler="openOverlay">
-                                <img src="./images/UI_infinitywisp.png" alt="임무">
+                                <img src="./images/UI_message.png" alt="메시지">
                             </div>
                         </div>
                     </section>
@@ -183,7 +183,7 @@
                     <div class="message-area">
                         <div class="message-log"></div>
                         <form class="message-input">
-                            <input type="text" class="message-input-field" placeholder="" autocomplete="off" />
+                            <input type="text" id="message-input-field" class="message-input-field" placeholder="" autocomplete="off" />
                             <button type="submit" class="message-input-button">입력</button>
                         </form>
                     </div>
@@ -196,7 +196,15 @@
             <div class="dialogue-container"></div>
         </div>
 
-        <script type="module" src="./script/main_mobile.js"></script>
+        <script type="module">
+            import { Main } from "./script/main.js";
+
+            Main({
+                maxStackImages: 3,
+                displayMode: "popup",
+                interactionMode: "select-execute"
+            });
+        </script>
     </body>
 
 </html>

@@ -19,21 +19,23 @@ function InitializeStageSkipButton(mode) {
     button.hidden = mode !== GameModes.STAGE;
 }
 
-function InitializeGame({ mode, unitOrders }) {
+function InitializeGame(gameSettings, platformConfig) {
+    const { mode, unitOrders } = gameSettings;
+
     // 화면 전환
     document.querySelector("#setup-screen").hidden = true;
     document.querySelector("#game-screen").hidden = false;
 
     // UI 초기화
-    InventoryUI.Initialize();
+    InventoryUI.Initialize(platformConfig);
     InventoryUI.SetUnitOrders(unitOrders);
-    CommandUI.Initialize();
+    CommandUI.Initialize(platformConfig);
     ResourceUI.Initialize();
     TooltipUI.Initialize();
     DialogueUI.Initialize();
-    MessageUI.Initialize();
+    MessageUI.Initialize(platformConfig);
     SelectionInfoUI.Initialize();
-    InputController.Initialize();
+    InputController.Initialize(platformConfig);
     InitializeStageSkipButton(mode);
 
     // 게임 시작
@@ -48,14 +50,16 @@ function InitializeGame({ mode, unitOrders }) {
     }
 }
 
-async function Main() {
+export async function Main(platformConfig) {
     const skipStageButton = document.querySelector("#stage-skip-button");
 
     skipStageButton.addEventListener("click", () => {
         StageGameSystem.CompleteStage();
     });
 
-    SetupUI.Initialize(InitializeGame);
+    SetupUI.Initialize((gameSettings) => {
+        InitializeGame(gameSettings, platformConfig);
+    });
     await Promise.all([
         AssetLoader.PreloadImages(),
         AudioManager.PreloadAudio()
@@ -63,5 +67,3 @@ async function Main() {
 
     SetupUI.ShowStartButton();
 }
-
-document.addEventListener("DOMContentLoaded", Main);

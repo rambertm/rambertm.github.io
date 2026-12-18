@@ -22,7 +22,7 @@ let lastInputTime = -Infinity;
 
 let selectedUnitId = null;
 let selectedCommandShortcut = null;
-let messageInputField;
+let messageArea, messageInputField, messagePanel;
 let interactionMode;
 
 // --------------------------------------------------
@@ -245,6 +245,15 @@ function FocusMessageInput() {
     messageInputField.focus();
 }
 
+function HandleMessagePanelClick(event) {
+    if (messageArea.contains(event.target)) {
+        return;
+    }
+
+    messageInputField.value = "";
+    messagePanel.hidden = true;
+}
+
 function SubmitTextCommand() {
     const text = messageInputField.value.trim();
 
@@ -355,18 +364,23 @@ function Initialize(options = {}) {
         interactionMode = "hover-click"
     } = options);
 
+    messageInputField = document.querySelector("#message-input-field");
+
     if (interactionMode === "hover-click") {
-        messageInputField = document.querySelector(".message-input-field");
         document.querySelector(".main-inventory").addEventListener("pointerup", HandleInventoryPointerUp);
         document.querySelector(".side-inventory").addEventListener("pointerup", HandleInventoryPointerUp);
-        document.querySelector(".message-input").addEventListener("submit", HandleMessageInputSubmit);
         document.addEventListener("keydown", HandleGlobalKeydown);
     }else if (interactionMode === "select-execute") {
         document.querySelector(".normal-panel").addEventListener("pointerup", HandleInventoryPointerUp);
         document.querySelector(".upper-grade-panel").addEventListener("pointerup", HandleInventoryPointerUp);
         document.querySelector(".magic-panel").addEventListener("pointerup", HandleInventoryPointerUp);
+
+        messagePanel = document.querySelector(".message-panel");
+        messageArea = document.querySelector(".message-area");
+        messagePanel.addEventListener("pointerup", HandleMessagePanelClick)
     }
 
+    document.querySelector(".message-input").addEventListener("submit", HandleMessageInputSubmit);
     document.querySelector(".action-panel").addEventListener("pointerup", HandleActionPointerUp);
     document.querySelector(".command-panel").addEventListener("pointerup", HandleCommandPointerUp);
 }

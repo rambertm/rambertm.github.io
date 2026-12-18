@@ -13,7 +13,7 @@
 body {
     margin: 0;
     min-width: 320px;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
     background: #101216;
     color: var(--text);
@@ -63,12 +63,11 @@ a:hover {
 .setup-normal-unit,
 .setup-magic-unit {
     display: grid;
-    display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 10px;
     min-height: 0;
     place-items: center;
+    padding: 8px;
     border: 1px solid var(--panel-border);
     border-radius: 4px;
     touch-action: none;
@@ -225,6 +224,9 @@ a:hover {
 
 .game-container {
     position: relative;
+    display: grid;
+    grid-template-rows: 24px 1fr;
+    gap: 2px;
     width: 100%;
     height: 100%;
     margin: 0 auto;
@@ -240,7 +242,7 @@ a:hover {
     display: flex;
     align-items: center;
     gap: 10px;
-    height: 24px;
+    width: 100%;
     padding: 2px 4px;
     border: 1px solid var(--panel-border);
     background: var(--panel);
@@ -329,7 +331,7 @@ a:hover {
 .main-layout {
     display: grid;
     grid-template-rows: 110px 1fr 110px 55px;
-    height: calc(100% - 24px);
+    width: 100%;
     min-height: 0;
     gap: 8px;
     margin-top: 5px;
@@ -337,7 +339,7 @@ a:hover {
 
 .inventory-panel {
     position: relative;
-    min-width: 0;
+    width: 100%;
     padding: 4px;
     border: 1px solid var(--panel-border);
     border-radius: 3px;
@@ -349,7 +351,8 @@ a:hover {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    place-items: center;
+    gap: 4px;
 }
 
 .upper-grade-panel {
@@ -455,6 +458,7 @@ a:hover {
 
 .action-panel {
     display: flex;
+    width: 100%;
     gap: 2px;
     padding: 2px;
     border: 1px solid var(--panel-border);
@@ -462,20 +466,18 @@ a:hover {
     border-radius: 3px;
 }
 
-.action-main {
+.action-main,
+.action-infinity-material,
+.action-message {
     display: flex;
-    gap: 2px;
-}
-
-.action-infinity-material {
-    display: flex;
+    align-items: center;
     gap: 2px;
 }
 
 .action-entry {
     position: relative;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
 }
 
 .action-entry img {
@@ -518,6 +520,7 @@ a:hover {
 
 .command-slots {
     position: relative;
+    transform: translateY(-20%);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
@@ -671,8 +674,8 @@ a:hover {
 .message-area {
     display: flex;
     flex-direction: column;
-    width: 284px;
-    height: 300px;
+    width: 90%;
+    height: 45%;
     gap: 5px;
     padding: 8px;
     border: 1px solid rgba(150, 160, 175, 0.3);
@@ -798,7 +801,7 @@ a:hover {
     gap: 8px;
 
     color: white;
-    font-size: 32px;
+    font-size: 1.2rem;
     font-weight: bold;
     text-align: center;
     text-shadow: 2px 2px 4px black;
