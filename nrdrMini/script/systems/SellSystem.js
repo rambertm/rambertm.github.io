@@ -13,7 +13,7 @@ function RollSuccess(successChance) {
 }
 
 // 유닛 판매
-export function Sell(unitId) {
+function Sell(unitId) {
     // 1. 유닛 ID 확인
     ValidateUnitId(unitId);
 
@@ -114,3 +114,9 @@ export function Sell(unitId) {
         resourceChanges
     };
 }
+
+const SellSystem = {
+    Sell
+};
+
+export default SellSystem;

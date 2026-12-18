@@ -17,7 +17,7 @@ function PickRandom(pool) {
     return pool[index];
 }
 
-export function Craft(targetId) {
+function Craft(targetId) {
     ValidateTargetId(targetId);
 
     const unit = Units[targetId];
@@ -104,7 +104,7 @@ export function Craft(targetId) {
     };
 }
 
-export function Uncraft(targetId) {
+function Uncraft(targetId) {
     ValidateTargetId(targetId);
 
     if (Units[targetId].grade !== Grades.MAGIC) {
@@ -175,3 +175,10 @@ export function Uncraft(targetId) {
         resourceChanges,
     };
 }
+
+const RecipeSystem = {
+    Craft,
+    Uncraft
+};
+
+export default RecipeSystem;

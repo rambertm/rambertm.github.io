@@ -225,7 +225,7 @@ a:hover {
 .game-container {
     position: relative;
     display: grid;
-    grid-template-rows: 24px 1fr;
+    grid-template-rows: 24px minmax(0, 1fr);
     gap: 2px;
     width: 100%;
     height: 100%;
@@ -241,7 +241,6 @@ a:hover {
 .top-bar {
     display: flex;
     align-items: center;
-    gap: 10px;
     width: 100%;
     padding: 2px 4px;
     border: 1px solid var(--panel-border);
@@ -256,12 +255,18 @@ a:hover {
     color: #d9dce3;
 }
 
-.resource-panel,
+.resource-panel {
+    display: flex;
+    align-items: center;
+    padding: 0 2px;
+    gap: 2px;
+}
+
 .stage-panel {
     display: flex;
     align-items: center;
-    gap: 4px;
     padding: 0 2px;
+    gap: 6px;
 }
 
 .resource-entry {
@@ -276,7 +281,7 @@ a:hover {
 }
 
 .resource-entry strong {
-    min-width: 24px;
+    min-width: 20px;
     text-align: center;
     font-size: 0.9rem;
 }
@@ -290,13 +295,13 @@ a:hover {
 
 .stage-info span,
 .timer-info span {
-    color: var(--muted);
+    color: "var(--muted)";
     font-size: 1.0rem;
     font-weight: bold;
 }
 
 .stage-info strong {
-    color: #e8c76b;
+    color: #FF8080;
     font-size: 1.0rem;
 }
 
@@ -330,7 +335,7 @@ a:hover {
 
 .main-layout {
     display: grid;
-    grid-template-rows: 110px 1fr 110px 55px;
+    grid-template-rows: 110px minmax(0, 1fr) 110px 55px;
     width: 100%;
     min-height: 0;
     gap: 8px;
@@ -355,15 +360,25 @@ a:hover {
     gap: 4px;
 }
 
+.upper-grade-container {
+    position: relative;
+    min-height: 0;
+}
+
 .upper-grade-panel {
     display: flex;
     flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .hidden-legend-panel,
 .material-panel,
 .high-grade-panel,
 .unique-panel,
+.special_unique-panel,
 .rare-panel,
 .hidden-panel,
 .legend-panel,
@@ -383,6 +398,7 @@ a:hover {
    display: flex;
    flex-direction: row;
    flex-wrap: wrap;
+   gap: 2px;
 }
 
 .message-overlay {
@@ -648,6 +664,7 @@ a:hover {
 
 .tooltip-cost {
     display: flex;
+    align-items: center;
     gap: 5px;
 }
 

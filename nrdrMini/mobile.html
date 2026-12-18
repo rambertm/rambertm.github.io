@@ -57,6 +57,11 @@
                             <img src="./images/UI_infinitywisp.png" alt="infinity_wisp">
                             <strong class="resource-count">0</strong>
                         </div>
+
+                        <div class="resource-entry" data-resource-id="chakra_point">
+                            <img src="./images/UI_chakrapoint.png" alt="chakra_point">
+                            <strong class="resource-count">0</strong>
+                        </div>
                     </div>
 
                     <div class="stage-panel">
@@ -76,35 +81,39 @@
                 <!-- 메인 게임 영역 -->
                 <main class="main-layout">
                     <section class="inventory-panel normal-panel"></section>
-                    <section class="inventory-panel upper-grade-panel">
-                        <section class="unique-panel"></section>
-                        <section class="rare-panel"></section>
-                        <section class="hidden-legend-panel">
-                            <section class="hidden-panel"></section>
-                            <section class="legend-panel"></section>
-                        </section>
-                        <section class="material-panel">
-                                <div class="etc-panel" hidden></div>
-                                <div class="ninja-panel" hidden></div>
-                                <div class="special_material-panel" hidden></div>
-                                <div class="infinity_material-panel" hidden></div>
-                                <div class="immortal_material-panel" hidden></div>
-                                <div class="special_material-panel" hidden></div>
+                    <div class="upper-grade-container">
+                        <section class="inventory-panel upper-grade-panel">
+                            <section class="special_unique-panel"></section>
+                            <section class="unique-panel"></section>
+                            <section class="rare-panel"></section>
+                            <section class="hidden-legend-panel">
+                                <section class="hidden-panel"></section>
+                                <section class="legend-panel"></section>
                             </section>
-                        <section class="high-grade-panel">
-                            <div class="misu-panel" hidden></div>
-                            <div class="limit-panel" hidden></div>
-                            <div class="special-panel" hidden></div>
-                            <div class="elite-panel" hidden></div>
-                            <div class="epic-panel" hidden></div>
-                            <div class="infinity-panel" hidden></div>
-                            <div class="immortal-panel" hidden></div>
+                            <section class="material-panel">
+                                    <div class="etc-panel" hidden></div>
+                                    <div class="ninja-panel" hidden></div>
+                                    <div class="special_material-panel" hidden></div>
+                                    <div class="infinity_material-panel" hidden></div>
+                                    <div class="immortal_material-panel" hidden></div>
+                                    <div class="special_material-panel" hidden></div>
+                                </section>
+                            <section class="high-grade-panel">
+                                <div class="misu-panel" hidden></div>
+                                <div class="limit-panel" hidden></div>
+                                <div class="special-panel" hidden></div>
+                                <div class="elite-panel" hidden></div>
+                                <div class="epic-panel" hidden></div>
+                                <div class="infinity-panel" hidden></div>
+                                <div class="immortal-panel" hidden></div>
+                            </section>
                         </section>
                         <div class="message-overlay"></div>
-                    </section>
+                    </div>
+                    
                     <section class="inventory-panel magic-panel"></section>
                     <section class="action-panel">
-                        <div class="action-main">
+                        <div class="action-main stage-only">
                             <div class="action-entry" data-action-id="podkun" data-action-handler="openMenu">
                                 <img src="./images/UI_podkun.png" alt="팟쿤 교환소">
                                 <span class="resource-count stack-count-left-bottom">0</span>
@@ -119,7 +128,7 @@
                                 <img src="./images/UI_kageSummit.png" alt="5카게 회담">
                             </div>
                         </div>
-                        <div class="action-infinity-material">
+                        <div class="action-infinity-material stage-only">
                             <div class="action-entry" data-action-id="infinity_material_1" data-action-handler="openMenu">
                                 <img src="./images/UI_infinitywisp.png" alt="임무">
                             </div>

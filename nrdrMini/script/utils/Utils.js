@@ -35,7 +35,7 @@ function CreateSpan(text, color) {
     return span;
 }
 
-function FitText(element, maxFontSize = 16, minFontSize = 10) {
+function FitText(element, maxFontSize = 16, minFontSize = 8) {
     let fontSize = maxFontSize;
 
     element.style.fontSize = `${fontSize}px`;

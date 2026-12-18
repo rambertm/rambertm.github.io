@@ -13,6 +13,25 @@
     box-sizing: border-box;
 }
 
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #666 transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 3px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
 body {
     margin: 0;
     min-width: 320px;
@@ -282,7 +301,7 @@ a:hover {
 
 .resource-entry strong {
     min-width: 24px;
-    text-align: right;
+    text-align: center;
     font-size: 16px;
 }
 
@@ -357,8 +376,8 @@ a:hover {
 
 .main-inventory {
     display: grid;
-    grid-template-rows: 1fr 5fr 1fr 1fr;
-    gap: 12px;
+    grid-template-rows: 135px minmax(0, 1fr) 135px;
+    gap: 8px;
     min-height: 0;
 }
 
@@ -430,22 +449,34 @@ a:hover {
 /* --------------------------------
    Upper Grades
 -------------------------------- */
-.upper-grade-panel,
-.middle-grade-panel {
+.left-middle-layout {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    grid-template-rows: minmax(0, 1fr) 130px;
+}
+
+.middle-grade-container {
+    position: relative;
+    min-height: 0;
+}
+
+.middle-grade-panel,
+.upper-grade-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: 100%;
+    gap: 4px;
     min-width: 0;
     min-height: 0;
 }
 
-.rare-ska-sto-panel {
+.rare-special_unique-panel {
     display: grid;
-    grid-template-columns: 1fr 80px;
+    grid-template-columns: minmax(0, 1fr) 80px;
 }
 
-.ska-sto-panel {
+.special_unique-panel {
     display: flex;
     flex-direction: column;
 }
@@ -466,8 +497,9 @@ a:hover {
     flex-wrap: wrap;
     align-content: flex-start;
     align-items: flex-start;
-    gap: 10px;
-    overflow: visible;
+    gap: 6px;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .misu-panel,
@@ -498,6 +530,7 @@ a:hover {
     flex-direction: column;
     justify-content: flex-end;
 
+    padding: 10px;
     overflow: hidden;
     pointer-events: none;
 }
@@ -542,23 +575,6 @@ a:hover {
     border: 1px solid #292d36;
     border-radius: 4px;
     font-size: 0.8rem;
-}
-
-.message-log::-webkit-scrollbar {
-    width: 6px;
-}
-
-.message-log::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.message-log::-webkit-scrollbar-thumb {
-    background-color: #454b58;
-    border-radius: 3px;
-}
-
-.message-log::-webkit-scrollbar-thumb:hover {
-    background-color: #626b7b;
 }
 
 .message-input {
@@ -635,6 +651,7 @@ a:hover {
 .action-panel {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 12px;
     padding: 12px;
     border: 1px solid var(--panel-border);
@@ -695,24 +712,23 @@ a:hover {
 
 .right-layout {
     display: grid;
-    grid-template-rows: 1fr 50px 265px;
+    grid-template-rows: minmax(0, 1fr) 50px 265px;
     gap: 12px;
-    min-width: 0;
-    min-height: 0;
+    width: 100%;
 }
 
 .side-inventory {
     display: grid;
-    grid-template-rows: 150px 1fr;
+    grid-template-rows: 150px minmax(0, 1fr);
     gap: 12px;
-    min-width: 0;
+    width: 100%;
     min-height: 0;
 }
 
 .selection-info {
     display: grid;
     place-items: center;
-    min-width: 0;
+    width: 100%;
     padding: 6px;
     border: 1px solid var(--panel-border);
     background: rgba(12, 15, 20, 0.88);
@@ -728,6 +744,7 @@ a:hover {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
+    width: 100%;
     gap: 10px;
     padding: 12px;
     border: 1px solid var(--panel-border);
@@ -823,6 +840,7 @@ a:hover {
 
 .tooltip-cost {
     display: flex;
+    align-items: center;
     gap: 5px;
 }
 

@@ -208,7 +208,8 @@ export const Resources = {
     PODKUN: "podkun",
     LUMBER: "lumber",
     GOLD: "gold",
-    INFINITY_WISP: "infinity_wisp"
+    INFINITY_WISP: "infinity_wisp",
+    CHAKRA_POINT: "chakra_point",
 };
 
 export const InfinityMaterialSettings = {
@@ -466,7 +467,11 @@ export const MissionSettings = {
             ]
         },
         rewards: [
-            
+            {
+                type: "resource",
+                resourceId: Resources.CHAKRA_POINT,
+                amount: 1
+            },
         ]
     },
     rankX3: {
@@ -5531,34 +5536,6 @@ export const Units = {
             legend_tobi: 1
         }
     },
-    special_tobi: {
-        name: "토비",
-        grade: Grades.SPECIAL_UNIQUE,
-        recipe: {
-            unique_nagato: 1,
-        },
-        resourceNeed: {
-            [Resources.LUMBER]: 8
-        },
-        recipeMenu: [
-            {
-                target: "legend_yagura",
-                shortcut: "z"
-            },
-            {
-                target: "legend_roshi",
-                shortcut: "x"
-            },
-            {
-                target: "legend_han",
-                shortcut: "c"
-            },
-            {
-                target: "legend_utakata",
-                shortcut: "v"
-            }
-        ],
-    },
     special_kabuto: {
         name: "카부토",
         grade: Grades.SPECIAL_UNIQUE,
@@ -5583,6 +5560,34 @@ export const Units = {
             },
             {
                 target: "elite_gengetsu",
+                shortcut: "v"
+            }
+        ],
+    },
+    special_tobi: {
+        name: "토비",
+        grade: Grades.SPECIAL_UNIQUE,
+        recipe: {
+            unique_nagato: 1,
+        },
+        resourceNeed: {
+            [Resources.LUMBER]: 8
+        },
+        recipeMenu: [
+            {
+                target: "legend_yagura",
+                shortcut: "z"
+            },
+            {
+                target: "legend_roshi",
+                shortcut: "x"
+            },
+            {
+                target: "legend_han",
+                shortcut: "c"
+            },
+            {
+                target: "legend_utakata",
                 shortcut: "v"
             }
         ],
@@ -6873,6 +6878,203 @@ export const ActionMenus = {
                         color: "#80FFFF"
                     }
                 ]
+            ]
+        },
+        {
+            action: "exchange",
+            targetId: "scroll",
+            shortcut: "x",
+            shortcutEnabled: false,
+            icon: "./images/ninja_scroll_1.png",
+            label: "두루마리 변환",
+            tooltipTitle: [
+                {
+                    type: "text",
+                    text: "두루마리 변환",
+                    color: "yellow"
+                },
+                {
+                    type: "text",
+                    text: " - 체내 차크라 1 필요",
+                    color: "#00FF80"
+                }
+            ],
+            tooltipCost: [
+                {
+                    type: "text",
+                    text: "요구사항: STAGE 5",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    src: "./images/UI_chakrapoint.png",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                    color: "yellow"
+                }
+            ],
+            tooltipDescription: [
+                [
+                    {
+                        type: "text",
+                        text: "무작위 ",
+                        color: "#FF8080"
+                    },
+                    {
+                        type: "text",
+                        text: "두루마리로 변환합니다.",
+                        color: "yellow"
+                    },
+                    {
+                        type: "text",
+                        text: "(1회용)",
+                        color: "#FFFF80"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "각 두루마리별 획득 확률:",
+                        color: "white"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "[닌자] ",
+                        color: "#FFFF80"
+                    },
+                    {
+                        type: "text",
+                        text: "최하급 ",
+                        color: "#80FF80"
+                    },
+                    {
+                        type: "text",
+                        text: "두루마리",
+                        color: "yellow"
+                    },
+                    {
+                        type: "text",
+                        text: " : ",
+                        color: "white"
+                    },
+                    {
+                        type: "text",
+                        text: "40%",
+                        color: "#FFFF80"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "[닌자] ",
+                        color: "#FFFF80"
+                    },
+                    {
+                        type: "text",
+                        text: "하급 ",
+                        color: "#8000FF"
+                    },
+                    {
+                        type: "text",
+                        text: "두루마리",
+                        color: "yellow"
+                    },
+                    {
+                        type: "text",
+                        text: " : ",
+                        color: "white"
+                    },
+                    {
+                        type: "text",
+                        text: "30%",
+                        color: "#FFFF80"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "[닌자] ",
+                        color: "#FFFF80"
+                    },
+                    {
+                        type: "text",
+                        text: "중급 ",
+                        color: "#FF00FF"
+                    },
+                    {
+                        type: "text",
+                        text: "두루마리",
+                        color: "yellow"
+                    },
+                    {
+                        type: "text",
+                        text: " : ",
+                        color: "white"
+                    },
+                    {
+                        type: "text",
+                        text: "25%",
+                        color: "#FFFF80"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "[닌자] ",
+                        color: "#FFFF80"
+                    },
+                    {
+                        type: "text",
+                        text: "상급 ",
+                        color: "#00FFFF"
+                    },
+                    {
+                        type: "text",
+                        text: "두루마리",
+                        color: "yellow"
+                    },
+                    {
+                        type: "text",
+                        text: " : ",
+                        color: "white"
+                    },
+                    {
+                        type: "text",
+                        text: "3%",
+                        color: "#FFFF80"
+                    }
+                ],
+                [
+                    {
+                        type: "text",
+                        text: "[닌자] ",
+                        color: "#FFFF80"
+                    },
+                    {
+                        type: "text",
+                        text: "최상급 ",
+                        color: "#FF0000"
+                    },
+                    {
+                        type: "text",
+                        text: "두루마리",
+                        color: "yellow"
+                    },
+                    {
+                        type: "text",
+                        text: " : ",
+                        color: "white"
+                    },
+                    {
+                        type: "text",
+                        text: "2%",
+                        color: "#FFFF80"
+                    }
+                ],
             ]
         }
     ],

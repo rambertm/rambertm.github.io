@@ -12,6 +12,7 @@ import QuizSystem from "./systems/QuizSystem.js";
 import AudioManager from "./ui/AudioManager.js";
 import AssetLoader from "./ui/AssetLoader.js";
 import SelectionInfoUI from "./ui/SelectionInfoUI.js";
+import CommandExecutor from "./ui/CommandExecutor.js";
 
 function InitializeStageSkipButton(mode) {
     const button = document.querySelector("#stage-skip-button");
@@ -19,14 +20,20 @@ function InitializeStageSkipButton(mode) {
     button.hidden = mode !== GameModes.STAGE;
 }
 
+function InitializeGameUI(gameMode) {
+    if (gameMode === GameModes.QUIZ) {
+        document.querySelectorAll(".stage-only").forEach(element => {
+            element.hidden = true;
+        });
+    }
+}
+
 function InitializeGame(gameSettings, platformConfig) {
     const { mode, unitOrders } = gameSettings;
 
-    // 화면 전환
     document.querySelector("#setup-screen").hidden = true;
     document.querySelector("#game-screen").hidden = false;
 
-    // UI 초기화
     InventoryUI.Initialize(platformConfig);
     InventoryUI.SetUnitOrders(unitOrders);
     CommandUI.Initialize(platformConfig);
@@ -36,9 +43,10 @@ function InitializeGame(gameSettings, platformConfig) {
     MessageUI.Initialize(platformConfig);
     SelectionInfoUI.Initialize();
     InputController.Initialize(platformConfig);
+    CommandExecutor.Initialize(mode);
     InitializeStageSkipButton(mode);
+    InitializeGameUI(mode);
 
-    // 게임 시작
     switch (mode) {
         case GameModes.STAGE:
             StageGameSystem.StartGame();

@@ -1,5 +1,4 @@
-
-import { Units, Grades } from "../data/GameData.js";
+import { Units, Grades, UnitsByGrade } from "../data/GameData.js";
 
 let maxStackImages = 5;
 
@@ -10,7 +9,6 @@ const dynamicGradePanels = new Map();
 const FIXED_GRADES = new Set([
     Grades.NORMAL,
     Grades.MAGIC,
-    Grades.SPECIAL_UNIQUE
 ]);
 
 const ORDERED_GRADES = new Set([
@@ -41,7 +39,8 @@ const DYNAMIC_GRADES = [
     Grades.IMMORTAL_MAT,
     Grades.SPECIAL_MAT,
     Grades.NINJA,
-    Grades.ETC
+    Grades.ETC,
+    Grades.SPECIAL_UNIQUE
 ];
 
 function CreateElementReference(unitId, root) {
@@ -260,11 +259,6 @@ function InitializeFixedGradePanels() {
         Grades.MAGIC,
         document.querySelector(".magic-panel")
     );
-
-    fixedGradePanels.set(
-        Grades.SPECIAL_UNIQUE,
-        document.querySelector(".ska-sto-panel")
-    );
 }
 
 function InitializeDynamicGradePanels() {
@@ -277,19 +271,15 @@ function InitializeDynamicGradePanels() {
     }
 }
 
-function InitializeFixedUnits() {
-    const elements = document.querySelectorAll(".fixed-unit");
+function InitializeSpecialUniques() {
+    const panel = dynamicGradePanels.get(Grades.SPECIAL_UNIQUE);
 
-    elements.forEach(root => {
-        const unitId = root.dataset.unitId;
-        const unit = Units[unitId];
+    for(const unitId of UnitsByGrade[Grades.SPECIAL_UNIQUE]) {
+        const { slot, element } = CreateUnitElement(unitId);
 
-        if (!unit || unit.grade !== Grades.SPECIAL_UNIQUE) return;
-
-        unitElements.set(unitId, CreateElementReference(unitId, root));
-
-        root.hidden = true;
-    });
+        unitElements.set(unitId, element);
+        panel.appendChild(slot);
+    }
 }
 
 function Initialize(options = {}) {
@@ -299,7 +289,7 @@ function Initialize(options = {}) {
 
     InitializeFixedGradePanels();
     InitializeDynamicGradePanels();
-    InitializeFixedUnits();
+    InitializeSpecialUniques();
 }
 
 const InventoryUI = {

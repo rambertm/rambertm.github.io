@@ -18,6 +18,10 @@ function GetResourceDisplayName(resourceId) {
             return "목재";
         case Resources.GOLD:
             return "골드";
+        case Resources.INFINITY_WISP:
+            return "인피니티 위습";
+        case Resources.CHAKRA_POINT:
+            return "체내 차크라";
         default:
             return resourceId;
     }
@@ -443,6 +447,15 @@ function CreateQuizMessage(result, className) {
     return CreateUnitMessage(result.currentTargetId, "", "에구구~ 정답은 바로~ ", className)
 }
 
+function CreateCommandMessage(result) {
+    if (!result.success) {
+        switch (result.reason) {
+            case "UNAVAILABLE_IN_MODE":
+                return CreateMessage("현재 게임모드에서는 실행할 수 없습니다.", "red");
+        }
+    }
+}
+
 function CreateSystemMessage(message, className = "message-log-item") {
     if (message instanceof HTMLElement) {
         message.className = className;
@@ -545,6 +558,9 @@ function ShowResult(result) {
         case "QUIZ":
             ShowSystemMessage(CreateQuizMessage(result, "message-log-item"));
             return;
+        case "COMMAND":
+            message = CreateCommandMessage(result);
+            break;
         }
 
     if (!message) return;

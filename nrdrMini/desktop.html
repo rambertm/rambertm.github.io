@@ -64,6 +64,11 @@
                             <img src="./images/UI_infinitywisp.png" alt="infinity_wisp">
                             <strong class="resource-count">0</strong>
                         </div>
+
+                        <div class="resource-entry" data-resource-id="chakra_point">
+                            <img src="./images/UI_chakrapoint.png" alt="chakra_point">
+                            <strong class="resource-count">0</strong>
+                        </div>
                     </div>
 
                     <div class="stage-panel">
@@ -90,42 +95,25 @@
                             <!-- 노말 유닛 -->
                             <section class="inventory-panel normal-panel"></section>
 
-                            <!-- 유니크 / 레어 /스카 / 스토 유닛 -->
-                            <section class="middle-grade-panel">
-                                <section class="unique-panel"></section>
-                                <section class="rare-ska-sto-panel">
-                                    <section class="rare-panel"></section>
-                                    <section class="ska-sto-panel">
-                                        <div class="unit-slot">
-                                            <div class="unit-entry fixed-unit" data-unit-id="special_kabuto">
-                                                <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
-                                                <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
-                                                <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
-                                                <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
-                                                <img src="./images/special_kabuto.png" alt="스페셜 카부토" class="stack-image">
-                                                <span class="stack-count"></span>
-                                            </div>
-                                        </div>
-                                        <div class="unit-slot">
-                                            <div class="unit-entry fixed-unit" data-unit-id="special_tobi">
-                                                <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
-                                                <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
-                                                <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
-                                                <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
-                                                <img src="./images/special_tobi.png" alt="스페셜 토비" class="stack-image">
-                                                <span class="stack-count"></span>
-                                            </div>
-                                        </div>
+                            <div class="left-middle-layout">
+                                <!-- 유니크 / 레어 /스카 / 스토 유닛 -->
+                                <section class="middle-grade-panel">
+                                    <section class="unique-panel"></section>
+                                    <section class="rare-special_unique-panel">
+                                        <section class="rare-panel"></section>
+                                        <section class="special_unique-panel"></section>
                                     </section>
                                 </section>
-                                <div class="message-overlay"></div>
-                            </section>
 
-                            <!-- 히든 / 전설 유닛 -->
-                            <section class="upper-grade-panel">
-                                <section class="hidden-panel"></section>
-                                <section class="legend-panel"></section>
-                            </section>
+                                <!-- 히든 / 전설 유닛 -->
+                                <section class="upper-grade-panel">
+                                    <section class="hidden-panel"></section>
+                                    <section class="legend-panel"></section>
+                                </section>
+
+                                <div class="message-overlay"></div>
+                            </div>
+                            
 
                             <!-- 매직 유닛 -->
                             <section class="inventory-panel magic-panel"></section>
@@ -141,7 +129,7 @@
                             </section>
 
                             <section class="action-panel">
-                                <div class="action-main">
+                                <div class="action-main stage-only">
                                     <div class="action-entry" data-action-id="podkun" data-action-handler="openMenu">
                                         <img src="./images/UI_podkun.png" alt="팟쿤 교환소">
                                         <span class="resource-count stack-count-left-bottom">0</span>
@@ -156,7 +144,7 @@
                                         <img src="./images/UI_kageSummit.png" alt="5카게 회담">
                                     </div>
                                 </div>
-                                <div class="action-infinity-material">
+                                <div class="action-infinity-material stage-only">
                                     <div class="action-entry" data-action-id="infinity_material_1" data-action-handler="openMenu">
                                         <img src="./images/UI_infinitywisp.png" alt="임무">
                                     </div>
@@ -175,13 +163,12 @@
                                 <div class="special_material-panel" hidden></div>
                                 <div class="infinity_material-panel" hidden></div>
                                 <div class="immortal_material-panel" hidden></div>
-                                <div class="special_material-panel" hidden></div>
                             </section>
                             <section class="inventory-panel high-grade-panel">
                                 <div class="misu-panel" hidden></div>
                                 <div class="limit-panel" hidden></div>
-                                <div class="special-panel" hidden></div>
                                 <div class="elite-panel" hidden></div>
+                                <div class="special-panel" hidden></div>
                                 <div class="epic-panel" hidden></div>
                                 <div class="infinity-panel" hidden></div>
                                 <div class="immortal-panel" hidden></div>
