@@ -22,7 +22,7 @@ const Images = {
     ninja_gacha_rare: "./images/gacha_rare.png",
     ninja_gacha_unique: "./images/gacha_unique.png",
     ninja_gacha_chakra: "./images/gacha_chakra.png",
-    ninja_exchange_podkun: "./images/gacha_chakra.png",
+    ninja_exchange_podkun: "./images/UI_podkun.png",
     ninja_exchange_scroll: "./images/ninja_scroll_1.png",
 
     hokageHouse_mission_rankD: "./images/UI_hokageHouse_kakuzu.png",
