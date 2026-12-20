@@ -38,7 +38,7 @@ const commandHandlers = {
     exchange: (command) => ExchangeSystem.Exchange(command),
     gacha: (command) => GachaSystem.Gacha(command.targetId),
     buyInfinityMaterial: (command) => InfinityMaterialSystem.Buy(command.targetId),
-    mission: (command) => MissionSystem.Start(command.targetId),
+    mission: (command) => MissionSystem.Start(command),
     statistic: (command) => GachaSystem.GetStatistics(command.targetId),
 };
 

@@ -613,6 +613,14 @@ export const PodkunExchangeSettings = {
         resourceId: Resources.LUMBER,
         amount: 1,
         successChance: 0.55
+    },
+
+    podkun1: {
+        limit: 1
+    },
+
+    podkun2: {
+        limit: 1
     }
 };
 

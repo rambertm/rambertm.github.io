@@ -2,7 +2,25 @@ import { Units, Resources, PodkunExchangeSettings, UnitsByGrade, Grades } from "
 import Inventory from "./Inventory.js";
 import { AddResource, RemoveResource, GetResourceCount } from "./ResourceSystem.js";
 
-const usedPodkunExchanges = new Set();
+const remainingCounts = new Map();
+
+function CanStartExchange(exchangeId) {
+    if (!remainingCounts.has(exchangeId)) return true;
+
+    return remainingCounts.get(exchangeId) > 0;
+}
+
+function ConsumeExchange(exchangeId) {
+    const count = remainingCounts.get(exchangeId);
+
+    if (count === undefined) return;
+
+    remainingCounts.set(exchangeId, count - 1);
+}
+
+function GetRemainingCount(exchangeId) {
+    return remainingCounts.get(exchangeId);
+}
 
 // 무작위 유닛 선택
 function PickRandom(pool) {
@@ -237,8 +255,10 @@ function ExchangePodkunForLumber() {
     };
 }
 
-function ExchangeEveryNormalMagicUnitForPodkun(targetId) {
-    if (usedPodkunExchanges.has(targetId)) {
+function ExchangeEveryNormalMagicUnitForPodkun(command) {
+    const { targetId, shortcut } = command;
+
+    if (!CanStartExchange(targetId)) {
         return {
             success: false,
             type: "EXCHANGE",
@@ -292,7 +312,7 @@ function ExchangeEveryNormalMagicUnitForPodkun(targetId) {
         }
     ];
 
-    usedPodkunExchanges.add(targetId);
+    ConsumeExchange(targetId);
 
     return {
         success: true,
@@ -305,6 +325,12 @@ function ExchangeEveryNormalMagicUnitForPodkun(targetId) {
                 amount: totalPodkun
             }
         ],
+        stockChanges: [
+            {
+                shortcut,
+                count: GetRemainingCount(targetId)
+            }
+        ],
         inventoryChanges,
         resourceChanges,
         exchangeDetails: {
@@ -314,8 +340,14 @@ function ExchangeEveryNormalMagicUnitForPodkun(targetId) {
     };
 }
 
-function Reset() {
-    usedPodkunExchanges.clear();
+function ResetAll() {
+    remainingCounts.clear();
+
+    for (const [exchangeId, settings] of Object.entries(PodkunExchangeSettings)) {
+        if (settings.limit === undefined) continue;
+
+        remainingCounts.set(exchangeId, settings.limit);
+    }
 }
 
 // 팟쿤 교환 분기
@@ -337,10 +369,8 @@ function Exchange(command) {
             return ExchangePodkunForLumber();
 
         case "podkun1":
-            return ExchangeEveryNormalMagicUnitForPodkun(command.targetId);
-
         case "podkun2":
-            return ExchangeEveryNormalMagicUnitForPodkun(command.targetId);
+            return ExchangeEveryNormalMagicUnitForPodkun(command);
 
         default:
             return CreateFailureResult("INVALID_EXCHANGE_TARGET");
@@ -349,7 +379,8 @@ function Exchange(command) {
 
 const ExchangeSystem = {
     Exchange,
-    Reset
+    ResetAll,
+    GetRemainingCount
 };
 
 export default ExchangeSystem;

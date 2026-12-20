@@ -8,6 +8,8 @@ import MessageUI from "./MessageUI.js";
 import AudioManager from "./AudioManager.js";
 import SelectionInfoUI from "./SelectionInfoUI.js";
 import QuizSystem from "../systems/QuizSystem.js";
+import MissionSystem from "../systems/MissionSystem.js";
+import ExchangeSystem from "../systems/ExchangeSystem.js";
 
 const SELL_SHORTCUTS = {
     [Grades.NORMAL]: "f",
@@ -166,6 +168,10 @@ function HandleExecutionResult(result) {
         ResourceUI.ApplyChanges(result.resourceChanges);
     }
 
+    if (result.stockChanges) {
+        CommandUI.ApplyStockChanges(result.stockChanges);
+    }
+
     MessageUI.ShowResult(result);
     AudioManager.PlayResult(result);
     QuizSystem.HandleExecutionResult(result);
@@ -299,20 +305,41 @@ function HandleGlobalKeydown(event) {
 // --------------------------------------------------
 // Panel interactions
 // --------------------------------------------------
+function EnrichCommands(commands) {
+    return commands.map(command => {
+        let stock;
+
+        switch (command.action) {
+            case "mission":
+                stock = MissionSystem.GetRemainingCount(command.targetId);
+                break;
+
+            case "exchange":
+                stock = ExchangeSystem.GetRemainingCount(command.targetId);
+                break;
+        }
+
+        return stock === undefined
+            ? command
+            : { ...command, stock };
+    });
+}
 
 const ActionHandlers = {
     openMenu(actionId) {
         const commands = ActionMenus[actionId] ?? [];
 
         selectedUnitId = null;
-        CommandUI.SetCommands(commands);
+
+        const enrichedCommands = EnrichCommands(commands);
+        CommandUI.SetCommands(enrichedCommands);
         SelectionInfoUI.SetSelection({
             type: "action",
             id: actionId
         });
     },
 
-    openOverlay(actionId) {
+    openOverlay(_actionId) {
         MessageUI.ShowMessagePanel();
     },
 };

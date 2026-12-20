@@ -356,7 +356,7 @@ function ResetGame() {
     SelectionInfoUI.Clear();
 
     ShopSystem.ClearPurchaseHistory();
-    ExchangeSystem.Reset();
+    ExchangeSystem.ResetAll();
     MissionSystem.ResetAll();
     GachaSystem.Reset();
 

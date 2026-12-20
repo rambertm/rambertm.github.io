@@ -27,12 +27,23 @@ function RenderCommands() {
             slot.image.src = "";
             slot.image.alt = "";
             slot.image.hidden = true;
+
+            slot.stock.textContent = "";
+            slot.stock.hidden = true;
             continue;
         }
 
         slot.image.src = command.icon;
         slot.image.alt = command.label;
         slot.image.hidden = false;
+
+        if (command.stock !== undefined) {
+            slot.stock.textContent = command.stock;
+            slot.stock.hidden = false;
+        } else {
+            slot.stock.textContent = "";
+            slot.stock.hidden = true;
+        }
     }
 }
 
@@ -47,6 +58,28 @@ function SetCommands(commands) {
 
     if (displayMode === "popup") {
         commandPanel.hidden = false;
+    }
+}
+
+function UpdateStock(shortcut, count) {
+    const slot = commandSlots.get(shortcut);
+
+    if (!slot) return;
+
+    const stock = slot.stock;
+
+    if (count === undefined || count === null) {
+        stock.hidden = true;
+        return;
+    }
+
+    stock.textContent = count;
+    stock.hidden = false;
+}
+
+function ApplyStockChanges(stockChanges) {
+    for (const change of stockChanges) {
+        UpdateStock(change.shortcut, change.count);
     }
 }
 
@@ -101,11 +134,14 @@ function Initialize(options = {}) {
 
     elements.forEach((element, index) => {
         const shortcut = COMMAND_SHORTCUTS[index];
+
         const image = element.querySelector(".command-icon");
+        const stock = element.querySelector(".command-stock");
 
         commandSlots.set(shortcut, {
             root: element,
-            image
+            image,
+            stock
         });
 
         element.dataset.shortcut = shortcut;
@@ -131,7 +167,8 @@ const CommandUI = {
     GetCommandByShortcut,
     GetCommandElementByShortcut,
     SelectCommand,
-    ClearSelection
+    ClearSelection,
+    ApplyStockChanges
 };
 
 export default CommandUI;

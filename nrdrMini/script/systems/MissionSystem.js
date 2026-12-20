@@ -4,21 +4,26 @@ import ConditionSystem from "./ConditionSystem.js";
 import { HasResource, RemoveResource, GetResourceCount, AddResource } from "./ResourceSystem.js";
 import Inventory from "./Inventory.js";
 
-const missionCounts = new Map();
+const remainingCounts = new Map();
 
-function IncreaseMissionCount(missionId) {
-    const count = missionCounts.get(missionId) ?? 0;
-    missionCounts.set(missionId, count + 1);
+function CanStartMission(missionId) {
+    if (!remainingCounts.has(missionId)) return true;
+
+    return remainingCounts.get(missionId) > 0;
 }
 
-// 미션 수행 가능 횟수 확인
-function CanStartMission(missionId, settings) {
-    const count = missionCounts.get(missionId) ?? 0;
+function ConsumeMission(missionId) {
+    const count = remainingCounts.get(missionId);
 
-    return count < settings.limit;
+    if (count === undefined) return;
+
+    remainingCounts.set(missionId, count - 1);
 }
 
-// 필요 자원 보유 여부 확인
+function GetRemainingCount(missionId) {
+    return remainingCounts.get(missionId);
+}
+
 function CheckCost(cost) {
     for (const [resourceId, amount] of Object.entries(cost ?? {})) {
         if (!HasResource(resourceId, amount)) {
@@ -29,8 +34,6 @@ function CheckCost(cost) {
     return true;
 }
 
-
-// 필요 자원 소비
 function ConsumeCost(cost) {
     const resourceChanges = [];
 
@@ -47,8 +50,6 @@ function ConsumeCost(cost) {
     return resourceChanges;
 }
 
-
-// 보상 지급
 function GrantRewards(rewardSettings) {
     const rewards = [];
     const inventoryChanges = [];
@@ -120,8 +121,6 @@ function GrantRewards(rewardSettings) {
     };
 }
 
-
-// 실패 결과 생성
 function CreateFailureResult(reason) {
     return {
         success: false,
@@ -133,44 +132,46 @@ function CreateFailureResult(reason) {
     };
 }
 
-function Start(missionId) {
-    const settings = MissionSettings[missionId];
+function Start(command) {
+    const { targetId, shortcut } = command;
 
-    // 미션 설정 확인
+    const settings = MissionSettings[targetId];
+
     if (!settings) {
         return CreateFailureResult("INVALID_MISSION");
     }
 
-    // 미션 수행 횟수 확인
-    if (!CanStartMission(missionId, settings)) {
+    if (!CanStartMission(targetId, settings)) {
         return CreateFailureResult("MISSION_LIMIT_REACHED");
     }
 
-    // 자원 보유량 확인
     if (!CheckCost(settings.cost)) {
         return CreateFailureResult("INSUFFICIENT_RESOURCE");
     }
 
-    // 클리어 조건 확인
     if (!ConditionSystem.EvaluateCondition(settings.clearCondition, Inventory.GetAll())) {
         return CreateFailureResult("CONDITION_NOT_MET");
     }
 
-    // 자원 소비
     const resourceChanges = ConsumeCost(settings.cost);
 
-    // 보상 지급
     const {
         rewards,
         inventoryChanges,
         rewardResourceChanges
     } = GrantRewards(settings.rewards);
 
-    IncreaseMissionCount(missionId);
+    ConsumeMission(targetId);
 
     return {
         success: true,
         type: "MISSION",
+        stockChanges: [
+            {
+                shortcut,
+                count: GetRemainingCount(targetId)
+            }
+        ],
         rewards,
         inventoryChanges,
         resourceChanges: [
@@ -183,19 +184,26 @@ function Start(missionId) {
 function Reset(resetType) {
     for (const [missionId, settings] of Object.entries(MissionSettings)) {
         if (settings.resetType === resetType) {
-            missionCounts.delete(missionId);
+            remainingCounts.set(missionId, settings.limit);
         }
     }
 }
 
 function ResetAll() {
-    missionCounts.clear();
+    remainingCounts.clear();
+
+    for (const [missionId, settings] of Object.entries(MissionSettings)) {
+        if (settings.limit === undefined) continue;
+
+        remainingCounts.set(missionId, settings.limit);
+    }
 }
 
 const MissionSystem = {
     Start,
     Reset,
-    ResetAll
+    ResetAll,
+    GetRemainingCount
 };
 
 export default MissionSystem;
