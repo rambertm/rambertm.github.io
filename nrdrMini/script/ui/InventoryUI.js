@@ -1,4 +1,5 @@
 import { Units, Grades, UnitsByGrade } from "../data/GameData.js";
+import AssetLoader from "./AssetLoader.js";
 
 let maxStackImages = 5;
 
@@ -71,18 +72,14 @@ function CreateUnitElement(unitId) {
     root.dataset.unitId = unitId;
 
     if (unit.displayType === "single") {
-        const image = document.createElement("img");
-
-        image.src = `./images/${unitId}.png`;
+        const image = AssetLoader.CreateImage(unitId);
         image.alt = unit.name;
         image.className = "unit-image";
 
         root.appendChild(image);
     } else {
         for (let i = 0; i < maxStackImages; i++) {
-            const image = document.createElement("img");
-
-            image.src = `./images/${unitId}.png`;
+            const image = AssetLoader.CreateImage(unitId);
             image.alt = unit.name;
             image.className = "stack-image";
 

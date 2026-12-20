@@ -130,7 +130,7 @@ function CreateRecipeCommands(unitId) {
             id: `craft_${recipe.target}`,
             action: "craft",
             targetId: recipe.target,
-            icon: `./images/${recipe.target}.png`,
+            icon: recipe.target,
             label: targetUnit.name,
             shortcut: recipe.shortcut,
         };

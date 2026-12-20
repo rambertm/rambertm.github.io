@@ -6294,7 +6294,7 @@ export const ActionMenus = {
             targetId: "normal",
             amount: 1,
             shortcut: "q",
-            icon: "./images/exchange_normal_1.png",
+            icon: "podkun_exchange_normal_1",
             label: "노말 교환",
             tooltipTitle: [
                 {
@@ -6318,7 +6318,7 @@ export const ActionMenus = {
             targetId: "magic",
             amount: 1,
             shortcut: "w",
-            icon: "./images/exchange_magic_1.png",
+            icon: "podkun_exchange_magic_1",
             label: "매직 교환",
             tooltipTitle: [
                 {
@@ -6342,7 +6342,7 @@ export const ActionMenus = {
             targetId: "normal",
             amount: 12,
             shortcut: "e",
-            icon: "./images/exchange_normal_12.png",
+            icon: "podkun_exchange_normal_12",
             label: "노말 교환 x12",
             tooltipTitle: [
                 {
@@ -6366,7 +6366,7 @@ export const ActionMenus = {
             targetId: "magic",
             amount: 12,
             shortcut: "r",
-            icon: "./images/exchange_magic_12.png",
+            icon: "podkun_exchange_magic_12",
             label: "매직 교환 x12",
             tooltipTitle: [
                 {
@@ -6390,7 +6390,7 @@ export const ActionMenus = {
             targetId: "normalMagic",
             mode: "half",
             shortcut: "c",
-            icon: "./images/exchange_normalMagic_half.png",
+            icon: "podkun_exchange_normalMagic_half",
             label: "노말/매직 반반 교환",
             tooltipTitle: [
                 {
@@ -6413,7 +6413,7 @@ export const ActionMenus = {
             action: "exchange",
             targetId: "basic_chakra",
             shortcut: "z",
-            icon: "./images/exchange_chakra.png",
+            icon: "podkun_exchange_chakra",
             label: "기본 차크라",
             tooltipTitle: [
                 {
@@ -6436,7 +6436,7 @@ export const ActionMenus = {
             action: "exchange",
             targetId: "lumber",
             shortcut: "x",
-            icon: "./images/exchange_lumber.png",
+            icon: "podkun_exchange_lumber",
             label: "목재 교환",
             tooltipTitle: [
                 {
@@ -6462,7 +6462,7 @@ export const ActionMenus = {
             action: "gacha",
             targetId: "normalMagic",
             shortcut: "q",
-            icon: "./images/gacha_normalMagic.png",
+            icon: "ninja_gacha_normalMagic",
             label: "하급 유닛 도박",
             tooltipTitle: [
                 {
@@ -6474,7 +6474,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -6535,7 +6535,7 @@ export const ActionMenus = {
             action: "gacha",
             targetId: "rare",
             shortcut: "w",
-            icon: "./images/gacha_rare.png",
+            icon: "ninja_gacha_rare",
             label: "중급 유닛 도박",
             tooltipTitle: [
                 {
@@ -6547,7 +6547,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -6633,7 +6633,7 @@ export const ActionMenus = {
             action: "gacha",
             targetId: "unique",
             shortcut: "e",
-            icon: "./images/gacha_unique.png",
+            icon: "ninja_gacha_unique",
             label: "고급 유닛 도박",
             tooltipTitle: [
                 {
@@ -6645,7 +6645,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -6713,7 +6713,7 @@ export const ActionMenus = {
             action: "gacha",
             targetId: "chakra",
             shortcut: "r",
-            icon: "./images/gacha_chakra.png",
+            icon: "ninja_gacha_chakra",
             label: "차크라 도박",
             tooltipTitle: [
                 {
@@ -6725,7 +6725,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_gold_border.png",
+                    icon: "ui_gold_border",
                 },
                 {
                     type: "text",
@@ -6734,7 +6734,7 @@ export const ActionMenus = {
                 },
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -6817,7 +6817,7 @@ export const ActionMenus = {
             targetId: "podkun1",
             shortcut: "u",
             shortcutEnabled: false,
-            icon: "./images/UI_podkun.png",
+            icon: "ninja_exchange_podkun",
             label: "닌자 긴급 귀환(1)",
             tooltipTitle: [
                 {
@@ -6855,7 +6855,7 @@ export const ActionMenus = {
             targetId: "podkun2",
             shortcut: "f",
             shortcutEnabled: false,
-            icon: "./images/UI_podkun.png",
+            icon: "ninja_exchange_podkun",
             label: "닌자 긴급 귀환(2)",
             tooltipTitle: [
                 {
@@ -6893,7 +6893,7 @@ export const ActionMenus = {
             targetId: "scroll",
             shortcut: "x",
             shortcutEnabled: false,
-            icon: "./images/ninja_scroll_1.png",
+            icon: "ninja_exchange_scroll",
             label: "두루마리 변환",
             tooltipTitle: [
                 {
@@ -6915,7 +6915,7 @@ export const ActionMenus = {
                 },
                 {
                     type: "icon",
-                    src: "./images/UI_chakrapoint.png",
+                    icon: "ui_chakra_point",
                 },
                 {
                     type: "text",
@@ -7091,7 +7091,7 @@ export const ActionMenus = {
             action: "mission",
             targetId: "rankD",
             shortcut: "q",
-            icon: "./images/UI_hokageHouse_kakuzu.png",
+            icon: "hokageHouse_mission_rankD",
             label: "호카게 집무실_D 랭크 - 카쿠즈",
             tooltipTitle: [
                 {
@@ -7164,7 +7164,7 @@ export const ActionMenus = {
             action: "mission",
             targetId: "rankC",
             shortcut: "w",
-            icon: "./images/UI_hokageHouse_tobi.png",
+            icon: "hokageHouse_mission_rankC",
             label: "호카게 집무실_C 랭크 - 토비",
             tooltipTitle: [
                 {
@@ -7237,7 +7237,7 @@ export const ActionMenus = {
             action: "mission",
             targetId: "rankB",
             shortcut: "e",
-            icon: "./images/UI_hokageHouse_kisame.png",
+            icon: "hokageHouse_mission_rankB",
             label: "호카게 집무실_B 랭크 - 호시가키 키사메",
             tooltipTitle: [
                 {
@@ -7310,7 +7310,7 @@ export const ActionMenus = {
             action: "mission",
             targetId: "rankA",
             shortcut: "r",
-            icon: "./images/UI_hokageHouse_kabuto.png",
+            icon: "hokageHouse_mission_rankA",
             label: "호카게 집무실_A 랭크 - 카부토 선인모드",
             tooltipTitle: [
                 {
@@ -7384,7 +7384,7 @@ export const ActionMenus = {
             targetId: "rankS1",
             shortcut: "u",
             shortcutEnabled: false,
-            icon: "./images/UI_hokageHouse_terumi.png",
+            icon: "hokageHouse_mission_rankS1",
             label: "호카게 집무실_S 랭크 - 우치하 마다라 예토전생",
             tooltipTitle: [
                 {
@@ -7411,7 +7411,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -7482,7 +7482,7 @@ export const ActionMenus = {
             targetId: "rankS2",
             shortcut: "f",
             shortcutEnabled: false,
-            icon: "./images/UI_hokageHouse_hanabi.png",
+            icon: "hokageHouse_mission_rankS2",
             label: "호카게 집무실_S 랭크 - 오오츠츠키 토네리 전생안",
             tooltipTitle: [
                 {
@@ -7509,7 +7509,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -7572,7 +7572,7 @@ export const ActionMenus = {
             targetId: "rankS3",
             shortcut: "d",
             shortcutEnabled: false,
-            icon: "./images/UI_hokageHouse_nagato.png",
+            icon: "hokageHouse_mission_rankS3",
             label: "호카게 집무실_S 랭크 - 야쿠시 카부토 전장의 지배자",
             tooltipTitle: [
                 {
@@ -7599,7 +7599,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -7669,7 +7669,7 @@ export const ActionMenus = {
             targetId: "rankS4",
             shortcut: "g",
             shortcutEnabled: false,
-            icon: "./images/UI_hokageHouse_killera.png",
+            icon: "hokageHouse_mission_rankS4",
             label: "호카게 집무실_S 랭크 - 우치하 사스케 스사노오",
             tooltipTitle: [
                 {
@@ -7696,7 +7696,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -7768,7 +7768,7 @@ export const ActionMenus = {
             targetId: "rankX1",
             shortcut: "q",
             shortcutEnabled: false,
-            icon: "./images/UI_kageSummit_obito.png",
+            icon: "kageSummit_mission_rankX1",
             label: "5카게 회담_X1 랭크 - 우치하 오비토 윤회안",
             tooltipTitle: [
                 {
@@ -7837,7 +7837,7 @@ export const ActionMenus = {
             targetId: "rankX2",
             shortcut: "w",
             shortcutEnabled: false,
-            icon: "./images/UI_kageSummit_danzo.png",
+            icon: "kageSummit_mission_rankX2",
             label: "5카게 회담_X2 랭크 - 시무라 단조 이자나기",
             tooltipTitle: [
                 {
@@ -7914,7 +7914,7 @@ export const ActionMenus = {
             targetId: "rankX3",
             shortcut: "e",
             shortcutEnabled: false,
-            icon: "./images/UI_kageSummit_kisame.png",
+            icon: "kageSummit_mission_rankX3",
             label: "5카게 회담_X3 랭크 - 호시가키 키사메 사마하다 융합",
             tooltipTitle: [
                 {
@@ -7991,7 +7991,7 @@ export const ActionMenus = {
             targetId: "rankX4",
             shortcut: "u",
             shortcutEnabled: false,
-            icon: "./images/UI_kageSummit_momoshiki.png",
+            icon: "kageSummit_mission_rankX4",
             label: "5카게 회담_X4 랭크 - 오오츠츠키 모모시키",
             tooltipTitle: [
                 {
@@ -8008,7 +8008,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -8079,7 +8079,7 @@ export const ActionMenus = {
             targetId: "rankX5",
             shortcut: "f",
             shortcutEnabled: false,
-            icon: "./images/UI_kageSummit_kinshiki.png",
+            icon: "kageSummit_mission_rankX5",
             label: "5카게 회담_X5 랭크 - 오오츠츠키 킨시키",
             tooltipTitle: [
                 {
@@ -8096,7 +8096,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -8167,7 +8167,7 @@ export const ActionMenus = {
             targetId: "rankX6",
             shortcut: "d",
             shortcutEnabled: false,
-            icon: "./images/UI_kageSummit_madara.png",
+            icon: "kageSummit_mission_rankX6",
             label: "5카게 회담_X6 랭크 - 우치하 마다라 10미의 인주력",
             tooltipTitle: [
                 {
@@ -8184,7 +8184,7 @@ export const ActionMenus = {
             tooltipCost: [
                 {
                     type: "icon",
-                    src: "./images/UI_lumber_border.png",
+                    icon: "ui_lumber_border",
                 },
                 {
                     type: "text",
@@ -8249,7 +8249,7 @@ export const ActionMenus = {
             targetId: "infinity_material_hagoromo_plus",
             shortcut: "q",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_hagoromo_plus.png",
+            icon: "infinity_material_hagoromo_plus",
             label: "인피니티 재료_하고로모 양의 차크라",
             tooltipTitle: [
                 {
@@ -8263,13 +8263,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8277,7 +8288,7 @@ export const ActionMenus = {
             targetId: "infinity_material_guy",
             shortcut: "w",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_guy.png",
+            icon: "infinity_material_guy",
             label: "인피니티 재료_마이트 가이의 각오",
             tooltipTitle: [
                 {
@@ -8291,13 +8302,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8305,7 +8327,7 @@ export const ActionMenus = {
             targetId: "infinity_material_hagoromo_minus",
             shortcut: "e",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_hagoromo_minus.png",
+            icon: "infinity_material_hagoromo_minus",
             label: "인피니티 재료_하고로모 음의 차크라",
             tooltipTitle: [
                 {
@@ -8319,13 +8341,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8333,7 +8366,7 @@ export const ActionMenus = {
             targetId: "infinity_material_dojutsu_shisui",
             shortcut: "r",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_dojutsu_shisui.png",
+            icon: "infinity_material_dojutsu_shisui",
             label: "인피니티 재료_시스이의 동력",
             tooltipTitle: [
                 {
@@ -8347,13 +8380,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8361,7 +8405,7 @@ export const ActionMenus = {
             targetId: "infinity_material_darkzetsu",
             shortcut: "u",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_darkzetsu.png",
+            icon: "infinity_material_darkzetsu",
             label: "인피니티 재료_검은 제츠",
             tooltipTitle: [
                 {
@@ -8375,13 +8419,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8389,7 +8444,7 @@ export const ActionMenus = {
             targetId: "infinity_material_tentails_madara",
             shortcut: "f",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_tentails_madara.png",
+            icon: "infinity_material_tentails_madara",
             label: "인피니티 재료_10미 [마다라]",
             tooltipTitle: [
                 {
@@ -8403,13 +8458,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8417,7 +8483,7 @@ export const ActionMenus = {
             targetId: "infinity_material_tentails_obito",
             shortcut: "d",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_tentails_obito.png",
+            icon: "infinity_material_tentails_obito",
             label: "인피니티 재료_10미 [오비토]",
             tooltipTitle: [
                 {
@@ -8431,13 +8497,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8445,7 +8522,7 @@ export const ActionMenus = {
             targetId: "infinity_material_dojutsu_itachi",
             shortcut: "g",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_dojutsu_itachi.png",
+            icon: "infinity_material_dojutsu_itachi",
             label: "인피니티 재료_이타치의 동력",
             tooltipTitle: [
                 {
@@ -8459,13 +8536,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8473,7 +8561,7 @@ export const ActionMenus = {
             targetId: "infinity_material_dojutsu_obito",
             shortcut: "z",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_dojutsu_obito.png",
+            icon: "infinity_material_dojutsu_obito",
             label: "인피니티 재료_오비토의 동력",
             tooltipTitle: [
                 {
@@ -8487,13 +8575,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8501,7 +8600,7 @@ export const ActionMenus = {
             targetId: "infinity_material_hanabi",
             shortcut: "x",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_hanabi.png",
+            icon: "infinity_material_hanabi",
             label: "인피니티 재료_휴우가 하나비",
             tooltipTitle: [
                 {
@@ -8515,13 +8614,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8529,7 +8639,7 @@ export const ActionMenus = {
             targetId: "infinity_material_shukaku",
             shortcut: "c",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_shukaku.png",
+            icon: "infinity_material_shukaku",
             label: "인피니티 재료_수학의 유대",
             tooltipTitle: [
                 {
@@ -8543,13 +8653,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         }
     ],
@@ -8559,7 +8680,7 @@ export const ActionMenus = {
             targetId: "infinity_material_dojutsu_madara",
             shortcut: "q",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_dojutsu_madara.png",
+            icon: "infinity_material_dojutsu_madara",
             label: "인피니티 재료_마다라의 동력",
             tooltipTitle: [
                 {
@@ -8573,13 +8694,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8587,7 +8719,7 @@ export const ActionMenus = {
             targetId: "infinity_material_dan",
             shortcut: "w",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_dan.png",
+            icon: "infinity_material_dan",
             label: "인피니티 재료_차크라 열매 단",
             tooltipTitle: [
                 {
@@ -8601,13 +8733,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8615,7 +8758,7 @@ export const ActionMenus = {
             targetId: "infinity_material_hundredseal",
             shortcut: "e",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_hundredseal.png",
+            icon: "infinity_material_hundredseal",
             label: "인피니티 재료_백호의 술 차크라",
             tooltipTitle: [
                 {
@@ -8629,13 +8772,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8643,7 +8797,7 @@ export const ActionMenus = {
             targetId: "infinity_material_kinshiki",
             shortcut: "r",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_kinshiki.png",
+            icon: "infinity_material_kinshiki",
             label: "인피니티 재료_오오츠츠키 킨시키",
             tooltipTitle: [
                 {
@@ -8657,13 +8811,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8671,7 +8836,7 @@ export const ActionMenus = {
             targetId: "infinity_material_hamura",
             shortcut: "u",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_hamura.png",
+            icon: "infinity_material_hamura",
             label: "인피니티 재료_하무라의 차크라",
             tooltipTitle: [
                 {
@@ -8685,13 +8850,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8699,7 +8875,7 @@ export const ActionMenus = {
             targetId: "infinity_material_treasure",
             shortcut: "f",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_treasure.png",
+            icon: "infinity_material_treasure",
             label: "인피니티 재료_육도 선인의 보구",
             tooltipTitle: [
                 {
@@ -8713,13 +8889,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8727,7 +8914,7 @@ export const ActionMenus = {
             targetId: "infinity_material_yamanaka",
             shortcut: "d",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_yamanaka.png",
+            icon: "infinity_material_yamanaka",
             label: "인피니티 재료_일족의 상징 - 보라색 싸리나무",
             tooltipTitle: [
                 {
@@ -8741,13 +8928,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8755,7 +8953,7 @@ export const ActionMenus = {
             targetId: "infinity_material_tsuchikage",
             shortcut: "g",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_tsuchikage.png",
+            icon: "infinity_material_tsuchikage",
             label: "인피니티 재료_츠치카게의 모자",
             tooltipTitle: [
                 {
@@ -8769,13 +8967,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         },
         {
@@ -8783,7 +8992,7 @@ export const ActionMenus = {
             targetId: "infinity_material_kashin",
             shortcut: "z",
             shortcutEnabled: false,
-            icon: "./images/infinity_material_kashin.png",
+            icon: "infinity_material_kashin",
             label: "인피니티 재료_카신 거사의 가면",
             tooltipTitle: [
                 {
@@ -8797,13 +9006,24 @@ export const ActionMenus = {
                     color: GradeColors[Grades.INFINITY_MAT].name
                 }
             ],
-            tooltipDescription: [
-                [
-                    {
-                        text: "비용: 300 골드, 인피니티 위습 x 1",
-                        color: "yellow"
-                    }
-                ]
+            tooltipCost: [
+                {
+                    type: "icon",
+                    icon: "ui_gold_border",
+                },
+                {
+                    type: "text",
+                    text: "300",
+                    color: "yellow"
+                },
+                {
+                    type: "icon",
+                    icon: "ui_infinitywisp",
+                },
+                {
+                    type: "text",
+                    text: "1",
+                }
             ]
         }
     ]
@@ -8811,7 +9031,7 @@ export const ActionMenus = {
 
 export const CommandMenus = {
     sell: {
-        icon: "./images/UI_sell.png",
+        icon: "commandMenu_sell",
         label: "판매",
         tooltipTitle: {
             normalMagic: [
@@ -8868,7 +9088,7 @@ export const CommandMenus = {
     },
 
     uncraft: {
-        icon: "./images/UI_uncraft.png",
+        icon: "commandMenu_uncraft",
         label: "해체",
         tooltipTitle: [
             {

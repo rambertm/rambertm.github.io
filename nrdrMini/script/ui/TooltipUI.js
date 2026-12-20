@@ -1,4 +1,5 @@
 import { Units, GradeNames, GradeColors } from "../data/GameData.js";
+import AssetLoader from "./AssetLoader.js";
 
 let tooltip, unitTooltip, targetSection, targetRow, recipeSection, materials;
 let generalTooltip, generalTitle, generalCost, generalDescription;
@@ -101,8 +102,7 @@ function ShowUnitTooltip(targetId, shortcut) {
 
 function CreateTooltipSegment(segment) {
     if (segment.type === "icon") {
-        const image = document.createElement("img");
-        image.src = segment.src;
+        const image = AssetLoader.CreateImage(segment.icon);
         image.className = "tooltip-icon";
         image.alt = segment.alt ?? "";
 

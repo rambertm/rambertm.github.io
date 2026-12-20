@@ -1,4 +1,5 @@
 import TooltipUI from "./TooltipUI.js";
+import AssetLoader from "./AssetLoader.js";
 
 const commandSlots = new Map();
 let currentCommands = new Map();
@@ -33,7 +34,11 @@ function RenderCommands() {
             continue;
         }
 
-        slot.image.src = command.icon;
+        const imageSrc = AssetLoader.GetImageSrc(command.icon);
+
+        if (imageSrc) {
+            slot.image.src = imageSrc;
+        }
         slot.image.alt = command.label;
         slot.image.hidden = false;
 
