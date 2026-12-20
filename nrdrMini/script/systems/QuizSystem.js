@@ -456,7 +456,7 @@ function ResetStage() {
     SelectionInfoUI.Clear();
 
     ShopSystem.ClearPurchaseHistory();
-    ExchangeSystem.Reset();
+    ExchangeSystem.ResetAll();
     MissionSystem.ResetAll();
     GachaSystem.Reset();
 
