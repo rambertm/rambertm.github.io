@@ -10,9 +10,10 @@ import SetupUI from "./ui/SetupUI.js";
 import StageGameSystem from "./systems/StageGameSystem.js";
 import QuizSystem from "./systems/QuizSystem.js";
 import AudioManager from "./ui/AudioManager.js";
-import AssetLoader from "./ui/AssetLoader.js";
+import AssetLoader from "./systems/AssetLoader.js";
 import SelectionInfoUI from "./ui/SelectionInfoUI.js";
 import CommandExecutor from "./ui/CommandExecutor.js";
+import ScreenVFX from "./ui/ScreenVFX/ScreenVFX.js";
 
 function InitializeStageSkipButton(mode) {
     const button = document.querySelector("#stage-skip-button");
@@ -40,6 +41,7 @@ async function InitializeGame(gameSettings, platformConfig) {
     ResourceUI.Initialize();
     TooltipUI.Initialize();
     DialogueUI.Initialize();
+    ScreenVFX.Initialize();
     MessageUI.Initialize(platformConfig);
     SelectionInfoUI.Initialize();
     InputController.Initialize(platformConfig);

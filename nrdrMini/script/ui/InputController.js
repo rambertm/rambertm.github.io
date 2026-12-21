@@ -10,6 +10,7 @@ import SelectionInfoUI from "./SelectionInfoUI.js";
 import QuizSystem from "../systems/QuizSystem.js";
 import MissionSystem from "../systems/MissionSystem.js";
 import ExchangeSystem from "../systems/ExchangeSystem.js";
+import ScreenVFX from "./ScreenVFX/ScreenVFX.js";
 
 const SELL_SHORTCUTS = {
     [Grades.NORMAL]: "f",
@@ -180,6 +181,7 @@ function HandleExecutionResult(result) {
 
     MessageUI.ShowResult(result);
     AudioManager.PlayResult(result);
+    ScreenVFX.PlayResult(result);
     QuizSystem.HandleExecutionResult(result);
 }
 

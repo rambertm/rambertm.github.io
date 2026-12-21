@@ -4706,6 +4706,7 @@ export const Units = {
         name: "지라이야",
         grade: Grades.EPIC,
         title: "선인모드",
+        entryVFX: ["epic_jiraiya_entry", "epic_jiraiya_fire", "epic_jiraiya_aura"],
         entrySound: "./sounds/epic_jiraiya_entry.mp3",
         traits: [
             UnitTraits.SLOW_PARALYSIS,

@@ -1,5 +1,5 @@
 import { Units, Grades, UnitsByGrade } from "../data/GameData.js";
-import AssetLoader from "./AssetLoader.js";
+import AssetLoader from "../systems/AssetLoader.js";
 
 let maxStackImages = 5;
 

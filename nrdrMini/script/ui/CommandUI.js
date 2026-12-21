@@ -1,5 +1,5 @@
 import TooltipUI from "./TooltipUI.js";
-import AssetLoader from "./AssetLoader.js";
+import AssetLoader from "../systems/AssetLoader.js";
 
 const commandSlots = new Map();
 let currentCommands = new Map();

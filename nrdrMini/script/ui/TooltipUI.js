@@ -1,5 +1,5 @@
 import { Units, GradeNames, GradeColors } from "../data/GameData.js";
-import AssetLoader from "./AssetLoader.js";
+import AssetLoader from "../systems/AssetLoader.js";
 
 let tooltip, unitTooltip, targetSection, targetRow, recipeSection, materials;
 let generalTooltip, generalTitle, generalCost, generalDescription;
