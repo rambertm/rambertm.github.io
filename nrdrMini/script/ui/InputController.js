@@ -52,12 +52,18 @@ function CanProcessInput() {
     return true;
 }
 
+function SetCommands(commands) {
+    selectedCommandShortcut = null;
+    CommandUI.SetCommands(commands);
+}
+
 // --------------------------------------------------
 // Selection
 // --------------------------------------------------
 
 function ClearSelection() {
     selectedUnitId = null;
+    selectedCommandShortcut = null;
     CommandUI.Clear();
     SelectionInfoUI.Clear();
 }
@@ -275,7 +281,9 @@ function SubmitTextCommand() {
     RefreshSelection();
 
     messageInputField.value = "";
-    messageInputField.blur();
+    if (interactionMode === "hover-click") {
+        messageInputField.blur();
+    }
 }
 
 function HandleMessageInputSubmit(event) {
@@ -332,7 +340,7 @@ const ActionHandlers = {
         selectedUnitId = null;
 
         const enrichedCommands = EnrichCommands(commands);
-        CommandUI.SetCommands(enrichedCommands);
+        SetCommands(enrichedCommands);
         SelectionInfoUI.SetSelection({
             type: "action",
             id: actionId
@@ -341,6 +349,7 @@ const ActionHandlers = {
 
     openOverlay(_actionId) {
         MessageUI.ShowMessagePanel();
+        FocusMessageInput();
     },
 };
 
@@ -375,7 +384,7 @@ function HandleInventoryPointerUp(event) {
     selectedUnitId = unitId;
 
     const commands = CreateUnitCommands(unitId);
-    CommandUI.SetCommands(commands);
+    SetCommands(commands);
     SelectionInfoUI.SetSelection({
         type: "unit",
         id: unitId
