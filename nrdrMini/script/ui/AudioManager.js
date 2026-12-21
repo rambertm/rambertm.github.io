@@ -1,7 +1,9 @@
 import { Units } from "../data/GameData.js";
 
+let audioContext = null;
 let currentBGM = null;
-const audioCache = new Map();
+
+const soundBuffers = new Map();
 
 const Sounds = {
     STAGE_1: "./sounds/STAGE_1.mp3",
@@ -23,74 +25,99 @@ const Sounds = {
     WARNING: "./sounds/warning.ogg",
 };
 
-function PreloadAudioFile(src) {
-    return new Promise(resolve => {
-        const audio = new Audio();
-        audio.preload = "auto";
+const WEB_AUDIO_SOUNDS = new Set([
+    "CRAFT_SUCCESS",
+    "WARNING",
+]);
 
-        let settled = false;
+// --------------------------------------------------
+// Web Audio API
+// --------------------------------------------------
 
-        const timeoutId = setTimeout(() => {
-            console.warn(`Audio preload timeout: ${src}`);
-            finish(null);
-        }, 10000);
+function InitializeAudioContext() {
+    if (!audioContext) {
+        audioContext = new AudioContext();
+    }
 
-        function finish(result) {
-            if (settled) return;
+    return audioContext;
+}
 
-            settled = true;
-            clearTimeout(timeoutId);
+async function ResumeAudioContext() {
+    const context = InitializeAudioContext();
 
-            if (result) {
-                audioCache.set(src, audio);
-            }
+    if (context.state === "suspended") {
+        await context.resume();
+    }
+}
 
-            resolve(result);
+async function PreloadWebAudio(soundId) {
+    const src = Sounds[soundId];
+    if (!src) return;
+
+    try {
+        const response = await fetch(src);
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
         }
 
-        audio.addEventListener("canplaythrough", () => {
-            finish(audio);
-        }, { once: true });
+        const arrayBuffer = await response.arrayBuffer();
+        const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
 
-        audio.addEventListener("error", () => {
-            console.warn(`Audio preload failed: ${src}`);
-            finish(null);
-        }, { once: true });
-
-        audio.src = src;
-        audio.load();
-    });
+        soundBuffers.set(soundId, audioBuffer);
+    } catch (error) {
+        console.warn(`Web Audio preload failed: ${soundId}`, error);
+    }
 }
 
 async function PreloadAudio() {
-    const soundPaths = [
-        ...Object.values(Sounds),
-        ...Object.values(Units)
-            .map(unit => unit.entrySound)
-            .filter(Boolean)
-    ];
+    InitializeAudioContext();
 
-    const uniqueSoundPaths = [...new Set(soundPaths)];
-
-    const promises = uniqueSoundPaths.map(PreloadAudioFile);
-
-    await Promise.all(promises);
+    await Promise.all(
+        [...WEB_AUDIO_SOUNDS].map(PreloadWebAudio)
+    );
 }
 
-function Play(soundId) {
+function PlayWebAudio(soundId) {
+    const audioBuffer = soundBuffers.get(soundId);
+    if (!audioBuffer || !audioContext) return;
+
+    if (audioContext.state !== "running") {
+        console.warn(`AudioContext is not running: ${audioContext.state}`);
+        return;
+    }
+
+    const source = audioContext.createBufferSource();
+
+    source.buffer = audioBuffer;
+    source.connect(audioContext.destination);
+    source.start(0);
+}
+
+// --------------------------------------------------
+// HTMLAudioElement
+// --------------------------------------------------
+
+function PlayPath(soundPath) {
+    if (!soundPath) return;
+
+    const audio = new Audio(soundPath);
+
+    audio.play().catch(error => {
+        console.warn(`Audio playback failed: ${soundPath}`, error);
+    });
+}
+
+function PlayHTMLAudio(soundId) {
     const soundPath = Sounds[soundId];
     if (!soundPath) return;
 
     PlayPath(soundPath);
 }
 
-function PlayPath(soundPath) {
-    const audio = audioCache.get(soundPath);
-    if (!audio) return;
-
-    const instance = audio.cloneNode();
-    instance.play().catch(console.warn);
-}
+// --------------------------------------------------
+// Public API
+// --------------------------------------------------
 
 function PlayBGM(soundId) {
     const soundPath = Sounds[soundId];
@@ -98,12 +125,12 @@ function PlayBGM(soundId) {
 
     StopBGM();
 
-    const audio = audioCache.get(soundPath);
-    if (!audio) return;
-
-    currentBGM = audio.cloneNode();
+    currentBGM = new Audio(soundPath);
     currentBGM.loop = true;
-    currentBGM.play().catch(console.warn);
+
+    currentBGM.play().catch(error => {
+        console.warn(`BGM playback failed: ${soundPath}`, error);
+    });
 }
 
 function StopBGM() {
@@ -114,10 +141,17 @@ function StopBGM() {
     currentBGM = null;
 }
 
-function PlayCraftResult(result) {
-    if (!result.success) {
+function Play(soundId) {
+    if (WEB_AUDIO_SOUNDS.has(soundId)) {
+        PlayWebAudio(soundId);
         return;
     }
+
+    PlayHTMLAudio(soundId);
+}
+
+function PlayCraftResult(result) {
+    if (!result.success) return;
 
     const entrySound = Units[result.targetId]?.entrySound;
 
@@ -141,6 +175,7 @@ function PlayResult(result) {
 
 const AudioManager = {
     PreloadAudio,
+    ResumeAudioContext,
     Play,
     PlayBGM,
     StopBGM,

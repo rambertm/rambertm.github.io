@@ -46,7 +46,8 @@ function InitializeGame(gameSettings, platformConfig) {
     CommandExecutor.Initialize(mode);
     InitializeStageSkipButton(mode);
     InitializeGameUI(mode);
-
+    AudioManager.ResumeAudioContext();
+    
     switch (mode) {
         case GameModes.STAGE:
             StageGameSystem.StartGame();
