@@ -237,16 +237,30 @@ function InitializeGrid(grade) {
 // ------------------------------
 
 function InitializeOptionField(onStart) {
-    startButton.addEventListener("click", () => {
-        const mode = GetSelectedMode();
+    let isStarting = false;
 
-        onStart?.({
-            mode,
-            unitOrders: {
-                [Grades.NORMAL]: [...unitOrders[Grades.NORMAL]],
-                [Grades.MAGIC]: [...unitOrders[Grades.MAGIC]]
-            }
-        });
+    startButton.addEventListener("click", async () => {
+        if (isStarting) return;
+
+        isStarting = true;
+        startButton.disabled = true;
+
+        try {
+            const mode = GetSelectedMode();
+
+            await onStart?.({
+                mode,
+                unitOrders: {
+                    [Grades.NORMAL]: [...unitOrders[Grades.NORMAL]],
+                    [Grades.MAGIC]: [...unitOrders[Grades.MAGIC]]
+                }
+            });
+        } catch (error) {
+            console.error("Game initialization failed:", error);
+
+            isStarting = false;
+            startButton.disabled = false;
+        }
     });
 }
 

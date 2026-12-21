@@ -28,7 +28,7 @@ function InitializeGameUI(gameMode) {
     }
 }
 
-function InitializeGame(gameSettings, platformConfig) {
+async function InitializeGame(gameSettings, platformConfig) {
     const { mode, unitOrders } = gameSettings;
 
     document.querySelector("#setup-screen").hidden = true;
@@ -46,8 +46,8 @@ function InitializeGame(gameSettings, platformConfig) {
     CommandExecutor.Initialize(mode);
     InitializeStageSkipButton(mode);
     InitializeGameUI(mode);
-    AudioManager.ResumeAudioContext();
-    
+    await AudioManager.ResumeAudioContext();
+
     switch (mode) {
         case GameModes.STAGE:
             StageGameSystem.StartGame();
