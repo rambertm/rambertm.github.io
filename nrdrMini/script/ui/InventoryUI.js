@@ -72,14 +72,18 @@ function CreateUnitElement(unitId) {
     root.dataset.unitId = unitId;
 
     if (unit.displayType === "single") {
-        const image = AssetLoader.CreateImage(unitId);
+        const image =  new Image();
+
+        image.src = AssetLoader.GetImageSrc(unitId);
         image.alt = unit.name;
         image.className = "unit-image";
 
         root.appendChild(image);
     } else {
         for (let i = 0; i < maxStackImages; i++) {
-            const image = AssetLoader.CreateImage(unitId);
+            const image =  new Image();
+
+            image.src = AssetLoader.GetImageSrc(unitId);
             image.alt = unit.name;
             image.className = "stack-image";
 

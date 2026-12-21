@@ -102,7 +102,9 @@ function ShowUnitTooltip(targetId, shortcut) {
 
 function CreateTooltipSegment(segment) {
     if (segment.type === "icon") {
-        const image = AssetLoader.CreateImage(segment.icon);
+        const image = new Image();
+
+        image.src = AssetLoader.GetImageSrc(segment.icon);
         image.className = "tooltip-icon";
         image.alt = segment.alt ?? "";
 

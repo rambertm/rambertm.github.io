@@ -1,7 +1,5 @@
 import { Units } from "../data/GameData.js";
 
-const imageCache = new Map();
-
 const Images = {
     ...Object.fromEntries(
         Object.keys(Units).map(unitId => [
@@ -49,42 +47,19 @@ const Images = {
     ui_infinitywisp: "./images/UI_infinitywisp.png",
 };
 
-async function PreloadImage(imageId, src) {
-    return new Promise(resolve => {
-        const image = new Image();
+async function PreloadImages() {
+    await Promise.all(
+        Object.values(Images).map(async src => {
+            const image = new Image();
+            image.src = src;
 
-        image.onload = async () => {
             try {
                 await image.decode();
             } catch {
-                // 디코딩 실패 무시
+                console.warn(`Image preload failed: ${src}`);
             }
-
-            imageCache.set(imageId, image);
-            resolve(image);
-        };
-
-        image.onerror = () => {
-            console.warn(`Image preload failed: ${src}`);
-            resolve(null);
-        };
-
-        image.src = src;
-    });
-}
-
-async function PreloadImages() {
-    const imageEntries = Object.entries(Images);
-
-    await Promise.all(
-        imageEntries.map(([imageId, src]) => PreloadImage(imageId, src))
+        })
     );
-}
-
-function CreateImage(imageId) {
-    const cachedImage = imageCache.get(imageId);
-
-    return cachedImage ? cachedImage.cloneNode() : null;
 }
 
 function GetImageSrc(imageId) {
@@ -93,7 +68,6 @@ function GetImageSrc(imageId) {
 
 const AssetLoader = {
     PreloadImages,
-    CreateImage,
     GetImageSrc
 };
 
