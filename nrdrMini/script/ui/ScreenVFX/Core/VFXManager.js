@@ -9,12 +9,20 @@ const activeEffects = new Map();
 
 const EffectRegistry = {
     energyAura: EnergyAuraEffect,
-    fire_orange_1: FireEffect,
+    fireEffect: FireEffect,
 };
 
-function Clear() {
-    for (const vfxId of [...activeEffects.keys()]) {
-        Stop(vfxId);
+function ClearAll() {
+    for (const instanceId of [...activeEffects.keys()]) {
+        Stop(instanceId);
+    }
+}
+
+function Clear(vfxId) {
+    for (const [instanceId, instance] of activeEffects) {
+        if (instance.vfxId === vfxId) {
+            Stop(instanceId);
+        }
     }
 }
 
@@ -38,14 +46,22 @@ function Play(vfxId, definition) {
 
     CanvasRenderer.RegisterEffect(effect);
 
-    const timeout = setTimeout(() => {
-        Stop(instanceId);
-    }, definition.duration);
+    const fadeOut = definition.fadeOut ?? 0;
+    const duration = definition.duration;
 
+    const fadeOutTimer = setTimeout(() => {
+        effect.StartFadeOut?.();
+    }, duration - fadeOut);
+
+    const stopTimer = setTimeout(() => {
+        Stop(instanceId);
+    }, duration);
+    
     activeEffects.set(instanceId, {
         vfxId,
         effect,
-        timeout,
+        fadeOutTimer,
+        stopTimer
     });
 
     return instanceId;
@@ -55,7 +71,8 @@ function Stop(instanceId) {
     const instance = activeEffects.get(instanceId);
     if (!instance) return;
 
-    clearTimeout(instance.timeout);
+    clearTimeout(instance.fadeOutTimer);
+    clearTimeout(instance.stopTimer);
     CanvasRenderer.UnregisterEffect(instance.effect);
     instance.effect.Destroy?.();
 
@@ -71,6 +88,7 @@ const VFXManager = {
     Play,
     Stop,
     Clear,
+    ClearAll
 };
 
 export default VFXManager;

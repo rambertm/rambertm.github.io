@@ -1,39 +1,47 @@
 ﻿import ParticleSystem from "../Core/ParticleSystem.js";
 
 class EnergyAuraEffect {
-    static PARTICLE_SPAWN_INTERVAL = 0.05;
-    static MAX_PARTICLES = 60;
+    static PARTICLE_SPAWN_INTERVAL = 0.1;
+    static MAX_PARTICLES = 20;
 
     constructor(options = {}) {
         this.width = options.width ?? 0;
         this.height = options.height ?? 0;
 
-        this.x = (options.x ?? 0.5) * this.width;
-        this.y = (options.y ?? 0.5) * this.height;
+        this.x = options.x;
+        this.y = options.y;
+
+        this.alpha = 1;
+        this.fadeOutDuration = options.fadeOut ?? 0;
+        this.isFadingOut = false;
 
         this.elapsedTime = 0;
         this.spawnTimer = 0;
 
         this.particleSystem = new ParticleSystem();
+
+        if (this.x == null || this.y == null) {
+            throw new Error("FireEffect: x and y are required.");
+        }
     }
 
     CreateParticle() {
         return {
-            x: this.x + (Math.random() - 0.5) * 100,
-            y: this.y + 150,
+            x: this.x + (Math.random() - 0.5) * 15,
+            y: this.y + (Math.random() - 0.5) * 15,
             
             life: 1,
-            speed: 80 + Math.random() * 100,
+            speed: 30 + Math.random() * 50,
 
-            amplitude: 15 + Math.random() * 30,
+            amplitude: 15 + Math.random() * 20,
             frequency: 2 + Math.random() * 3,
             phase: Math.random() * Math.PI * 2,
 
-            size: 8 + Math.random() * 12,
+            size: 8 + Math.random() * 2,
 
             Update(deltaTime) {
                 this.y -= this.speed * deltaTime;
-                this.life -= deltaTime * 0.7;
+                this.life -= deltaTime * 1.2;
             },
 
             IsDead() {
@@ -43,6 +51,8 @@ class EnergyAuraEffect {
     }
 
     SpawnParticles(deltaTime) {
+        if (this.isFadingOut) return;
+
         this.spawnTimer += deltaTime;
 
         while (this.spawnTimer >= EnergyAuraEffect.PARTICLE_SPAWN_INTERVAL) {
@@ -54,8 +64,22 @@ class EnergyAuraEffect {
         }
     }
 
+    StartFadeOut() {
+        this.isFadingOut = true;
+        this.fadeOutElapsed = 0;
+    }
+
     Update(deltaTime) {
         this.elapsedTime += deltaTime;
+
+        if (this.isFadingOut) {
+            this.fadeOutElapsed += deltaTime;
+
+            this.alpha = Math.max(
+                0,
+                1 - this.fadeOutElapsed / (this.fadeOutDuration / 1000)
+            );
+        }
 
         this.SpawnParticles(deltaTime);
         this.particleSystem.Update(deltaTime);
@@ -70,7 +94,7 @@ class EnergyAuraEffect {
 
         ctx.save();
 
-        ctx.globalAlpha = Math.max(0, particle.life);
+        ctx.globalAlpha = Math.max(0, particle.life) * this.alpha;
 
         ctx.fillStyle = "#ff9d00";
         ctx.shadowColor = "#ff6500";
@@ -81,7 +105,7 @@ class EnergyAuraEffect {
         ctx.ellipse(
             x,
             particle.y,
-            particle.size * 0.35,
+            particle.size * 0.55,
             particle.size,
             0,
             0,

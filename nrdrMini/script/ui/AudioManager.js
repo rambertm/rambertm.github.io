@@ -2,6 +2,9 @@ import { Units } from "../data/GameData.js";
 
 let audioContext = null;
 let currentBGM = null;
+let activeHTMLAudioCount = 0;
+let bgmVolume = 1;
+let isBGMducked = false;
 
 const soundBuffers = new Map();
 
@@ -29,6 +32,28 @@ const WEB_AUDIO_SOUNDS = new Set([
     "CRAFT_SUCCESS",
     "WARNING",
 ]);
+
+function SetBGMVolume(volume) {
+    bgmVolume = volume;
+
+    if (currentBGM && !isBGMducked) {
+        currentBGM.volume = bgmVolume;
+    }
+}
+
+function DuckBGM() {
+    if (!currentBGM || isBGMducked) return;
+
+    isBGMducked = true;
+    currentBGM.volume = 0;
+}
+
+function RestoreBGM() {
+    if (!currentBGM || !isBGMducked) return;
+
+    isBGMducked = false;
+    currentBGM.volume = bgmVolume;
+}
 
 // --------------------------------------------------
 // Web Audio API
@@ -103,8 +128,28 @@ function PlayPath(soundPath) {
 
     const audio = new Audio(soundPath);
 
+    activeHTMLAudioCount++;
+    DuckBGM();
+
+    let finished = false;
+
+    function Finish() {
+        if (finished) return;
+        finished = true;
+
+        activeHTMLAudioCount--;
+
+        if (activeHTMLAudioCount === 0) {
+            RestoreBGM();
+        }
+    }
+
+    audio.addEventListener("ended", Finish, { once: true });
+    audio.addEventListener("error", Finish, { once: true });
+
     audio.play().catch(error => {
         console.warn(`Audio playback failed: ${soundPath}`, error);
+        Finish();
     });
 }
 
@@ -127,6 +172,7 @@ function PlayBGM(soundId) {
 
     currentBGM = new Audio(soundPath);
     currentBGM.loop = true;
+    currentBGM.volume = isBGMducked ? 0 : bgmVolume;
 
     currentBGM.play().catch(error => {
         console.warn(`BGM playback failed: ${soundPath}`, error);

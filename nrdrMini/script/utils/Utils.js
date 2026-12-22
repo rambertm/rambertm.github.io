@@ -62,7 +62,8 @@ function GetUnitDisplayData(unitId) {
         nameColor: unit.nameColor ?? gradeColors.name,
         titleColor: gradeColors.title,
         name: unit.name,
-        title: unit.title
+        title: unit.title,
+        entryText: unit.entryText
     };
 }
 

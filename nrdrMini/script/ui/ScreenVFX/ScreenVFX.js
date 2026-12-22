@@ -1,39 +1,54 @@
 ﻿import { Units } from "../../data/GameData.js";
 import AssetLoader from "../../systems/AssetLoader.js";
 import ScreenVFXDefinitions from "./ScreenVFXDefinitions.js";
+import AnchorDefinitions from "./AnchorDefinitions.js";
 import CanvasRenderer from "./Core/CanvasRenderer.js";
 import VFXManager from "./Core/VFXManager.js";
+import ImageVFXManager from "./Core/ImageVFXManager.js";
 
 let container = null;
+let canvas = null;
 
-let currentElement = null;
-let currentTimeout = null;
+function GetAnchorPosition(anchor) {
+    const image = ImageVFXManager.GetAnchorImage(anchor);
 
-function Clear() {
-    if (currentTimeout !== null) {
-        clearTimeout(currentTimeout);
-        currentTimeout = null;
+    if (!image) {
+        console.warn(
+            `ScreenVFX: Target image not found: ${anchor.targetId}`
+        );
+        return null;
     }
 
-    currentElement?.remove();
-    currentElement = null;
+    const anchorDefinition =
+        AnchorDefinitions[anchor.targetId]?.[anchor.anchorId];
+
+    if (!anchorDefinition) {
+        console.warn(
+            `ScreenVFX: Anchor not found: ${anchor.targetId}.${anchor.anchorId}`
+        );
+        return null;
+    }
+
+    const imageRect = image.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+
+    return {
+        x: imageRect.left
+            + imageRect.width * anchorDefinition.x
+            - canvasRect.left,
+
+        y: imageRect.top
+            + imageRect.height * anchorDefinition.y
+            - canvasRect.top,
+    };
 }
 
-function PlayImage(definition) {
-    const image = AssetLoader.GetImage(definition.image);
-
-    image.className = "screen-vfx-image";
-    image.alt = "";
-
-    container.appendChild(image);
-    currentElement = image;
-
-    currentTimeout = setTimeout(() => {
-        Clear();
-    }, definition.duration);
+function Clear(vfxId) {
+    ImageVFXManager.Clear(vfxId);
+    VFXManager.Clear(vfxId);
 }
 
-function Play(vfxIds) {
+async function Play(vfxIds) {
     const ids = Array.isArray(vfxIds) ? vfxIds : [vfxIds];
 
     for (const vfxId of ids) {
@@ -46,13 +61,30 @@ function Play(vfxIds) {
 
         switch (definition.type) {
             case "image":
-                PlayImage(definition);
+                await ImageVFXManager.PlayStaticImage(vfxId, definition);
+                break;
+
+            case "imageDrop":
+            case "imageSlide":
+                await ImageVFXManager.PlayDynamicImage(vfxId, definition);
                 break;
 
             case "energyAura":
-            case "fire_orange_1":
-                VFXManager.Play(vfxId, definition);
+            case "fireEffect": {
+                const position = GetAnchorPosition(definition.anchor);
+
+                if (!position) continue;
+
+                VFXManager.Play(vfxId, {
+                    ...definition,
+                    options: {
+                        ...definition.options,
+                        x: position.x,
+                        y: position.y,
+                    },
+                });
                 break;
+            }
 
             default:
                 console.warn(`ScreenVFX: Unsupported type: ${definition.type}`);
@@ -88,12 +120,11 @@ function Initialize() {
         return;
     }
 
-    const canvas = container.querySelector("#screen-vfx-canvas");
+    canvas = container.querySelector("#screen-vfx-canvas");
 
     CanvasRenderer.Initialize(canvas);
     VFXManager.Initialize(canvas);
-
-    Clear();
+    ImageVFXManager.Initialize(container);
 }
 
 const ScreenVFX = {

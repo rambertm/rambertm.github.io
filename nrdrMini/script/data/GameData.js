@@ -3053,6 +3053,9 @@ export const Units = {
     hidden_hinata: {
         name: "히나타",
         grade: Grades.HIDDEN,
+        entryVFX: ["hidden_hinata_slide"],
+        entrySound: "./sounds/hidden_hinata_entry.mp3",
+        entryText: "이번엔 내가 널 구해줄 차례야.\n네가 날 바꿔주었어. 그러니까 널 구하기 위해서라면 죽는 것 따위 두렵지 않아!\n나는.. 나루토를 정말 좋아하니까.",
         recipe: {
             unique_hinata: 1,
             unique_shino: 1,
@@ -3087,6 +3090,9 @@ export const Units = {
         name: "지라이야",
         grade: Grades.HIDDEN,
         title: "전설의 3닌자",
+        entrySound: "./sounds/hidden_jiraiya_entry.mp3",
+        entryVFX: ["hidden_jiraiya_entry", "hidden_jiraiya_fire", "hidden_jiraiya_aura"],
+        entryText: "딱 좋군. 너희 둘은 여기서 내가 처리한다.",
         traits: [
             UnitTraits.STUN_SINGLE
         ],

@@ -1,18 +1,21 @@
 ﻿import ParticleSystem from "../Core/ParticleSystem.js";
 
 class FireEffect {
-    static PARTICLE_SPAWN_INTERVAL = 0.08;
-    static MAX_PARTICLES = 30;
+    static PARTICLE_SPAWN_INTERVAL = 0.12;
+    static MAX_PARTICLES = 20;
     static FRAME_INTERVAL = 0.04;
 
     constructor(options = {}) {
         this.width = options.width ?? 0;
         this.height = options.height ?? 0;
 
-        this.x = (options.x ?? 0.5) * this.width;
-        this.y = (options.y ?? 0.5) * this.height;
+        this.x = options.x;
+        this.y = options.y;
 
         this.size = options.size ?? 64;
+        this.alpha = 1;
+        this.fadeOutDuration = options.fadeOut ?? 0;
+        this.isFadingOut = false;
 
         this.spriteSheet = options.spriteSheet;
 
@@ -27,20 +30,23 @@ class FireEffect {
         this.spawnTimer = 0;
 
         this.particleSystem = new ParticleSystem();
+
+        if (this.x == null || this.y == null) {
+            throw new Error("FireEffect: x and y are required.");
+        }
     }
 
     CreateParticle() {
         return {
-            x: this.x + (Math.random() - 0.5) * 120,
-            y: this.y + 100,
+            x: this.x + (Math.random() - 0.5) * 20,
+            y: this.y + (Math.random() - 0.5) * 30,
             size: this.size * (0.75 + Math.random() * 0.5),
 
             life: 1,
 
             speed: 60 + Math.random() * 60,
 
-            //frameIndex: Math.floor(Math.random() * this.totalFrames),
-            frameIndex: 0,
+            frameIndex: Math.floor(Math.random() * this.totalFrames),
             frameTimer: 0,
 
             Update(deltaTime) {
@@ -66,6 +72,8 @@ class FireEffect {
     }
 
     SpawnParticles(deltaTime) {
+        if (this.isFadingOut) return;
+
         this.spawnTimer += deltaTime;
 
         while (this.spawnTimer >= FireEffect.PARTICLE_SPAWN_INTERVAL) {
@@ -77,8 +85,22 @@ class FireEffect {
         }
     }
 
+    StartFadeOut() {
+        this.isFadingOut = true;
+        this.fadeOutElapsed = 0;
+    }
+
     Update(deltaTime) {
         this.elapsedTime += deltaTime;
+        
+        if (this.isFadingOut) {
+            this.fadeOutElapsed += deltaTime;
+
+            this.alpha = Math.max(
+                0,
+                1 - this.fadeOutElapsed / (this.fadeOutDuration / 1000)
+            );
+        }
 
         this.SpawnParticles(deltaTime);
         this.particleSystem.Update(deltaTime);
@@ -99,7 +121,7 @@ class FireEffect {
 
         ctx.save();
 
-        ctx.globalAlpha = Math.max(0, particle.life);
+        ctx.globalAlpha = Math.max(0, particle.life) * this.alpha;
 
         ctx.drawImage(
             this.spriteSheet,

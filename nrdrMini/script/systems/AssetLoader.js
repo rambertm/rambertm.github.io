@@ -46,7 +46,10 @@ const Images = {
     ui_chakra_point: "./images/UI_chakrapoint.png",
     ui_infinitywisp: "./images/UI_infinitywisp.png",
 
-    magic_jiraiya_entry: "./images/magic_jiraiya_entry.jpg",
+    hidden_hinata_entry: "./images/hidden_hinata_entry.png",
+
+    hidden_jiraiya_entry: "./images/hidden_jiraiya_entry.png",
+    //epic_jiraiya_entry: "./images/epic_jiraiya_entry.png",
 
     sprite_fire1_64: "./images/sprite/fire1_64.png",
 };

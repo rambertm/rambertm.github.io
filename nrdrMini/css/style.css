@@ -545,7 +545,7 @@ a:hover {
 
     font-weight: bold;
     text-shadow: 1px 1px 2px black;
-
+    white-space: pre-wrap;
     animation: message-fade-out 6s forwards;
 }
 
@@ -1035,6 +1035,8 @@ a:hover {
     max-height: 100%;
     object-fit: contain;
     pointer-events: none;
+    opacity: 1;
+    transition: opacity 1s linear;
 }
 
 @keyframes message-fade-out {

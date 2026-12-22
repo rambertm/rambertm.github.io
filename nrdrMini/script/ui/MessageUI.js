@@ -193,8 +193,15 @@ function CreateInsufficientMaterialsMessage(result) {
 }
 
 function CreateCraftMessage(result) {
+    const displayData = Utils.GetUnitDisplayData(result.targetId);
+    const messages = [];
+
     if (result.success) {
-        return CreateUnitMessage(result.targetId, "등장!!!");
+        messages.push(CreateUnitMessage(result.targetId, "등장!!!"));
+        if (displayData.entryText) {
+            messages.push(CreateMessage(displayData.entryText, "orange"));
+        }
+        return messages
     }
 
     if (result.reason === "INSUFFICIENT_MATERIALS") {
