@@ -59,6 +59,19 @@ async function InitializeGame(gameSettings, platformConfig) {
             QuizSystem.StartGame();
             break;
     }
+
+    document.querySelector("#restart-button").addEventListener("pointerup", () => {
+        DialogueUI.ShowConfirm({
+            title: "초기화",
+            message: "초기 화면으로 돌아가시겠습니까?",
+            confirmText: "처음으로",
+            cancelText: "취소",
+
+            onConfirm: () => {
+                window.location.replace("./index.html");
+            }
+        });
+    });
 }
 
 export async function Main(platformConfig) {
@@ -73,6 +86,7 @@ export async function Main(platformConfig) {
     });
     await Promise.all([
         AssetLoader.PreloadImages(),
+        AssetLoader.PreloadVideos(),
         AudioManager.PreloadAudio()
     ]);
 

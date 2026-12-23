@@ -34,20 +34,6 @@ button {
     cursor: pointer;
 }
 
-a {
-    color: #dfdfdf;
-    /* 기본 글자색 */
-    text-decoration: none;
-    /* 밑줄 제거 */
-    transition: color 0.2s ease;
-    /* 부드러운 색상 전환 */
-}
-
-a:hover {
-    color: #0066ff;
-    /* 마우스 올렸을 때 포인트 색상 */
-}
-
 input,
 textarea,
 select {
@@ -56,6 +42,10 @@ select {
 
 [hidden] {
     display: none !important;
+}
+
+.left-margin {
+    margin-left: 10px;
 }
 
 /* --------------------------------
@@ -266,10 +256,17 @@ select {
 
 .game-logo {
     flex: 1;
-    font-size: 1.0rem;
+    font-size: 0.9rem;
     font-weight: 800;
     letter-spacing: 1px;
     color: #d9dce3;
+}
+
+#restart-button {
+    background: var(--panel);
+    color: #dfdfdf;
+    transition: color 0.2s ease;
+    border: none;
 }
 
 .resource-panel {
@@ -994,7 +991,21 @@ select {
     object-fit: contain;
     pointer-events: none;
     opacity: 1;
-    transition: opacity 1s linear;
+}
+
+.screen-vfx-video {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    transform: translate(-50%, -50%);
 }
 
 @keyframes message-fade-out {

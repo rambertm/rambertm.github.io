@@ -13,7 +13,7 @@ class FireEffect {
         this.y = options.y;
 
         this.size = options.size ?? 64;
-        this.alpha = 1;
+        this.alpha = options.alpha ?? 1;
         this.fadeOutDuration = options.fadeOut ?? 0;
         this.isFadingOut = false;
 
@@ -39,7 +39,7 @@ class FireEffect {
     CreateParticle() {
         return {
             x: this.x + (Math.random() - 0.5) * 20,
-            y: this.y + (Math.random() - 0.5) * 30,
+            y: this.y + (Math.random() - 0.5) * 20,
             size: this.size * (0.75 + Math.random() * 0.5),
 
             life: 1,

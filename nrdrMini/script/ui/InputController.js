@@ -20,11 +20,14 @@ const SELL_SHORTCUTS = {
     [Grades.SPECIAL_UNIQUE]: "u"
 };
 
+const MENUS_NEED_COMMAND_REFRESH = new Set([ "hokageHouse" ]);
+
 const GLOBAL_INPUT_LOCK_DURATION = 80;
 let lastInputTime = -Infinity;
 
 let selectedUnitId = null;
 let selectedCommandShortcut = null;
+let currentRefreshableMenu = null;
 let messageArea, messageInputField, messagePanel;
 let interactionMode;
 
@@ -335,11 +338,20 @@ function EnrichCommands(commands) {
     });
 }
 
+function RefreshActionMenu() {
+    if (!currentRefreshableMenu) return;
+
+    const commands = ActionMenus[currentRefreshableMenu] ?? [];
+    const enrichedCommands = EnrichCommands(commands);
+    CommandUI.SetCommands(enrichedCommands);
+}
+
 const ActionHandlers = {
     openMenu(actionId) {
         const commands = ActionMenus[actionId] ?? [];
 
         selectedUnitId = null;
+        currentRefreshableMenu = MENUS_NEED_COMMAND_REFRESH.has(actionId) ? actionId: null;
 
         const enrichedCommands = EnrichCommands(commands);
         SetCommands(enrichedCommands);
@@ -384,6 +396,7 @@ function HandleInventoryPointerUp(event) {
     const unitId = unitEntry.dataset.unitId;
 
     selectedUnitId = unitId;
+    currentRefreshableMenu = null;
 
     const commands = CreateUnitCommands(unitId);
     SetCommands(commands);
@@ -424,7 +437,8 @@ function Initialize(options = {}) {
 }
 
 const InputController = {
-    Initialize
+    Initialize,
+    RefreshActionMenu
 };
 
 export default InputController;

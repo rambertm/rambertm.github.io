@@ -9,6 +9,7 @@ let nextInstanceId = 0;
 
 const activeEffects = new Map();
 const imageElements = new Map();
+const videoElements = new Map();
 const timers = new Map();
 const playTokens = new Map();
 
@@ -216,6 +217,48 @@ function FadeOutImage(image, duration) {
     image.style.opacity = "0";
 }
 
+function RemoveVideo(vfxId, targetVideo = null) {
+    const video = videoElements.get(vfxId);
+
+    if (!video || (targetVideo && video !== targetVideo)) return;
+
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    video.remove();
+
+    videoElements.delete(vfxId);
+}
+
+async function PlayVideo(vfxId, definition) {
+    Clear(vfxId);
+    const video = document.createElement("video");
+
+    video.className = "screen-vfx-video";
+    video.src = AssetLoader.GetVideoSrc(definition.video);
+    video.autoplay = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.loop = false;
+
+    video.addEventListener("ended", () => {
+        RemoveVideo(vfxId, video);
+    }, { once: true });
+
+    videoElements.set(vfxId, video);
+    container.appendChild(video);
+
+    try {
+        await video.play();
+    } catch {
+        RemoveVideo(vfxId, video);
+        console.warn(`ImageVFXManager: Video playback failed: ${vfxId}`);
+        return null;
+    }
+
+    return video;
+}
+
 async function PlayStaticImage(vfxId, definition) {
     Clear(vfxId);
 
@@ -320,6 +363,8 @@ function Clear(vfxId) {
         imageElements.delete(vfxId);
     }
 
+    RemoveVideo(vfxId);
+
     for (const [instanceId, instance] of activeEffects) {
         if (instance.vfxId === vfxId) {
             Stop(instanceId);
@@ -352,6 +397,7 @@ function Initialize(element) {
 
 const ImageVFXManager = {
     Initialize,
+    PlayVideo,
     PlayDynamicImage,
     PlayStaticImage,
     GetAnchorImage,

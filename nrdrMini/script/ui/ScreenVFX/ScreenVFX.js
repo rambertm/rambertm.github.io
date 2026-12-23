@@ -60,6 +60,9 @@ async function Play(vfxIds) {
         }
 
         switch (definition.type) {
+            case "video":
+                await ImageVFXManager.PlayVideo(vfxId, definition);
+                break;
             case "image":
                 await ImageVFXManager.PlayStaticImage(vfxId, definition);
                 break;

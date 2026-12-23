@@ -46,12 +46,20 @@ const Images = {
     ui_chakra_point: "./images/UI_chakrapoint.png",
     ui_infinitywisp: "./images/UI_infinitywisp.png",
 
+    rare_hinata_entry: "./images/rare_hinata_entry.png",
+    unique_hinata_entry: "./images/unique_hinata_entry.png",
     hidden_hinata_entry: "./images/hidden_hinata_entry.png",
+    epic_hinata_entry: "./images/epic_hinata_entry.png",
 
     hidden_jiraiya_entry: "./images/hidden_jiraiya_entry.png",
     //epic_jiraiya_entry: "./images/epic_jiraiya_entry.png",
 
     sprite_fire1_64: "./images/sprite/fire1_64.png",
+    sprite_fire7_64: "./images/sprite/fire7_64.png",
+};
+
+const Videos = {
+    infinity_hinata_entry: "./videos/infinity_hinata_entry.mp4",
 };
 
 async function PreloadImages() {
@@ -67,6 +75,36 @@ async function PreloadImages() {
             }
         })
     );
+}
+
+async function PreloadVideos() {
+    await Promise.all(
+        Object.values(Videos).map(src => {
+            return new Promise(resolve => {
+                const video = document.createElement("video");
+
+                video.preload = "auto";
+                video.muted = true;
+                video.playsInline = true;
+
+                video.addEventListener("loadeddata", () => {
+                    resolve(video);
+                }, { once: true });
+
+                video.addEventListener("error", () => {
+                    console.warn(`AssetLoader: Video preload failed: ${src}`);
+                    resolve(null);
+                }, { once: true });
+
+                video.src = src;
+                video.load();
+            });
+        })
+    );
+}
+
+function GetVideoSrc(videoId) {
+    return Videos[videoId] ?? null;
 }
 
 function GetImageSrc(imageId) {
@@ -89,8 +127,10 @@ function GetImage(imageId) {
 
 const AssetLoader = {
     PreloadImages,
+    PreloadVideos,
     GetImageSrc,
-    GetImage
+    GetImage,
+    GetVideoSrc
 };
 
 export default AssetLoader;

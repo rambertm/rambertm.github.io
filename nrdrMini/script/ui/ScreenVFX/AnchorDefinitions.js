@@ -9,6 +9,16 @@
             y: 0.28,
         }, 
     },
+    epic_hinata_entry: {
+        lefthand: {
+            x: 0.45,
+            y: 0.6,
+        },
+        righthand: {
+            x: 0.3,
+            y: 0.22,
+        }, 
+    },
 };
 
 export default AnchorDefinitions;

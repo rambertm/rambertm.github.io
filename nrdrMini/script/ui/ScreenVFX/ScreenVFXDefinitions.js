@@ -1,38 +1,18 @@
 ﻿import AssetLoader from "../../systems/AssetLoader.js";
 
 const ScreenVFXDefinitions = {
-    hidden_jiraiya_entry: {
+    rare_hinata_entry: {
         type: "image",
-        duration: 3000,
+        duration: 700,
         fadeOut: 500,
-        image: "hidden_jiraiya_entry",
+        image: "rare_hinata_entry",
     },
-    hidden_jiraiya_fire: {
-        type: "fireEffect",
-        duration: 3000,
-        fadeOut: 300,
-        anchor: {
-            targetId: "hidden_jiraiya_entry",
-            anchorId: "lefthand"
-        },
-        options: {
-            spriteSheet: AssetLoader.GetImage("sprite_fire1_64"),
-            size: 128,
-        },
+    unique_hinata_entry: {
+        type: "image",
+        duration: 1000,
+        fadeOut: 500,
+        image: "unique_hinata_entry",
     },
-    hidden_jiraiya_aura: {
-        type: "energyAura",
-        duration: 3000,
-        fadeOut: 300,
-        anchor: {
-            targetId: "hidden_jiraiya_entry",
-            anchorId: "righthand"
-        },
-        options: {
-            intensity: 1.0,
-        },
-    },
-
     hidden_hinata_slide: {
         type: "imageSlide",
         duration: 5000,
@@ -47,8 +27,75 @@ const ScreenVFXDefinitions = {
             easePower: 3,
         }
     },
+    epic_hinata_entry: {
+        type: "image",
+        duration: 3500,
+        fadeOut: 500,
+        image: "epic_hinata_entry",
+    },
+    epic_hinata_fire_righthand: {
+        type: "fireEffect",
+        duration: 3500,
+        fadeOut: 500,
+        anchor: {
+            targetId: "epic_hinata_entry",
+            anchorId: "righthand"
+        },
+        options: {
+            spriteSheet: AssetLoader.GetImage("sprite_fire7_64"),
+            size: 96,
+            alpha: 0.3,
+        },
+    },
+    epic_hinata_fire_lefthand: {
+        type: "fireEffect",
+        duration: 3500,
+        fadeOut: 500,
+        anchor: {
+            targetId: "epic_hinata_entry",
+            anchorId: "lefthand"
+        },
+        options: {
+            spriteSheet: AssetLoader.GetImage("sprite_fire7_64"),
+            size: 128,
+            alpha: 0.2,
+        },
+    },
+    infinity_hinata_entry: {
+        type: "video",
+        video: "infinity_hinata_entry"
+    },
 
-    hidden_hinata_drop: {
+    hidden_jiraiya_entry: {
+        type: "image",
+        duration: 5000,
+        fadeOut: 500,
+        image: "hidden_jiraiya_entry",
+    },
+    hidden_jiraiya_fire: {
+        type: "fireEffect",
+        duration: 5000,
+        fadeOut: 500,
+        anchor: {
+            targetId: "hidden_jiraiya_entry",
+            anchorId: "lefthand"
+        },
+        options: {
+            spriteSheet: AssetLoader.GetImage("sprite_fire1_64"),
+            size: 128,
+        },
+    },
+    hidden_jiraiya_aura: {
+        type: "energyAura",
+        duration: 5000,
+        fadeOut: 500,
+        anchor: {
+            targetId: "hidden_jiraiya_entry",
+            anchorId: "righthand"
+        }
+    },
+
+    test_drop: {
         type: "imageDrop",
         duration: 5000,
         fadeOut: 700,

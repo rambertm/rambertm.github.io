@@ -728,6 +728,8 @@ export const StageSettings = [
             resources: {
                 [Resources.PODKUN]: 26,
                 [Resources.LUMBER]: 1,
+                //[Resources.GOLD]: 1000,
+                //[Resources.INFINITY_WISP]: 3
             }
         },
 
@@ -1424,7 +1426,7 @@ export const StageSettings = [
 
         startMessage: {
             intro: "곧 55라운드 무동 보스가 출현!",
-            objective: "10개체 이상(1스턴/3슬로우/마법 보스딜러 5개 포함) 필요!!"
+            objective: "10개체 이상(1스턴/3슬로우/마법 보스딜러 5개/1영멸 또는 인피 포함) 필요!!"
         },
 
         clearCondition: {
@@ -1457,7 +1459,12 @@ export const StageSettings = [
                     targetTrait: UnitTraits.BOSS_DAMAGE,
                     damageTrait: UnitTraits.MAGIC_DAMAGE,
                     requiredCount: 5
-                }
+                },
+                {
+                    type: "grade",
+                    minGrade: Grades.INFINITY,
+                    requiredCount: 1
+                },
             ]
         },
     },
@@ -2336,6 +2343,7 @@ export const Units = {
     rare_hinata: {
         name: "히나타",
         grade: Grades.RARE,
+        entryVFX: ["rare_hinata_entry"],
         recipe: {
             magic_kiba: 1,
             normal_sai: 1,
@@ -2866,6 +2874,7 @@ export const Units = {
     unique_hinata: {
         name: "휴우가 히나타",
         grade: Grades.UNIQUE,
+        entryVFX: ["unique_hinata_entry"],
         recipe: {
             rare_hinata: 1,
             normal_naruto: 1,
@@ -3091,7 +3100,7 @@ export const Units = {
         grade: Grades.HIDDEN,
         title: "전설의 3닌자",
         entrySound: "./sounds/hidden_jiraiya_entry.mp3",
-        entryVFX: ["hidden_jiraiya_entry", "hidden_jiraiya_fire", "hidden_jiraiya_aura"],
+        entryVFX: ["hidden_jiraiya_entry"],
         entryText: "딱 좋군. 너희 둘은 여기서 내가 처리한다.",
         traits: [
             UnitTraits.STUN_SINGLE
@@ -3504,6 +3513,8 @@ export const Units = {
     legend_minato: {
         name: "나미카제 미나토",
         grade: Grades.LEGEND,
+        entrySound: "./sounds/legend_minato_entry.mp3",
+        entryText: "널 구하러 왔어",
         traits: [
             UnitTraits.STUN_SINGLE
         ],
@@ -4023,6 +4034,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "폭둔",
         entrySound: "./sounds/elite_gari_entry.mp3",
+        entryText: "어서 도망치는게 좋을거야... 그렇지 않으면 펑 터질테니까...",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.ARMORSHRED_GARIPAKURA,
@@ -4041,6 +4053,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "작둔",
         entrySound: "./sounds/elite_pakura_entry.mp3",
+        entryText: "아이들은 자신이 다치지 않으면 습득하지 못하지...\n그래서 그 기회를 주고 싶어졌어. 미래를 바꿀 지도 모를 기회를...",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.ARMORSHRED_GARIPAKURA,
@@ -5003,7 +5016,9 @@ export const Units = {
         name: "히나타",
         grade: Grades.EPIC,
         title: "유보쌍사권",
+        entryVFX: ["epic_hinata_entry", "epic_hinata_fire_righthand", "epic_hinata_fire_lefthand"],
         entrySound: "./sounds/epic_hinata_entry.mp3",
+        entryText: "자신이 한 말은 굽히지 않아!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.BOSS_DAMAGE,
@@ -5289,6 +5304,7 @@ export const Units = {
         name: "휴우가 히나타",
         grade: Grades.INFINITY,
         title: "The Last",
+        entryVFX: ["infinity_hinata_entry"],
         entrySound: "./sounds/infinity_hinata_entry.mp3",
         traits: [
             UnitTraits.BOSS_DAMAGE,

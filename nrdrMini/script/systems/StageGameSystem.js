@@ -14,6 +14,7 @@ import MissionSystem from "./MissionSystem.js";
 import ConditionSystem from "./ConditionSystem.js";
 import ExchangeSystem from "./ExchangeSystem.js";
 import GachaSystem from "./GachaSystem.js";
+import InputController from "../ui/InputController.js";
 
 const GameStates = {
     IDLE: "idle",
@@ -295,6 +296,8 @@ function StartStage(stageId) {
     gameState = GameStates.PREPARING;
 
     const rewardResult = GiveInitialRewards(settings);
+
+    InputController.RefreshActionMenu();
 
     SetStageId();
     MessageUI.ShowStageStart(settings, rewardResult);

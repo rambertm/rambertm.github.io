@@ -8,6 +8,10 @@ let displayMode;
 const MESSAGE_DURATION = 6000;
 const IMPORTANT_MESSAGE_DURATION = 3500;
 
+const CRAFT_MESSAGE_DURATIONS = {
+    hidden_hinata: 10000,
+};
+
 let importantMessageTimer = null;
 
 function GetResourceDisplayName(resourceId) {
@@ -53,9 +57,9 @@ function GetResourceUnit(resourceId) {
     }
 }
 
-function CreateMessage(text, color) {
+function CreateMessage(text, color, className = "message-overlay-item") {
     const message = document.createElement("div");
-    message.className = "message-overlay-item";
+    message.className = className;
 
     message.append(
         Utils.CreateSpan(text, color)
@@ -197,9 +201,11 @@ function CreateCraftMessage(result) {
     const messages = [];
 
     if (result.success) {
-        messages.push(CreateUnitMessage(result.targetId, "등장!!!"));
         if (displayData.entryText) {
-            messages.push(CreateMessage(displayData.entryText, "orange"));
+            messages.push(CreateUnitMessage(result.targetId, "", "", "message-overlay-item left-margin"));
+            messages.push(CreateMessage(`< ${displayData.entryText} >`, "#FF8080", "message-overlay-item left-margin"));
+        }else {
+            messages.push(CreateUnitMessage(result.targetId, "등장!!!"));
         }
         return messages
     }
@@ -489,14 +495,21 @@ function ShowOverlayMessage(element) {
     ShowOverlayMessages([element]);
 }
 
-function ShowOverlayMessages(elements) {
+function ShowOverlayMessages(elements, duration = MESSAGE_DURATION) {
+    for (const element of elements) {
+        element.style.setProperty(
+            "--message-duration",
+            `${duration / 1000}s`
+        );
+    }
+
     messageOverlay.append(...elements);
 
     setTimeout(() => {
         for (const element of elements) {
             element.remove();
         }
-    }, MESSAGE_DURATION);
+    }, duration);
 }
 
 function ShowSystemMessage(message) {
@@ -536,10 +549,12 @@ function ShowResult(result) {
     if (!result) return;
 
     let message = null;
+    let showDuration;
 
     switch (result.type) {
         case "CRAFT":
             message = CreateCraftMessage(result);
+            showDuration = CRAFT_MESSAGE_DURATIONS[result.targetId];
             break;
         case "UNCRAFT":
             message = CreateUncraftMessage(result);
@@ -574,7 +589,7 @@ function ShowResult(result) {
 
     const messages = Array.isArray(message) ? message : [message];
 
-    ShowOverlayMessages(messages);
+    ShowOverlayMessages(messages, showDuration);
 }
 
 function CreateImportantMessageSegment(segment) {

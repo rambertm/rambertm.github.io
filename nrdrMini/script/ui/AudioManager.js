@@ -1,7 +1,10 @@
+
 import { Units } from "../data/GameData.js";
 
 let audioContext = null;
 let currentBGM = null;
+let bgmGain = null;
+
 let activeHTMLAudioCount = 0;
 let bgmVolume = 1;
 let isBGMducked = false;
@@ -21,39 +24,46 @@ const Sounds = {
     STAGE_10: "./sounds/STAGE_10.mp3",
     STAGE_11: "./sounds/STAGE_11.mp3",
     STAGE_12: "./sounds/STAGE_12.mp3",
+    BGM_1: "./sounds/BGM_1.mp3",
     STAGE_FINISH: "./sounds/STAGE_FINISH.mp3",
     CRAFT_SUCCESS: "./sounds/craft_success.mp3",
-    BGM_1: "./sounds/BGM_1.mp3",
     TSUKUYOMI: "./sounds/infinite_tsukuyomi.mp3",
     WARNING: "./sounds/warning.ogg",
 };
 
 const WEB_AUDIO_SOUNDS = new Set([
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6",
+    "STAGE_7",
+    "STAGE_8",
+    "STAGE_9",
+    "STAGE_10",
+    "STAGE_11",
+    "STAGE_12",
+    "BGM_1",
     "CRAFT_SUCCESS",
     "WARNING",
 ]);
 
-function SetBGMVolume(volume) {
-    bgmVolume = volume;
-
-    if (currentBGM && !isBGMducked) {
-        currentBGM.volume = bgmVolume;
-    }
-}
-
-function DuckBGM() {
-    if (!currentBGM || isBGMducked) return;
-
-    isBGMducked = true;
-    currentBGM.volume = 0;
-}
-
-function RestoreBGM() {
-    if (!currentBGM || !isBGMducked) return;
-
-    isBGMducked = false;
-    currentBGM.volume = bgmVolume;
-}
+const BGM_SOUNDS = new Set([
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6",
+    "STAGE_7",
+    "STAGE_8",
+    "STAGE_9",
+    "STAGE_10",
+    "STAGE_11",
+    "STAGE_12",
+    "BGM_1",
+]);
 
 // --------------------------------------------------
 // Web Audio API
@@ -62,6 +72,9 @@ function RestoreBGM() {
 function InitializeAudioContext() {
     if (!audioContext) {
         audioContext = new AudioContext();
+
+        bgmGain = audioContext.createGain();
+        bgmGain.connect(audioContext.destination);
     }
 
     return audioContext;
@@ -120,6 +133,82 @@ function PlayWebAudio(soundId) {
 }
 
 // --------------------------------------------------
+// BGM
+// --------------------------------------------------
+
+function SetBGMVolume(volume) {
+    bgmVolume = Math.max(0, Math.min(1, volume));
+
+    if (!bgmGain) return;
+
+    bgmGain.gain.setValueAtTime(
+        isBGMducked ? 0 : bgmVolume,
+        audioContext.currentTime
+    );
+}
+
+function DuckBGM() {
+    if (isBGMducked) return;
+
+    isBGMducked = true;
+
+    if (!bgmGain) return;
+
+    bgmGain.gain.setValueAtTime(0, audioContext.currentTime);
+}
+
+function RestoreBGM() {
+    if (!isBGMducked) return;
+
+    isBGMducked = false;
+
+    if (!bgmGain) return;
+
+    bgmGain.gain.setValueAtTime(
+        bgmVolume,
+        audioContext.currentTime
+    );
+}
+
+function PlayBGM(soundId) {
+    const audioBuffer = soundBuffers.get(soundId);
+
+    if (!BGM_SOUNDS.has(soundId) || !audioBuffer || !audioContext) {
+        return;
+    }
+
+    if (audioContext.state !== "running") {
+        console.warn(`AudioContext is not running: ${audioContext.state}`);
+        return;
+    }
+
+    StopBGM();
+
+    const source = audioContext.createBufferSource();
+
+    source.buffer = audioBuffer;
+    source.loop = true;
+    source.connect(bgmGain);
+
+    bgmGain.gain.setValueAtTime(
+        isBGMducked ? 0 : bgmVolume,
+        audioContext.currentTime
+    );
+
+    source.start(0);
+
+    currentBGM = source;
+}
+
+function StopBGM() {
+    if (!currentBGM) return;
+
+    currentBGM.stop();
+    currentBGM.disconnect();
+    currentBGM = null;
+}
+
+// --------------------------------------------------
 // HTMLAudioElement
 // --------------------------------------------------
 
@@ -164,29 +253,6 @@ function PlayHTMLAudio(soundId) {
 // Public API
 // --------------------------------------------------
 
-function PlayBGM(soundId) {
-    const soundPath = Sounds[soundId];
-    if (!soundPath) return;
-
-    StopBGM();
-
-    currentBGM = new Audio(soundPath);
-    currentBGM.loop = true;
-    currentBGM.volume = isBGMducked ? 0 : bgmVolume;
-
-    currentBGM.play().catch(error => {
-        console.warn(`BGM playback failed: ${soundPath}`, error);
-    });
-}
-
-function StopBGM() {
-    if (!currentBGM) return;
-
-    currentBGM.pause();
-    currentBGM.currentTime = 0;
-    currentBGM = null;
-}
-
 function Play(soundId) {
     if (WEB_AUDIO_SOUNDS.has(soundId)) {
         PlayWebAudio(soundId);
@@ -222,6 +288,7 @@ function PlayResult(result) {
 const AudioManager = {
     PreloadAudio,
     ResumeAudioContext,
+    SetBGMVolume,
     Play,
     PlayBGM,
     StopBGM,
