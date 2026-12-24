@@ -51,6 +51,10 @@ const Images = {
     hidden_hinata_entry: "./images/hidden_hinata_entry.png",
     epic_hinata_entry: "./images/epic_hinata_entry.png",
 
+    rare_itachi_entry: "./images/rare_itachi_entry.png",
+    unique_itachi_entry: "./images/unique_itachi_entry.png",
+    legend_itachi_entry: "./images/legend_itachi_entry.png",
+
     hidden_jiraiya_entry: "./images/hidden_jiraiya_entry.png",
     //epic_jiraiya_entry: "./images/epic_jiraiya_entry.png",
 
@@ -60,6 +64,7 @@ const Images = {
 
 const Videos = {
     infinity_hinata_entry: "./videos/infinity_hinata_entry.mp4",
+    infinity_itachi_entry: "./videos/infinity_itachi_entry.mp4",
 };
 
 async function PreloadImages() {

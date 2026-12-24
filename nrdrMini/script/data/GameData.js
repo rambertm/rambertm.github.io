@@ -213,6 +213,7 @@ export const Resources = {
 };
 
 export const InfinityMaterialSettings = {
+    limit: 2,
     cost: {
         [Resources.INFINITY_WISP]: 1,
         [Resources.GOLD]: 300
@@ -221,7 +222,10 @@ export const InfinityMaterialSettings = {
 
 export const QuizSettings = {
     uniqueKeepCount: 3,
-    duration: 120
+    duration: {
+        fixed: 120,
+        popup: 150
+    },
 };
 
 export const MissionSettings = {
@@ -698,10 +702,22 @@ export const SellSettings = {
     }
 };
 
+export const SellUnitSettings = {
+    ninja_scroll_1: {
+        successChance: 0.65,
+        podkunAmount: 1,
+        bonusLumberChance: 0.1,
+        bonusLumberAmount: 1
+    },
+}
+
 export const StageSettings = [
     {
         id: 1,
-        duration: 60,
+        duration: {
+            fixed: 60,
+            popup: 60
+        },
         bgm: "STAGE_1",
 
         initialRewards: {
@@ -798,7 +814,10 @@ export const StageSettings = [
     },
     {
         id: 2,
-        duration: 90,
+        duration: {
+            fixed: 90,
+            popup: 90
+        },
         bgm: "STAGE_2",
 
         initialRewards: {
@@ -850,7 +869,10 @@ export const StageSettings = [
     },
     {
         id: 3,
-        duration: 120,
+        duration: {
+            fixed: 120,
+            popup: 150
+        },
         bgm: "STAGE_3",
 
         initialRewards: {
@@ -936,7 +958,10 @@ export const StageSettings = [
     },
     {
         id: 4,
-        duration: 120,
+        duration: {
+            fixed: 120,
+            popup: 120
+        },
         bgm: "STAGE_4",
 
         initialRewards: {
@@ -989,7 +1014,10 @@ export const StageSettings = [
     },
     {
         id: 5,
-        duration: 120,
+        duration: {
+            fixed: 120,
+            popup: 120
+        },
         bgm: "STAGE_5",
 
         initialRewards: {
@@ -1052,7 +1080,10 @@ export const StageSettings = [
     },
     {
         id: 6,
-        duration: 120,
+        duration: {
+            fixed: 120,
+            popup: 150
+        },
         bgm: "STAGE_6",
 
         initialRewards: {
@@ -1123,7 +1154,10 @@ export const StageSettings = [
     },
     {
         id: 7,
-        duration: 120,
+        duration: {
+            fixed: 120,
+            popup: 150
+        },
         bgm: "STAGE_7",
 
         initialRewards: {
@@ -1186,7 +1220,10 @@ export const StageSettings = [
     },
     {
         id: 8,
-        duration: 120,
+        duration: {
+            fixed: 120,
+            popup: 150
+        },
         bgm: "STAGE_8",
 
         initialRewards: {
@@ -1257,7 +1294,10 @@ export const StageSettings = [
     },
     {
         id: 9,
-        duration: 150,
+        duration: {
+            fixed: 150,
+            popup: 180
+        },
         bgm: "STAGE_9",
 
         initialRewards: {
@@ -1320,7 +1360,10 @@ export const StageSettings = [
     },
     {
         id: 10,
-        duration: 150,
+        duration: {
+            fixed: 150,
+            popup: 180
+        },
         bgm: "STAGE_10",
 
         initialRewards: {
@@ -1383,7 +1426,10 @@ export const StageSettings = [
     },
     {
         id: 11,
-        duration: 150,
+        duration: {
+            fixed: 150,
+            popup: 210
+        },
         bgm: "STAGE_11",
 
         initialRewards: {
@@ -1470,7 +1516,10 @@ export const StageSettings = [
     },
     {
         id: 12,
-        duration: 180,
+        duration: {
+            fixed: 180,
+            popup: 240
+        },
         bgm: "STAGE_12",
 
         initialRewards: {
@@ -2385,6 +2434,7 @@ export const Units = {
     rare_itachi: {
         name: "이타치",
         grade: Grades.RARE,
+        entryVFX: ["rare_itachi_entry"],
         title: "암부",
         recipe: {
             magic_sasuke: 2,
@@ -2902,6 +2952,7 @@ export const Units = {
         name: "우치하 이타치",
         grade: Grades.UNIQUE,
         title: "아카츠키",
+        entryVFX: ["unique_itachi_entry"],
         recipe: {
             rare_itachi: 1,
             rare_tobi: 1
@@ -3743,6 +3794,9 @@ export const Units = {
         name: "이타치",
         grade: Grades.LEGEND,
         title: "스사노오 1단계",
+        entryVFX: ["legend_itachi_entry"],
+        entrySound: "./sounds/legend_itachi_entry.mp3",
+        entryText: "사스케, 용서해라\n이게 마지막이다...",
         traits: [
             UnitTraits.STUN_SINGLE
         ],
@@ -5047,7 +5101,9 @@ export const Units = {
         name: "이타치",
         grade: Grades.INFINITY,
         title: "완성체 스사노오",
+        entryVFX: ["infinity_itachi_entry"],
         entrySound: "./sounds/infinity_itachi_entry.mp3",
+        entryText: "진정한 공포를 가르쳐 주지",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.STUN_AOE_MAIN,
@@ -9071,6 +9127,13 @@ export const CommandMenus = {
                     color: "white"
                 },
             ],
+            ninja_scroll_1: [
+                {
+                    type: "text",
+                    text: "유닛 판매 두루마리",
+                    color: "white"
+                },
+            ],
         },
         tooltipDescription: {
             normalMagic: [
@@ -9106,7 +9169,21 @@ export const CommandMenus = {
                     { text: "카부토 ", color: "#FF80FF" },
                     { text: "획득", color: "#FF0000" },
                 ]
-            ]
+            ],
+            ninja_scroll_1: [
+                [
+                    { text: "유닛을 판매합니다.", color: "#FFFF00" }
+                ],
+                [
+                    { text: "65% 확률로 성공!", color: "#FF0000" }
+                ],
+                [
+                    { text: "성공시 파쿤 1개 획득", color: "#FF0000" }
+                ],
+                [
+                    { text: "성공시 10%의 확률로 나무 1 획득", color: "#FF0000" }
+                ]
+            ],
         }
     },
 

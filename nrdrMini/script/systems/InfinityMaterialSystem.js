@@ -1,23 +1,31 @@
-import { Units, Grades, InfinityMaterialSettings } from "../data/GameData.js";
+import { Units, Grades, InfinityMaterialSettings, UnitsByGrade } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
 import { GetResourceCount, RemoveResource } from "./ResourceSystem.js";
 
-// 게임 내 구매한 인피니티 재료
-const purchasedInfinityMaterials = new Set();
+const remainingCounts = new Map();
 
-// 상품 ID 유효성 검사
 function ValidateItemId(itemId) {
     if (typeof itemId !== "string" || !Object.hasOwn(Units, itemId) || Units[itemId].grade !== Grades.INFINITY_MAT) {
         throw new Error(`[InfinityMaterialSystem] Invalid item ID: ${itemId}`);
     }
 }
 
-// 인피니티 재료 구매 여부 확인
-function HasAlreadyPurchased(itemId) {
-    return purchasedInfinityMaterials.has(itemId);
+function CanBuyInfinityMaterial(itemId) {
+    return remainingCounts.get(itemId) > 0;
 }
 
-// 필요한 자원 확인
+function ConsumeInfinityMaterialStock(itemId) {
+    const count = remainingCounts.get(itemId);
+
+    if (count === undefined) return;
+
+    remainingCounts.set(itemId, count - 1);
+}
+
+function GetRemainingCount(itemId) {
+    return remainingCounts.get(itemId);
+}
+
 function GetMissingResources(cost) {
     const missing = [];
 
@@ -37,7 +45,6 @@ function GetMissingResources(cost) {
     return missing;
 }
 
-// 자원 소비
 function ConsumeResources(cost) {
     const resourceChanges = [];
 
@@ -53,14 +60,12 @@ function ConsumeResources(cost) {
     return resourceChanges
 }
 
-// 상품 구매
 function Buy(itemId) {
     ValidateItemId(itemId);
 
     const cost = InfinityMaterialSettings.cost;
 
-    // 1. 구매 제한 확인
-    if (HasAlreadyPurchased(itemId)) {
+    if (!CanBuyInfinityMaterial(itemId)) {
         return {
             success: false,
             type: "INFINITY_MATERIALS",
@@ -70,7 +75,6 @@ function Buy(itemId) {
         };
     }
 
-    // 2. 필요 자원 확인
     const missing = GetMissingResources(cost);
 
     if (missing.length > 0) {
@@ -84,14 +88,11 @@ function Buy(itemId) {
         };
     }
 
-    // 3. 자원 소비
     const resourceChanges = ConsumeResources(cost);
 
-    // 4. 상품 지급
     const inventoryChange = Inventory.AddUnit(itemId, 1);
 
-    // 5. 인피니티 재료 구매 이력 기록
-    purchasedInfinityMaterials.add(itemId);
+    ConsumeInfinityMaterialStock(itemId);
 
     return {
         success: true,
@@ -105,14 +106,21 @@ function Buy(itemId) {
     };
 }
 
-// 인피니티 재료 구매 이력 초기화
-function ClearPurchaseHistory() {
-    purchasedInfinityMaterials.clear();
+function ResetAll() {
+    remainingCounts.clear();
+
+    const infinityMaterials = UnitsByGrade[Grades.INFINITY_MAT];
+    const limit = InfinityMaterialSettings.limit;
+
+    for (const itemId of infinityMaterials) {
+        remainingCounts.set(itemId, limit);
+    }
 }
 
-const ShopSystem = {
+const InfinityMaterialSystem = {
     Buy,
-    ClearPurchaseHistory
+    GetRemainingCount,
+    ResetAll
 };
 
-export default ShopSystem;
+export default InfinityMaterialSystem;

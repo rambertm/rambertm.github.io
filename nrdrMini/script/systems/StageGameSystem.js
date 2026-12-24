@@ -1,7 +1,7 @@
 import { UnitsByGrade, StageSettings, GameModes } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
 import { AddResource, ClearResources } from "./ResourceSystem.js";
-import ShopSystem from "./InfinityMaterialSystem.js";
+import InfinityMaterialSystem from "./InfinityMaterialSystem.js";
 
 import InventoryUI from "../ui/InventoryUI.js";
 import ResourceUI from "../ui/ResourceUI.js";
@@ -23,6 +23,7 @@ const GameStates = {
     FAILED: "failed"
 };
 
+let displayMode;
 let gameState = GameStates.IDLE;
 let currentStageId = null;
 let startedAt = null;
@@ -302,12 +303,14 @@ function StartStage(stageId) {
     SetStageId();
     MessageUI.ShowStageStart(settings, rewardResult);
 
+    const duration = settings.duration[displayMode];
+
     startedAt = Date.now();
-    endsAt = startedAt + settings.duration * 1000;
+    endsAt = startedAt + duration * 1000;
 
     timerId = setTimeout(
         CompleteStage,
-        settings.duration * 1000
+        duration * 1000
     );
 
     StartTimerDisplay();
@@ -358,7 +361,7 @@ function ResetGame() {
 
     SelectionInfoUI.Clear();
 
-    ShopSystem.ClearPurchaseHistory();
+    InfinityMaterialSystem.ResetAll();
     ExchangeSystem.ResetAll();
     MissionSystem.ResetAll();
     GachaSystem.Reset();
@@ -375,7 +378,11 @@ function ResetGame() {
 // Public APIs
 // ----------------------------------------
 
-function StartGame() {
+function StartGame(options = {}) {
+    ({
+        displayMode = "fixed"
+    } = options);
+
     ResetGame();
 
     const firstStage = StageSettings[0];

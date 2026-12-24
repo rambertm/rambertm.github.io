@@ -66,6 +66,29 @@ const ScreenVFXDefinitions = {
         video: "infinity_hinata_entry"
     },
 
+    rare_itachi_entry: {
+        type: "image",
+        duration: 700,
+        fadeOut: 500,
+        image: "rare_itachi_entry",
+    },
+    unique_itachi_entry: {
+        type: "image",
+        duration: 1000,
+        fadeOut: 500,
+        image: "unique_itachi_entry",
+    },
+    legend_itachi_entry: {
+        type: "image",
+        duration: 4500,
+        fadeOut: 1000,
+        image: "legend_itachi_entry",
+    },
+    infinity_itachi_entry: {
+        type: "video",
+        video: "infinity_itachi_entry"
+    },
+
     hidden_jiraiya_entry: {
         type: "image",
         duration: 5000,

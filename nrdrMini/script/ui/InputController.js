@@ -20,6 +20,10 @@ const SELL_SHORTCUTS = {
     [Grades.SPECIAL_UNIQUE]: "u"
 };
 
+const SELL_UNIT_SHORTCUTS = {
+    ninja_scroll_1: "f"
+};
+
 const MENUS_NEED_COMMAND_REFRESH = new Set([ "hokageHouse" ]);
 
 const GLOBAL_INPUT_LOCK_DURATION = 80;
@@ -85,14 +89,22 @@ function RefreshSelection() {
 // --------------------------------------------------
 
 function CreateSellCommand(unitId) {
-    const grade = Units[unitId].grade;
-    const shortcut = SELL_SHORTCUTS[grade];
+    const unit = Units[unitId];
+    if (!unit) return null;
+
+    const shortcut =
+        SELL_UNIT_SHORTCUTS[unitId] ??
+        SELL_SHORTCUTS[unit.grade];
 
     if (!shortcut) return null;
 
     const settings = CommandMenus.sell;
 
-    const descriptionKey = [Grades.NORMAL, Grades.MAGIC, Grades.RARE].includes(grade) ? "normalMagic" : "unique";
+    const descriptionKey = unitId === "ninja_scroll_1"
+        ? "ninja_scroll_1"
+        : [Grades.NORMAL, Grades.MAGIC, Grades.RARE].includes(unit.grade)
+            ? "normalMagic"
+            : "unique";
 
     return {
         id: `sell_${unitId}`,
@@ -203,7 +215,7 @@ function HandleCommandPointerUp(event) {
     if (!slot || !event.currentTarget.contains(slot)) {
         if (interactionMode === "select-execute" && !event.target.closest(".command-slots")) {
             selectedCommandShortcut = null;
-            currentRefreshableMenu = null;
+            currentRefreshableMenu = null
             CommandUI.Clear();
         }
         return;

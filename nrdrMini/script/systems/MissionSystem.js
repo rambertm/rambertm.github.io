@@ -6,8 +6,8 @@ import Inventory from "./Inventory.js";
 
 const remainingCounts = new Map();
 
-function CanStartMission(missionId) {
-    if (!remainingCounts.has(missionId)) return true;
+function CanStartMission(missionId, settings) {
+    if (settings.limit === undefined) return true;
 
     return remainingCounts.get(missionId) > 0;
 }

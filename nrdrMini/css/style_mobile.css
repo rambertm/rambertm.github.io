@@ -441,7 +441,7 @@ a {
     text-shadow: 1px 1px 2px black;
     white-space: pre-wrap;
 
-    animation: message-fade-out 6s forwards;
+    animation: message-fade-out var(--message-duration, 6s) forwards;
 }
 
 .unit-slot {

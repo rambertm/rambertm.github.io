@@ -2,7 +2,7 @@
 
 import Inventory from "./Inventory.js";
 import { AddResource, ClearResources } from "./ResourceSystem.js";
-import ShopSystem from "./InfinityMaterialSystem.js";
+import InfinityMaterialSystem from "./InfinityMaterialSystem.js";
 
 import InventoryUI from "../ui/InventoryUI.js";
 import ResourceUI from "../ui/ResourceUI.js";
@@ -81,6 +81,7 @@ let score = 0;
 let startedAt = null;
 let endsAt = null;
 
+let displayMode;
 let timerId = null;
 let hintTimerId = null;
 let displayTimerId = null;
@@ -416,7 +417,7 @@ function HandleQuizTimeout() {
 function StartTimer() {
     ClearTimers();
 
-    const duration = QuizSettings.duration;
+    const duration = QuizSettings.duration[displayMode];
 
     startedAt = Date.now();
     endsAt = startedAt + duration * 1000;
@@ -455,7 +456,7 @@ function ResetStage() {
 
     SelectionInfoUI.Clear();
 
-    ShopSystem.ClearPurchaseHistory();
+    InfinityMaterialSystem.ResetAll();
     ExchangeSystem.ResetAll();
     MissionSystem.ResetAll();
     GachaSystem.Reset();
@@ -486,7 +487,11 @@ function StartQuiz() {
     StartTimer();
 }
 
-function StartGame() {
+function StartGame(options = {}) {
+    ({
+        displayMode = "fixed"
+    } = options);
+
     MessageUI.Reset();
 
     quizState = QuizStates.PLAYING;
@@ -496,7 +501,7 @@ function StartGame() {
     StartQuiz();
 
     MessageUI.ShowSystemMessage({
-        text: "퀴즈게임을 시작합니다! 주어진 재료로 2분 안에 정답을 맞추세요!",
+        text: "퀴즈게임을 시작합니다! 주어진 재료로 정답을 맞추세요!",
         color: "red"
     })
     AudioManager.PlayBGM("BGM_1");

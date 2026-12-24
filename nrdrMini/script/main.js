@@ -32,9 +32,6 @@ function InitializeGameUI(gameMode) {
 async function InitializeGame(gameSettings, platformConfig) {
     const { mode, unitOrders } = gameSettings;
 
-    document.querySelector("#setup-screen").hidden = true;
-    document.querySelector("#game-screen").hidden = false;
-
     InventoryUI.Initialize(platformConfig);
     InventoryUI.SetUnitOrders(unitOrders);
     CommandUI.Initialize(platformConfig);
@@ -50,13 +47,19 @@ async function InitializeGame(gameSettings, platformConfig) {
     InitializeGameUI(mode);
     await AudioManager.ResumeAudioContext();
 
+    document.querySelector("#setup-screen").hidden = true;
+    document.querySelector("#game-screen").hidden = false;
+
+    ScreenVFX.Resize();
+    
+
     switch (mode) {
         case GameModes.STAGE:
-            StageGameSystem.StartGame();
+            StageGameSystem.StartGame(platformConfig);
             break;
 
         case GameModes.QUIZ:
-            QuizSystem.StartGame();
+            QuizSystem.StartGame(platformConfig);
             break;
     }
 

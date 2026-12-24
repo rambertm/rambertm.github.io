@@ -1,5 +1,4 @@
 ﻿import { Units } from "../../data/GameData.js";
-import AssetLoader from "../../systems/AssetLoader.js";
 import ScreenVFXDefinitions from "./ScreenVFXDefinitions.js";
 import AnchorDefinitions from "./AnchorDefinitions.js";
 import CanvasRenderer from "./Core/CanvasRenderer.js";
@@ -115,6 +114,10 @@ function PlayResult(result) {
     }
 }
 
+function Resize() {
+    CanvasRenderer.Resize();
+}
+
 function Initialize() {
     container = document.querySelector("#screen-vfx-container");
 
@@ -135,6 +138,7 @@ const ScreenVFX = {
     Play,
     Clear,
     PlayResult,
+    Resize,
 };
 
 export default ScreenVFX;

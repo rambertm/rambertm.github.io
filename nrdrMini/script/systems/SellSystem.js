@@ -1,4 +1,4 @@
-import { Units, SellSettings, Resources } from "../data/GameData.js";
+import { Units, SellSettings, SellUnitSettings, Resources } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
 import { AddResource } from "./ResourceSystem.js";
 
@@ -17,8 +17,9 @@ function Sell(unitId) {
     // 1. 유닛 ID 확인
     ValidateUnitId(unitId);
 
-    const grade = Units[unitId].grade;
-    const settings = SellSettings[grade];
+    const unit = Units[unitId];
+    
+     const settings = SellUnitSettings[unitId] ?? SellSettings[unit.grade];
 
     // 2. 판매 가능 등급 확인
     if (!settings) {
