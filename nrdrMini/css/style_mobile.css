@@ -8,6 +8,7 @@
 
 * {
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -19,8 +20,10 @@ body {
     background: #101216;
     color: var(--text);
     font-family: Arial, "Malgun Gothic", sans-serif;
-    user-select: none;
     overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
 }
 
 html,
@@ -40,12 +43,14 @@ select {
     font-size: 16px;
 }
 
-[hidden] {
-    display: none !important;
+img,
+a {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
 }
 
-.left-margin {
-    margin-left: 10px;
+[hidden] {
+    display: none !important;
 }
 
 /* --------------------------------
@@ -1006,6 +1011,10 @@ select {
 
     object-fit: contain;
     transform: translate(-50%, -50%);
+}
+
+.left-margin {
+    margin-left: 10px;
 }
 
 @keyframes message-fade-out {

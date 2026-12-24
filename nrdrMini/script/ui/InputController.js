@@ -203,6 +203,7 @@ function HandleCommandPointerUp(event) {
     if (!slot || !event.currentTarget.contains(slot)) {
         if (interactionMode === "select-execute" && !event.target.closest(".command-slots")) {
             selectedCommandShortcut = null;
+            currentRefreshableMenu = null;
             CommandUI.Clear();
         }
         return;
