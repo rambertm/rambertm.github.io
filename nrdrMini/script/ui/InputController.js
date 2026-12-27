@@ -21,7 +21,11 @@ const SELL_SHORTCUTS = {
 };
 
 const SELL_UNIT_SHORTCUTS = {
-    ninja_scroll_1: "f"
+    ninja_scroll_1: "f",
+};
+
+const GACHA_UNIT_SHORTCUTS = {
+    ninja_scroll_2: "q",
 };
 
 const MENUS_NEED_COMMAND_REFRESH = new Set([ "hokageHouse" ]);
@@ -87,6 +91,27 @@ function RefreshSelection() {
 // --------------------------------------------------
 // Command creation
 // --------------------------------------------------
+function CreateGachaCommand(unitId) {
+    const unit = Units[unitId];
+    if (!unit) return null;
+
+    const shortcut = GACHA_UNIT_SHORTCUTS[unitId]
+
+    if (!shortcut) return null;
+
+    const settings = CommandMenus.gacha;
+
+    return {
+        id: `gacha_${unitId}`,
+        action: "gacha",
+        targetId: unitId,
+        icon: settings.icon,
+        label: settings.label,
+        shortcut,
+        tooltipTitle: settings.tooltipTitle[unitId],
+        tooltipDescription: settings.tooltipDescription[unitId]
+    };
+}
 
 function CreateSellCommand(unitId) {
     const unit = Units[unitId];
@@ -164,6 +189,7 @@ function CreateUnitCommands(unitId) {
 
     const sellCommand = CreateSellCommand(unitId);
     const uncraftCommand = CreateUncraftCommand(unitId);
+    const gachaCommand = CreateGachaCommand(unitId);
 
     if (sellCommand) {
         commands.push(sellCommand);
@@ -173,6 +199,10 @@ function CreateUnitCommands(unitId) {
         commands.push(uncraftCommand);
     }
 
+    if (gachaCommand) {
+        commands.push(gachaCommand);
+    }
+    
     return commands;
 }
 // --------------------------------------------------

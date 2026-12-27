@@ -108,11 +108,14 @@ async function PreloadWebAudio(soundId) {
     }
 }
 
-async function PreloadAudio() {
+async function PreloadAudio(onProgress) {
     InitializeAudioContext();
 
     await Promise.all(
-        [...WEB_AUDIO_SOUNDS].map(PreloadWebAudio)
+        [...WEB_AUDIO_SOUNDS].map(async soundId => {
+            await PreloadWebAudio(soundId);
+            onProgress?.();
+        })
     );
 }
 
@@ -130,6 +133,10 @@ function PlayWebAudio(soundId) {
     source.buffer = audioBuffer;
     source.connect(audioContext.destination);
     source.start(0);
+}
+
+function GetAudioCount(){
+    return Object.keys(WEB_AUDIO_SOUNDS).length;
 }
 
 // --------------------------------------------------
@@ -286,6 +293,7 @@ function PlayResult(result) {
 }
 
 const AudioManager = {
+    GetAudioCount,
     PreloadAudio,
     ResumeAudioContext,
     SetBGMVolume,

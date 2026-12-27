@@ -40,6 +40,7 @@ const Images = {
 
     commandMenu_sell: "./images/UI_sell.png",
     commandMenu_uncraft: "./images/UI_uncraft.png",
+    commandMenu_gacha: "./images/UI_random.png",
 
     ui_lumber_border: "./images/UI_lumber_border.png",
     ui_gold_border: "./images/UI_gold_border.png",
@@ -67,7 +68,7 @@ const Videos = {
     infinity_itachi_entry: "./videos/infinity_itachi_entry.mp4",
 };
 
-async function PreloadImages() {
+async function PreloadImages(onProgress) {
     await Promise.all(
         Object.values(Images).map(async src => {
             const image = new Image();
@@ -75,6 +76,7 @@ async function PreloadImages() {
 
             try {
                 await image.decode();
+                onProgress?.();
             } catch {
                 console.warn(`Image preload failed: ${src}`);
             }
@@ -82,7 +84,7 @@ async function PreloadImages() {
     );
 }
 
-async function PreloadVideos() {
+async function PreloadVideos(onProgress) {
     await Promise.all(
         Object.values(Videos).map(src => {
             return new Promise(resolve => {
@@ -92,13 +94,16 @@ async function PreloadVideos() {
                 video.muted = true;
                 video.playsInline = true;
 
-                video.addEventListener("loadeddata", () => {
-                    resolve(video);
-                }, { once: true });
+                const Complete = () => {
+                    onProgress?.();
+                    resolve();
+                };
+
+                video.addEventListener("loadeddata", Complete, { once: true });
 
                 video.addEventListener("error", () => {
                     console.warn(`AssetLoader: Video preload failed: ${src}`);
-                    resolve(null);
+                    Complete();
                 }, { once: true });
 
                 video.src = src;
@@ -106,6 +111,14 @@ async function PreloadVideos() {
             });
         })
     );
+}
+
+function GetImageCount() {
+    return Object.keys(Images).length;
+}
+
+function GetVideoCount() {
+    return Object.keys(Videos).length;
 }
 
 function GetVideoSrc(videoId) {
@@ -131,6 +144,8 @@ function GetImage(imageId) {
 }
 
 const AssetLoader = {
+    GetImageCount,
+    GetVideoCount,
     PreloadImages,
     PreloadVideos,
     GetImageSrc,

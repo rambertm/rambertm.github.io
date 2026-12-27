@@ -9,7 +9,7 @@ const DRAG_THRESHOLD = 5;
 
 let grids;
 let setupOptions;
-let startButton, loadingMessage, modeSelector;
+let startButton, loadingMessage, modeSelector, progressBar;
 
 let pointerState = null;
 
@@ -54,6 +54,11 @@ function GetSelectedMode() {
 function ShowStartButton() {
     startButton.hidden = false;
     loadingMessage.hidden = true;
+    progressBar.parentElement.hidden = true;
+}
+
+function UpdateProgress(progress) {
+    progressBar.style.width = `${progress * 100}%`;
 }
 
 // ------------------------------
@@ -272,9 +277,10 @@ function Initialize(onStart) {
 
     setupOptions = document.querySelector(".setup-options");
 
-    loadingMessage = setupOptions?.querySelector(".setup-options-loading");
-    startButton = setupOptions?.querySelector(".setup-options-button");
-    modeSelector = setupOptions?.querySelector(".setup-mode-selector");
+    loadingMessage = setupOptions.querySelector(".setup-options-loading");
+    startButton = setupOptions.querySelector(".setup-options-button");
+    modeSelector = setupOptions.querySelector(".setup-mode-selector");
+    progressBar = setupOptions.querySelector("#loading-progress-bar");
 
     if (!grids[Grades.NORMAL] || !grids[Grades.MAGIC] || !setupOptions) {
         throw new Error("SetupUI: Required DOM elements not found.");
@@ -288,7 +294,8 @@ function Initialize(onStart) {
 
 const SetupUI = {
     Initialize,
-    ShowStartButton
+    ShowStartButton,
+    UpdateProgress
 };
 
 export default SetupUI;

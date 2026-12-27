@@ -251,6 +251,9 @@ function CreateGachaMessage(result) {
 
     if (!result.success) {
         switch (result.reason) {
+            case "INVALID_GACHA_TARGET":
+                return CreateMessage("정의가 없어 수행할 수 없습니다.");
+
             case "INSUFFICIENT_RESOURCE_LUMBER":
                 return CreateMessage("목재가 부족합니다.");
 

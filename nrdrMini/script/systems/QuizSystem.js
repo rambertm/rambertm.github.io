@@ -433,7 +433,7 @@ function HandleQuizPass() {
 
     ClearTimers();
 
-    const earnedScore = QuizSettings.duration + remainingTime;
+    const earnedScore = QuizSettings.duration.fixed + remainingTime;
     score += earnedScore;
 
     MessageUI.ShowSystemMessage(

@@ -87,10 +87,19 @@ export async function Main(platformConfig) {
     SetupUI.Initialize((gameSettings) => {
         InitializeGame(gameSettings, platformConfig);
     });
+
+    const total = AssetLoader.GetImageCount() + AssetLoader.GetVideoCount() + AudioManager.GetAudioCount();
+    let completed = 0;
+
+    const HandleProgress = () => {
+        completed++;
+        SetupUI.UpdateProgress(completed/total);
+    }
+
     await Promise.all([
-        AssetLoader.PreloadImages(),
-        AssetLoader.PreloadVideos(),
-        AudioManager.PreloadAudio()
+        AssetLoader.PreloadImages(HandleProgress),
+        AssetLoader.PreloadVideos(HandleProgress),
+        AudioManager.PreloadAudio(HandleProgress)
     ]);
 
     SetupUI.ShowStartButton();

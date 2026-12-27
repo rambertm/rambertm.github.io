@@ -336,6 +336,7 @@ function Gacha(targetId) {
         case "chakra":
             return ExecuteChakraGacha();
 
+        
         default:
             return {
                 success: false,

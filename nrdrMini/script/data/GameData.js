@@ -739,7 +739,7 @@ export const StageSettings = [
                     unitId: "ninja_scroll_1",
                     amount: 1,
                     reason: "솔로플레이 보상"
-                }
+                },
             ],
             resources: {
                 [Resources.PODKUN]: 26,
@@ -766,13 +766,6 @@ export const StageSettings = [
                 {
                     type: "text",
                     text: "곧 5라운드 무동 보스 출현!",
-                    color: "white"
-                }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 60초",
                     color: "white"
                 }
             ]
@@ -846,13 +839,6 @@ export const StageSettings = [
                     text: "곧 10라운드 유동 보스 출현!",
                     color: "white"
                 }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 90초",
-                    color: "white"
-                }
             ]
         ],
 
@@ -921,13 +907,6 @@ export const StageSettings = [
                     text: "곧 15라운드 무동 보스 출현!",
                     color: "white"
                 }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 120초",
-                    color: "white"
-                }
             ]
         ],
 
@@ -991,13 +970,6 @@ export const StageSettings = [
                     text: "곧 20라운드 유동 보스 출현!",
                     color: "white"
                 }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 120초",
-                    color: "white"
-                }
             ]
         ],
 
@@ -1045,13 +1017,6 @@ export const StageSettings = [
                 {
                     type: "text",
                     text: "곧 25라운드 무동 보스 출현!",
-                    color: "white"
-                }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 120초",
                     color: "white"
                 }
             ]
@@ -1121,13 +1086,6 @@ export const StageSettings = [
                     text: "곧 30라운드 유동 보스 출현!",
                     color: "white"
                 }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 120초",
-                    color: "white"
-                }
             ]
         ],
 
@@ -1185,13 +1143,6 @@ export const StageSettings = [
                 {
                     type: "text",
                     text: "곧 35라운드 무동 보스 출현!",
-                    color: "white"
-                }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 120초",
                     color: "white"
                 }
             ]
@@ -1261,13 +1212,6 @@ export const StageSettings = [
                     text: "곧 40라운드 유동 보스 출현!",
                     color: "white"
                 }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 120초",
-                    color: "white"
-                }
             ]
         ],
 
@@ -1325,13 +1269,6 @@ export const StageSettings = [
                 {
                     type: "text",
                     text: "곧 45라운드 무동 보스 출현!",
-                    color: "white"
-                }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 150초",
                     color: "white"
                 }
             ]
@@ -1393,13 +1330,6 @@ export const StageSettings = [
                     text: "곧 50라운드 유동 보스 출현!",
                     color: "white"
                 }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 150초",
-                    color: "white"
-                }
             ]
         ],
 
@@ -1458,13 +1388,6 @@ export const StageSettings = [
                 {
                     type: "text",
                     text: "곧 55라운드 무동 보스 출현!",
-                    color: "white"
-                }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 150초",
                     color: "white"
                 }
             ]
@@ -1546,13 +1469,6 @@ export const StageSettings = [
                 {
                     type: "text",
                     text: "곧 무한 츠쿠요미와 60라운드 무동 보스 출현!",
-                    color: "white"
-                }
-            ],
-            [
-                {
-                    type: "text",
-                    text: "제한시간: 180초",
                     color: "white"
                 }
             ]
@@ -4779,7 +4695,7 @@ export const Units = {
         name: "지라이야",
         grade: Grades.EPIC,
         title: "선인모드",
-        entryVFX: ["epic_jiraiya_entry", "epic_jiraiya_fire", "epic_jiraiya_aura"],
+        //entryVFX: ["epic_jiraiya_entry", "epic_jiraiya_fire", "epic_jiraiya_aura"],
         entrySound: "./sounds/epic_jiraiya_entry.mp3",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
@@ -6216,6 +6132,11 @@ export const Units = {
                 shortcut: "v"
             }
         ],
+    },
+    ninja_scroll_2: {
+        name: "하급",
+        grade: Grades.NINJA,
+        title: "두루마리",
     },
 
     special_material_mizukage: {
@@ -9109,6 +9030,28 @@ export const ActionMenus = {
 };
 
 export const CommandMenus = {
+    gacha: {
+        icon: "commandMenu_gacha",
+        label: "뽑기",
+        tooltipTitle: {
+            ninja_scroll_2: [
+                {
+                    type: "text",
+                    text: "★랜덤레어뽑기★",
+                    color: "#80FFFF"
+                },
+            ],
+        },
+        tooltipDescription: {
+            ninja_scroll_2: [
+                [
+                    { text: "사용하면 무작위 ", color: "#FFFF00" },
+                    { text: "[레어]", color: "#8000FF" },
+                    { text: "를 얻습니다!", color: "#FFFF00" },
+                ],
+            ]
+        }
+    },
     sell: {
         icon: "commandMenu_sell",
         label: "판매",
@@ -9132,6 +9075,13 @@ export const CommandMenus = {
                     type: "text",
                     text: "유닛 판매 두루마리",
                     color: "white"
+                },
+            ],
+            ninja_scroll_2: [
+                {
+                    type: "text",
+                    text: "★랜덤레어뽑기★",
+                    color: "#80FFFF"
                 },
             ],
         },
@@ -9184,6 +9134,13 @@ export const CommandMenus = {
                     { text: "성공시 10%의 확률로 나무 1 획득", color: "#FF0000" }
                 ]
             ],
+            ninja_scroll_2: [
+                [
+                    { text: "사용하면 무작위 ", color: "#FFFF00" },
+                    { text: "[레어]", color: "#8000FF" },
+                    { text: "를 얻습니다!", color: "#FFFF00" },
+                ],
+            ]
         }
     },
 
