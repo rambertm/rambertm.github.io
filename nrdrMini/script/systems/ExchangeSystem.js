@@ -1,6 +1,6 @@
 import { Units, Resources, PodkunExchangeSettings, UnitsByGrade, Grades } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
-import { AddResource, RemoveResource, GetResourceCount } from "./ResourceSystem.js";
+import ResourceSystem from "./ResourceSystem.js";
 
 const remainingCounts = new Map();
 
@@ -30,14 +30,14 @@ function PickRandom(pool) {
 
 // 팟쿤 소비
 function ConsumePodkun() {
-    if (!RemoveResource(Resources.PODKUN, 1)) {
+    if (!ResourceSystem.RemoveResource(Resources.PODKUN, 1)) {
         return null;
     }
 
     return {
         resourceId: Resources.PODKUN,
         amount: -1,
-        count: GetResourceCount(Resources.PODKUN)
+        count: ResourceSystem.GetResourceCount(Resources.PODKUN)
     };
 }
 
@@ -152,7 +152,7 @@ function ExchangePodkunForUnits(grade, amount) {
 
 // NORMAL / MAGIC 반반 교환
 function ExchangePodkunForNormalMagic() {
-    const podkunCount = GetResourceCount(Resources.PODKUN);
+    const podkunCount = ResourceSystem.GetResourceCount(Resources.PODKUN);
     const exchangeAmount = Math.floor(podkunCount / 2);
 
     if (exchangeAmount === 0) {
@@ -229,7 +229,7 @@ function ExchangePodkunForLumber() {
     }
 
     const amount = settings.amount;
-    const lumberCount = AddResource(settings.resourceId, amount);
+    const lumberCount = ResourceSystem.AddResource(settings.resourceId, amount);
 
     const resourceChanges = [
         podkunChange,
@@ -250,7 +250,6 @@ function ExchangePodkunForLumber() {
                 amount
             }
         ],
-        inventoryChanges: [],
         resourceChanges
     };
 }
@@ -263,8 +262,6 @@ function ExchangeEveryNormalMagicUnitForPodkun(command) {
             success: false,
             type: "EXCHANGE",
             reason: "ALREADY_USED_PODKUN_EXCHANGE",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
@@ -299,8 +296,6 @@ function ExchangeEveryNormalMagicUnitForPodkun(command) {
             success: false,
             type: "EXCHANGE",
             reason: "NO_EXCHANGE_UNIT",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
@@ -308,7 +303,7 @@ function ExchangeEveryNormalMagicUnitForPodkun(command) {
         {
             resourceId: Resources.PODKUN,
             amount: totalPodkun,
-            count: AddResource(Resources.PODKUN, totalPodkun)
+            count: ResourceSystem.AddResource(Resources.PODKUN, totalPodkun)
         }
     ];
 

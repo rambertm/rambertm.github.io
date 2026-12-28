@@ -26,6 +26,9 @@ const SELL_UNIT_SHORTCUTS = {
 
 const GACHA_UNIT_SHORTCUTS = {
     ninja_scroll_2: "q",
+    ninja_scroll_3: "q",
+    ninja_scroll_4: "q",
+    ninja_scroll_5: "q",
 };
 
 const MENUS_NEED_COMMAND_REFRESH = new Set([ "hokageHouse" ]);

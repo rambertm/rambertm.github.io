@@ -114,6 +114,7 @@ a:hover {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    padding-bottom: 40px;
     gap: 20px;
     word-break: keep-all;
     overflow-wrap: break-word;
@@ -126,11 +127,13 @@ a:hover {
 .setup-mode-selector {
     display: flex;
     justify-content: center;
+    align-items: stretch;
     gap: 12px;
 }
 
 .setup-mode-option {
     position: relative;
+    display: flex;
     flex: 1;
     max-width: 220px;
     cursor: pointer;
@@ -1019,11 +1022,127 @@ a:hover {
     white-space: pre-line;
 }
 
+.dialogue-name-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-top: 14px;
+    padding: 10px 12px;
+
+    color: #e2e6ed;
+    background: #222833;
+
+    border: 1px solid #454b58;
+    border-radius: 4px;
+
+    font-size: 0.9rem;
+    outline: none;
+
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.dialogue-name-input::placeholder {
+    color: #7f8999;
+}
+
+.dialogue-name-input:focus {
+    background: #252d3a;
+    border-color: #7189ad;
+}
+
+.dialogue-score {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 10px;
+    padding: 12px 14px;
+
+    color: #dce5f3;
+    background: #222833;
+    border: 1px solid #353e4d;
+    border-radius: 4px;
+}
+
+.dialogue-score-label {
+    color: #9ba9bd;
+    font-size: 0.85rem;
+}
+
+.dialogue-score-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #e2e6ed;
+}
+
+.dialogue-ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin-top: 18px;
+}
+
+.dialogue-ranking-item {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 65px 85px;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 12px;
+
+    color: #c4cad4;
+    background: #222833;
+    border: 1px solid #353e4d;
+    border-radius: 4px;
+
+    font-size: 0.85rem;
+}
+
+.dialogue-ranking-rank {
+    color: #9ba9bd;
+    text-align: center;
+    font-weight: 600;
+}
+
+.dialogue-ranking-player {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dialogue-ranking-score {
+    color: #e2e6ed;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.dialogue-ranking-date {
+    color: #7f8999;
+    font-size: 0.75rem;
+    text-align: right;
+    white-space: nowrap;
+}
+
 .dialogue-buttons {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
     margin-top: 24px;
+}
+
+.dialogue-ranking-item:nth-child(1) .dialogue-ranking-rank {
+    color: #f2ca65;
+}
+
+.dialogue-ranking-item:nth-child(2) .dialogue-ranking-rank {
+    color: #bdc7d5;
+}
+
+.dialogue-ranking-item:nth-child(3) .dialogue-ranking-rank {
+    color: #c9946d;
 }
 
 .dialogue-button {

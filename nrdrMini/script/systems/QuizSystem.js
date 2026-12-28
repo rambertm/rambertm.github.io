@@ -1,20 +1,20 @@
 ﻿import { Units, UnitsByGrade, Grades, GradeTiers, QuizSettings, UnitTraits } from "../data/GameData.js";
 
 import Inventory from "./Inventory.js";
-import { AddResource, ClearResources } from "./ResourceSystem.js";
+import ResourceSystem from "./ResourceSystem.js";
 import InfinityMaterialSystem from "./InfinityMaterialSystem.js";
+import MissionSystem from "./MissionSystem.js";
+import ExchangeSystem from "./ExchangeSystem.js";
+import GachaSystem from "./GachaSystem.js";
+import ScoreBoard from "./ScoreBoard.js";
 
+import AudioManager from "../ui/AudioManager.js";
 import InventoryUI from "../ui/InventoryUI.js";
 import ResourceUI from "../ui/ResourceUI.js";
 import MessageUI from "../ui/MessageUI.js";
 import DialogueUI from "../ui/DialogueUI.js";
 import CommandUI from "../ui/CommandUI.js";
-import AudioManager from "../ui/AudioManager.js";
 import SelectionInfoUI from "../ui/SelectionInfoUI.js";
-import MissionSystem from "./MissionSystem.js";
-import ExchangeSystem from "./ExchangeSystem.js";
-import GachaSystem from "./GachaSystem.js";
-import Utils from "../utils/Utils.js";
 
 const QuizStates = {
     IDLE: "idle",
@@ -342,7 +342,7 @@ function GiveQuizMaterials(quizMaterials) {
         resourceChanges.push({
             resourceId,
             amount,
-            count: AddResource(resourceId, amount)
+            count: ResourceSystem.AddResource(resourceId, amount)
         });
     }
 
@@ -358,15 +358,12 @@ function GenerateQuizMaterials() {
     const lowerUnits = [];
     const resourceNeeds = {};
 
-    // 대상 유닛을 UNIQUE 등급까지 분해한다.
     DecomposeToUnique(targetId, 1, uniqueUnits, lowerUnits, resourceNeeds);
 
-    // UNIQUE 중 일부를 랜덤으로 남긴다.
     const uniqueKeepCount = GetUniqueKeepCount();
 
     const { keptUnits, remainingUnits } = PickRandomUniqueUnits(uniqueUnits, uniqueKeepCount);
 
-    // 남은 UNIQUE를 MAGIC/NORMAL까지 분해한다.
     for (const unitId of remainingUnits) {
         DecomposeToLowest(unitId, 1, lowerUnits);
     }
@@ -379,21 +376,25 @@ function GenerateQuizMaterials() {
     };
 }
 
-function FinishGame() {
+function EndGame() {
     ClearTimers();
     UpdateTimerDisplay();
 
     quizState = QuizStates.FINISHED;
-
     currentTargetId = null;
 
-    MessageUI.ShowSystemMessage(`퀴즈 종료! 최종 점수: ${score}점`);
     AudioManager.StopBGM();
+}
+
+function FailGame() {
+    EndGame();
+
+    MessageUI.ShowSystemMessage(`퀴즈 종료! 최종 점수: ${score}점`);
     AudioManager.Play("TSUKUYOMI");
 
     DialogueUI.ShowConfirm({
         title: "퀴즈 종료",
-        message: "퀴즈 게임이 종료되었습니다.\n처음부터 다시 도전하시겠습니까?",
+        message: "퀴즈 게임 도전에 실패했습니다.\n처음부터 다시 도전하시겠습니까?",
         confirmText: "재도전",
         cancelText: "그만하기",
 
@@ -411,7 +412,81 @@ function HandleQuizTimeout() {
         currentTargetId
     });
 
-    FinishGame();
+    FailGame();
+}
+
+async function WinGame() {
+    EndGame();
+
+    MessageUI.ShowSystemMessage(`축하합니다! 모든 퀴즈를 완료했습니다! 최종 점수: ${score}점`);
+    AudioManager.Play("STAGE_FINISH");
+
+    
+    DialogueUI.ShowScoreSubmit({
+        title: "퀴즈 종료",
+        message: "퀴즈 게임 도전에 성공했습니다!! 점수판에 기록을 남겨주세요.",
+        score,
+        confirmText: "등록",
+        cancelText: "종료",
+        onConfirm: async (playerName) => {
+            try {
+                await ScoreBoard.SubmitScore(playerName, score);
+            } catch (error) {
+                console.error("QuizSystem: Score submission failed.", error);
+
+                MessageUI.ShowSystemMessage(
+                    "점수 등록에 실패했습니다. 다시 시도해 주세요."
+                );
+
+                return true;
+            }
+
+            try {
+                const rankings = await ScoreBoard.GetTopScores(10);
+
+                DialogueUI.ShowRanking({
+                    title: "퀴즈 랭킹",
+                    message: "점수가 성공적으로 등록되었습니다.",
+                    rankings
+                });
+
+                return false;
+            } catch (error) {
+                console.error("QuizSystem: Ranking retrieval failed.", error);
+
+                DialogueUI.ShowRanking({
+                    title: "점수 등록 완료",
+                    message: "점수는 등록되었지만 랭킹을 불러오지 못했습니다.",
+                    rankings: []
+                });
+
+                return false;
+            }
+        },
+        onCancel: () => {
+            
+        }
+    });
+}
+
+function HandleQuizPass() {
+    const remainingTime = GetRemainingTime();
+
+    ClearTimers();
+
+    const earnedScore = Math.round((QuizSettings.duration.fixed + remainingTime) / 10);
+    score += earnedScore;
+
+    MessageUI.ShowSystemMessage(
+        `정답! ${earnedScore}점 획득! 현재 점수: ${score}점`
+    );
+
+    if (stageId >= QuizSettings.stageCount) {
+        WinGame();
+        return;
+    }
+
+    StartQuiz();
 }
 
 function StartTimer() {
@@ -428,28 +503,13 @@ function StartTimer() {
     StartTimerDisplay();
 }
 
-function HandleQuizPass() {
-    const remainingTime = GetRemainingTime();
-
-    ClearTimers();
-
-    const earnedScore = QuizSettings.duration.fixed + remainingTime;
-    score += earnedScore;
-
-    MessageUI.ShowSystemMessage(
-        `정답! ${earnedScore}점 획득! 현재 점수: ${score}점`
-    );
-
-    StartQuiz();
-}
-
 function ResetStage() {
     ClearTimers();
 
     Inventory.ClearInventory();
     InventoryUI.Reset();
 
-    ClearResources();
+    ResourceSystem.ClearResources();
     ResourceUI.Reset();
 
     CommandUI.Clear();

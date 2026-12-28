@@ -1,4 +1,55 @@
-import { Units, GradeNames, GradeColors } from "../data/GameData.js";
+import { Units, GradeNames, GradeColors, UnitsByGrade } from "../data/GameData.js";
+import Inventory from "../systems/Inventory.js";
+
+const MisuLegendBoonusRewards = {
+    unitIds: [
+        "legend_yugito", "legend_yagura", "legend_roshi", "legend_han", "legend_utakata", "legend_fuu"
+    ],
+    reward: {
+        type: "unit",
+        unitId: "etc_chakra_element",
+        amount: 2
+    }
+};
+
+function GiveUnitBonusRewards(unitId) {
+    const inventoryChanges = [];
+    const rewardUnits = [];
+
+    if (MisuLegendBoonusRewards.unitIds.includes(unitId)) {
+        const reward = MisuLegendBoonusRewards.reward;
+        for (let i = 0; i < reward.amount; i++) {
+            inventoryChanges.push(
+                Inventory.AddUnit(reward.unitId, 1)
+            );
+
+            rewardUnits.push({
+                unitId: reward.unitId,
+                reason: "추가 보상"
+            });
+        }
+    }
+
+    return {
+        inventoryChanges,
+        rewardUnits
+    }
+}
+
+function PickRandom(items) {
+    const index = Math.floor(Math.random() * items.length);
+    return items[index];
+}
+
+function PickRandomUnit(grade) {
+    const pool = UnitsByGrade[grade];
+
+    if (!pool || pool.length === 0) {
+        return null;
+    }
+
+    return PickRandom(pool);
+}
 
 const HasBatchim = (char) => {
     const code = char.charCodeAt(0);
@@ -71,7 +122,9 @@ const Utils = {
     GetSubjectParticle,
     CreateSpan,
     GetUnitDisplayData,
-    FitText
+    FitText,
+    PickRandomUnit,
+    GiveUnitBonusRewards
 };
 
 export default Utils;

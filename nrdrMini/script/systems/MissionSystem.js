@@ -1,8 +1,8 @@
 import { MissionSettings } from "../data/GameData.js";
-import ConditionSystem from "./ConditionSystem.js";
-
-import { HasResource, RemoveResource, GetResourceCount, AddResource } from "./ResourceSystem.js";
 import Inventory from "./Inventory.js";
+import ConditionSystem from "./ConditionSystem.js";
+import ResourceSystem from "./ResourceSystem.js";
+
 
 const remainingCounts = new Map();
 
@@ -26,7 +26,7 @@ function GetRemainingCount(missionId) {
 
 function CheckCost(cost) {
     for (const [resourceId, amount] of Object.entries(cost ?? {})) {
-        if (!HasResource(resourceId, amount)) {
+        if (!ResourceSystem.HasResource(resourceId, amount)) {
             return false;
         }
     }
@@ -38,12 +38,12 @@ function ConsumeCost(cost) {
     const resourceChanges = [];
 
     for (const [resourceId, amount] of Object.entries(cost ?? {})) {
-        RemoveResource(resourceId, amount);
+        ResourceSystem.RemoveResource(resourceId, amount);
 
         resourceChanges.push({
             resourceId,
             amount: -amount,
-            count: GetResourceCount(resourceId)
+            count: ResourceSystem.GetResourceCount(resourceId)
         });
     }
 
@@ -58,12 +58,12 @@ function GrantRewards(rewardSettings) {
     for (const reward of rewardSettings ?? []) {
         switch (reward.type) {
             case "resource": {
-                AddResource(reward.resourceId, reward.amount);
+                ResourceSystem.AddResource(reward.resourceId, reward.amount);
 
                 resourceChanges.push({
                     resourceId: reward.resourceId,
                     amount: reward.amount,
-                    count: GetResourceCount(reward.resourceId)
+                    count: ResourceSystem.GetResourceCount(reward.resourceId)
                 });
 
                 rewards.push({
@@ -127,8 +127,6 @@ function CreateFailureResult(reason) {
         type: "MISSION",
         reason,
         rewards: [],
-        inventoryChanges: [],
-        resourceChanges: []
     };
 }
 

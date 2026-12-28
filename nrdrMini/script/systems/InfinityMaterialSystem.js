@@ -1,6 +1,6 @@
 import { Units, Grades, InfinityMaterialSettings, UnitsByGrade } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
-import { GetResourceCount, RemoveResource } from "./ResourceSystem.js";
+import ResourceSystem from "./ResourceSystem.js";
 
 const remainingCounts = new Map();
 
@@ -30,7 +30,7 @@ function GetMissingResources(cost) {
     const missing = [];
 
     for (const [resourceId, required] of Object.entries(cost)) {
-        const owned = GetResourceCount(resourceId);
+        const owned = ResourceSystem.GetResourceCount(resourceId);
 
         if (owned < required) {
             missing.push({
@@ -49,11 +49,11 @@ function ConsumeResources(cost) {
     const resourceChanges = [];
 
     for (const [resourceId, amount] of Object.entries(cost)) {
-        RemoveResource(resourceId, amount);
+        ResourceSystem.RemoveResource(resourceId, amount);
         resourceChanges.push({
             resourceId,
             amount,
-            count: GetResourceCount(resourceId)
+            count: ResourceSystem.GetResourceCount(resourceId)
         });
     }
 
@@ -70,8 +70,6 @@ function Buy(itemId) {
             success: false,
             type: "INFINITY_MATERIALS",
             reason: "ALREADY_PURCHASED",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
@@ -83,8 +81,6 @@ function Buy(itemId) {
             type: "INFINITY_MATERIALS",
             reason: "INSUFFICIENT_RESOURCES",
             missing,
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 

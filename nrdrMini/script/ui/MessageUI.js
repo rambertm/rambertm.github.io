@@ -260,6 +260,9 @@ function CreateGachaMessage(result) {
             case "INSUFFICIENT_RESOURCE_GOLD":
                 return CreateMessage("골드가 부족합니다.");
 
+            case "INSUFFICIENT_RESOURCE_UNIT":
+                return CreateMessage("뽑기 대상 유닛이 존재하지 않습니다.");
+
             case "GACHA_FAILED":
                 return CreateMessage(`${result.gachaName} 실패...`, "red");
 

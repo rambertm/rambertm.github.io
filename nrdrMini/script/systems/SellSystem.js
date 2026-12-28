@@ -1,6 +1,6 @@
 import { Units, SellSettings, SellUnitSettings, Resources } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
-import { AddResource } from "./ResourceSystem.js";
+import ResourceSystem from "./ResourceSystem.js";
 
 function ValidateUnitId(unitId) {
     if (typeof unitId !== "string" || !Object.hasOwn(Units, unitId)) {
@@ -27,8 +27,6 @@ function Sell(unitId) {
             success: false,
             type: "SELL",
             reason: "NOT_SELLABLE",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
@@ -40,8 +38,6 @@ function Sell(unitId) {
             success: false,
             type: "SELL",
             reason: "INSUFFICIENT_TARGET",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
@@ -56,7 +52,7 @@ function Sell(unitId) {
         resourceChanges.push({
             resourceId: Resources.PODKUN,
             amount: settings.podkunAmount,
-            count: AddResource(Resources.PODKUN, settings.podkunAmount)
+            count: ResourceSystem.AddResource(Resources.PODKUN, settings.podkunAmount)
         });
 
         rewards.push({
@@ -70,7 +66,7 @@ function Sell(unitId) {
             resourceChanges.push({
                 resourceId: Resources.LUMBER,
                 amount: settings.bonusLumberAmount,
-                count: AddResource(Resources.LUMBER, settings.bonusLumberAmount)
+                count: ResourceSystem.AddResource(Resources.LUMBER, settings.bonusLumberAmount)
             });
 
             rewards.push({

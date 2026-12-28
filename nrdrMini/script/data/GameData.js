@@ -221,6 +221,7 @@ export const InfinityMaterialSettings = {
 };
 
 export const QuizSettings = {
+    stageCount: 20,
     uniqueKeepCount: 3,
     duration: {
         fixed: 120,
@@ -864,24 +865,12 @@ export const StageSettings = [
         initialRewards: {
             units: [
                 {
-                    type: "random",
-                    grade: Grades.LEGEND,
+                    type: "fixed",
+                    unitId: "ninja_scroll_5",
                     amount: 1,
                     reason: "난이도 효과 보상"
-                }
+                },
             ],
-            bonusRewards: {
-                unitIds: [
-                    "legend_yugito", "legend_yagura", "legend_roshi", "legend_han", "legend_utakata", "legend_fuu"
-                ],
-                rewards: [
-                    {
-                        type: "unit",
-                        unitId: "etc_chakra_element",
-                        amount: 2
-                    }
-                ]
-            },
             resources: {
                 [Resources.PODKUN]: 32,
                 [Resources.LUMBER]: 10,
@@ -6137,6 +6126,25 @@ export const Units = {
         name: "하급",
         grade: Grades.NINJA,
         title: "두루마리",
+        nameColor: GradeColors[Grades.RARE].grade
+    },
+    ninja_scroll_3: {
+        name: "중급",
+        grade: Grades.NINJA,
+        title: "두루마리",
+        nameColor: GradeColors[Grades.UNIQUE].grade
+    },
+    ninja_scroll_4: {
+        name: "상급",
+        grade: Grades.NINJA,
+        title: "두루마리",
+        nameColor: GradeColors[Grades.HIDDEN].grade
+    },
+    ninja_scroll_5: {
+        name: "최상급",
+        grade: Grades.NINJA,
+        title: "두루마리",
+        nameColor: GradeColors[Grades.LEGEND].grade
     },
 
     special_material_mizukage: {
@@ -9037,8 +9045,69 @@ export const CommandMenus = {
             ninja_scroll_2: [
                 {
                     type: "text",
-                    text: "★랜덤레어뽑기★",
-                    color: "#80FFFF"
+                    text: "★랜덤",
+                    color: "#FF0000"
+                },
+                {
+                    type: "text",
+                    text: "레어",
+                    color: "#FFFF00"
+                },
+                {
+                    type: "text",
+                    text: "뽑기★",
+                    color: "#00FFFF"
+                },
+            ],
+            ninja_scroll_3: [
+                {
+                    type: "text",
+                    text: "★랜덤",
+                    color: "#FF0000"
+                },
+                {
+                    type: "text",
+                    text: "유니크",
+                    color: "#FFFF00"
+                },
+                {
+                    type: "text",
+                    text: "뽑기★",
+                    color: "#00FFFF"
+                },
+            ],
+            ninja_scroll_4: [
+                {
+                    type: "text",
+                    text: "★랜덤",
+                    color: "#FF0000"
+                },
+                {
+                    type: "text",
+                    text: "히든",
+                    color: "#FFFF00"
+                },
+                {
+                    type: "text",
+                    text: "뽑기★",
+                    color: "#00FFFF"
+                },
+            ],
+            ninja_scroll_5: [
+                {
+                    type: "text",
+                    text: "★랜덤",
+                    color: "#FF0000"
+                },
+                {
+                    type: "text",
+                    text: "전설",
+                    color: "#FFFF00"
+                },
+                {
+                    type: "text",
+                    text: "뽑기★",
+                    color: "#00FFFF"
                 },
             ],
         },
@@ -9046,11 +9115,35 @@ export const CommandMenus = {
             ninja_scroll_2: [
                 [
                     { text: "사용하면 무작위 ", color: "#FFFF00" },
-                    { text: "[레어]", color: "#8000FF" },
+                    { text: "[레어]", color: GradeColors[Grades.RARE].grade },
                     { text: "를 얻습니다!", color: "#FFFF00" },
                 ],
+            ],
+            ninja_scroll_3: [
+                [
+                    { text: "사용하면 무작위 ", color: "#FFFF00" },
+                    { text: "[유니크]", color: GradeColors[Grades.UNIQUE].grade },
+                    { text: "를 얻습니다!", color: "#FFFF00" },
+                ],
+                [
+                    { text: "※ 스페셜 유닛은 등장하지 않습니다.", color: "#FF0000" },
+                ],
+            ],
+            ninja_scroll_4: [
+                [
+                    { text: "사용하면 무작위 ", color: "#FFFF00" },
+                    { text: "[히든]", color: GradeColors[Grades.HIDDEN].grade },
+                    { text: "을 얻습니다!", color: "#FFFF00" },
+                ],
+            ],
+            ninja_scroll_5: [
+                [
+                    { text: "사용하면 무작위 ", color: "#FFFF00" },
+                    { text: "[전설]", color: GradeColors[Grades.LEGEND].grade },
+                    { text: "을 얻습니다!", color: "#FFFF00" },
+                ],
             ]
-        }
+        },
     },
     sell: {
         icon: "commandMenu_sell",

@@ -1,6 +1,7 @@
 import { Grades, UnitsByGrade, GachaSettings, Resources } from "../data/GameData.js";
+import Utils from "../utils/Utils.js";
 import Inventory from "./Inventory.js";
-import { RemoveResource, GetResourceCount, HasResource } from "./ResourceSystem.js";
+import ResourceSystem from "./ResourceSystem.js";
 
 const gachaStatistics = {
     normalMagic: {
@@ -21,6 +22,13 @@ const NORMAL_MAGIC_POOL = [
     ...UnitsByGrade[Grades.NORMAL],
     ...UnitsByGrade[Grades.MAGIC]
 ];
+
+const NINJA_GACHA_POOL = {
+    ninja_scroll_2: Grades.RARE,
+    ninja_scroll_3: Grades.UNIQUE,
+    ninja_scroll_4: Grades.HIDDEN,
+    ninja_scroll_5: Grades.LEGEND
+}
 
 function PickRandom(pool) {
     const index = Math.floor(Math.random() * pool.length);
@@ -43,17 +51,15 @@ function ExecuteNormalMagicGacha() {
     const settings = GachaSettings.normalMagic;
 
     // 목재 소비
-    if (!RemoveResource(Resources.LUMBER, settings.lumberCost)) {
+    if (!ResourceSystem.RemoveResource(Resources.LUMBER, settings.lumberCost)) {
         return {
             success: false,
             type: "GACHA",
             reason: "INSUFFICIENT_RESOURCE_LUMBER",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
-    const lumberCount = GetResourceCount(Resources.LUMBER);
+    const lumberCount = ResourceSystem.GetResourceCount(Resources.LUMBER);
     const resourceChanges = [
         {
             resourceId: Resources.LUMBER,
@@ -70,7 +76,6 @@ function ExecuteNormalMagicGacha() {
             type: "GACHA",
             reason: "GACHA_FAILED",
             gachaName: settings.gachaName,
-            inventoryChanges: [],
             resourceChanges
         };
     }
@@ -100,17 +105,15 @@ function ExecuteRareGacha() {
     const settings = GachaSettings.rare;
 
     // 목재 소비
-    if (!RemoveResource(Resources.LUMBER, settings.lumberCost)) {
+    if (!ResourceSystem.RemoveResource(Resources.LUMBER, settings.lumberCost)) {
         return {
             success: false,
             type: "GACHA",
             reason: "INSUFFICIENT_RESOURCE_LUMBER",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
-    const lumberCount = GetResourceCount(Resources.LUMBER);
+    const lumberCount = ResourceSystem.GetResourceCount(Resources.LUMBER);
     const resourceChanges = [
         {
             resourceId: Resources.LUMBER,
@@ -170,7 +173,6 @@ function ExecuteRareGacha() {
         type: "GACHA",
         reason: "GACHA_FAILED",
         gachaName: settings.gachaName,
-        inventoryChanges: [],
         resourceChanges
     };
 }
@@ -179,17 +181,15 @@ function ExecuteUniqueGacha() {
     const settings = GachaSettings.unique;
 
     // 목재 소비
-    if (!RemoveResource(Resources.LUMBER, settings.lumberCost)) {
+    if (!ResourceSystem.RemoveResource(Resources.LUMBER, settings.lumberCost)) {
         return {
             success: false,
             type: "GACHA",
             reason: "INSUFFICIENT_RESOURCE_LUMBER",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
-    const lumberCount = GetResourceCount(Resources.LUMBER);
+    const lumberCount = ResourceSystem.GetResourceCount(Resources.LUMBER);
     const resourceChanges = [
         {
             resourceId: Resources.LUMBER,
@@ -214,7 +214,6 @@ function ExecuteUniqueGacha() {
             type: "GACHA",
             reason: "GACHA_FAILED",
             gachaName: settings.gachaName,
-            inventoryChanges: [],
             resourceChanges
         };
     }
@@ -242,39 +241,35 @@ function ExecuteChakraGacha() {
     const settings = GachaSettings.chakra;
 
     // 자원 보유량 확인
-    if (!HasResource(Resources.GOLD, settings.goldCost)) {
+    if (!ResourceSystem.HasResource(Resources.GOLD, settings.goldCost)) {
         return {
             success: false,
             type: "GACHA",
             reason: "INSUFFICIENT_RESOURCE_GOLD",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
-    if (!HasResource(Resources.LUMBER, settings.lumberCost)) {
+    if (!ResourceSystem.HasResource(Resources.LUMBER, settings.lumberCost)) {
         return {
             success: false,
             type: "GACHA",
             reason: "INSUFFICIENT_RESOURCE_LUMBER",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
     // 자원 소비
-    RemoveResource(Resources.GOLD, settings.goldCost);
-    RemoveResource(Resources.LUMBER, settings.lumberCost);
+    ResourceSystem.RemoveResource(Resources.GOLD, settings.goldCost);
+    ResourceSystem.RemoveResource(Resources.LUMBER, settings.lumberCost);
 
     const resourceChanges = [
         {
             resourceId: Resources.GOLD,
             amount: -settings.goldCost,
-            count: GetResourceCount(Resources.GOLD)
+            count: ResourceSystem.GetResourceCount(Resources.GOLD)
         },
         {
             resourceId: Resources.LUMBER,
             amount: -settings.lumberCost,
-            count: GetResourceCount(Resources.LUMBER)
+            count: ResourceSystem.GetResourceCount(Resources.LUMBER)
         }
     ];
 
@@ -300,7 +295,6 @@ function ExecuteChakraGacha() {
             type: "GACHA",
             reason: "GACHA_FAILED",
             gachaName: settings.gachaName,
-            inventoryChanges: [],
             resourceChanges
         };
     }
@@ -321,6 +315,45 @@ function ExecuteChakraGacha() {
     };
 }
 
+function ExecuteNinjaScrollGacha(targetId) {
+    const owned = Inventory.GetCount(targetId);
+
+    if (owned < 1) {
+        return {
+            success: false,
+            type: "GACHA",
+            reason: "INSUFFICIENT_RESOURCE_UNIT",
+        };
+    }
+
+    const inventoryChanges = [];
+
+    inventoryChanges.push(
+        Inventory.RemoveUnit(targetId, 1)
+    );
+
+    const unitId = Utils.PickRandomUnit(NINJA_GACHA_POOL[targetId]);
+    inventoryChanges.push(
+        Inventory.AddUnit(unitId, 1)
+    );
+
+    const bonusRewards = Utils.GiveUnitBonusRewards(unitId);
+    inventoryChanges.push(...bonusRewards.inventoryChanges);
+
+    return {
+        success: true,
+        type: "GACHA",
+        rewards: [
+            {
+                type: "unit",
+                unitId
+            }
+        ],
+        inventoryChanges,
+    };
+}
+
+
 // 갓챠 분기
 function Gacha(targetId) {
     switch (targetId) {
@@ -336,14 +369,17 @@ function Gacha(targetId) {
         case "chakra":
             return ExecuteChakraGacha();
 
+        case "ninja_scroll_2":
+        case "ninja_scroll_3":
+        case "ninja_scroll_4":
+        case "ninja_scroll_5":
+            return ExecuteNinjaScrollGacha(targetId);
         
         default:
             return {
                 success: false,
                 type: "GACHA",
                 reason: "INVALID_GACHA_TARGET",
-                inventoryChanges: [],
-                resourceChanges: []
             };
     }
 }

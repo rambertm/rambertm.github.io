@@ -1,20 +1,21 @@
 import { UnitsByGrade, StageSettings, GameModes } from "../data/GameData.js";
+import Utils from "../utils/Utils.js";
 import Inventory from "./Inventory.js";
-import { AddResource, ClearResources } from "./ResourceSystem.js";
+import ResourceSystem from "./ResourceSystem.js";
+import MissionSystem from "./MissionSystem.js";
+import ConditionSystem from "./ConditionSystem.js";
+import ExchangeSystem from "./ExchangeSystem.js";
+import GachaSystem from "./GachaSystem.js";
 import InfinityMaterialSystem from "./InfinityMaterialSystem.js";
 
+import InputController from "../ui/InputController.js";
+import AudioManager from "../ui/AudioManager.js";
 import InventoryUI from "../ui/InventoryUI.js";
 import ResourceUI from "../ui/ResourceUI.js";
 import MessageUI from "../ui/MessageUI.js";
 import DialogueUI from "../ui/DialogueUI.js";
 import CommandUI from "../ui/CommandUI.js";
-import AudioManager from "../ui/AudioManager.js";
 import SelectionInfoUI from "../ui/SelectionInfoUI.js";
-import MissionSystem from "./MissionSystem.js";
-import ConditionSystem from "./ConditionSystem.js";
-import ExchangeSystem from "./ExchangeSystem.js";
-import GachaSystem from "./GachaSystem.js";
-import InputController from "../ui/InputController.js";
 
 const GameStates = {
     IDLE: "idle",
@@ -33,27 +34,8 @@ let displayTimerId = null;
 let stageResult = null;
 
 // ----------------------------------------
-// Internal Helpers
-// ----------------------------------------
-
-function PickRandom(items) {
-    const index = Math.floor(Math.random() * items.length);
-    return items[index];
-}
-
-// ----------------------------------------
 // Initial Rewards
 // ----------------------------------------
-
-function PickRandomUnit(grade) {
-    const pool = UnitsByGrade[grade];
-
-    if (!pool || pool.length === 0) {
-        return null;
-    }
-
-    return PickRandom(pool);
-}
 
 function ResolveRewardUnitId(reward) {
     switch (reward.type) {
@@ -61,31 +43,10 @@ function ResolveRewardUnitId(reward) {
             return reward.unitId;
 
         case "random":
-            return PickRandomUnit(reward.grade);
+            return Utils.PickRandomUnit(reward.grade);
 
         default:
             return null;
-    }
-}
-
-function GiveUnitBonusRewards(unitId, settings, inventoryChanges, rewardUnits) {
-    const bonusRewards = settings.initialRewards?.bonusRewards;
-
-    if (!bonusRewards?.unitIds.includes(unitId)) return;
-
-    for (const reward of bonusRewards.rewards) {
-        if (reward.type !== "unit") continue;
-
-        for (let i = 0; i < reward.amount; i++) {
-            inventoryChanges.push(
-                Inventory.AddUnit(reward.unitId, 1)
-            );
-
-            rewardUnits.push({
-                unitId: reward.unitId,
-                reason: "추가 보상"
-            });
-        }
     }
 }
 
@@ -109,12 +70,14 @@ function GiveInitialRewards(settings) {
                 reason: reward.reason
             });
 
-            GiveUnitBonusRewards(unitId, settings, inventoryChanges, rewardUnits);
+            const bonusRewards = Utils.GiveUnitBonusRewards(unitId);
+            inventoryChanges.push(...bonusRewards.inventoryChanges);
+            rewardUnits.push(...bonusRewards.rewardUnits);
         }
     }
 
     for (const [resourceId, amount] of Object.entries(settings.initialRewards?.resources ?? {})) {
-        const count = AddResource(resourceId, amount)
+        const count = ResourceSystem.AddResource(resourceId, amount)
 
         rewardResources.push({
             resourceId,
@@ -157,7 +120,7 @@ function EvaluateStage(stageId) {
         const rewardResources = [];
 
         for (const reward of bonusCondition.resources ?? []) {
-            const count = AddResource(reward.resourceId, reward.amount);
+            const count = ResourceSystem.AddResource(reward.resourceId, reward.amount);
 
             rewardResources.push({
                 resourceId: reward.resourceId,
@@ -257,7 +220,8 @@ function HandleStagePass() {
     }
 
     // 모든 스테이지 완료
-    AudioManager.PlayBGM("STAGE_FINISH");
+    AudioManager.StopBGM();
+    AudioManager.Play("STAGE_FINISH");
     MessageUI.ShowSystemMessage(
         {
             text: "모든 스테이지를 클리어 했습니다. 고수 인정!!",
@@ -268,6 +232,9 @@ function HandleStagePass() {
 }
 
 function HandleStageFail() {
+    AudioManager.StopBGM();
+    AudioManager.Play("TSUKUYOMI");
+
     DialogueUI.ShowConfirm({
         title: "스테이지 실패",
         message: "도전에 실패했습니다.\n처음부터 다시 도전하시겠습니까?",
@@ -354,7 +321,7 @@ function ResetGame() {
     Inventory.ClearInventory();
     InventoryUI.Reset();
 
-    ClearResources();
+    ResourceSystem.ClearResources();
     ResourceUI.Reset();
 
     CommandUI.Clear();

@@ -1,6 +1,6 @@
 import { Grades, Units, UncraftSettings, Resources } from "../data/GameData.js";
 import Inventory from "./Inventory.js";
-import { AddResource, RemoveResource, GetResourceCount } from "./ResourceSystem.js";
+import ResourceSystem from "./ResourceSystem.js";
 
 function ValidateTargetId(targetId) {
     if (typeof targetId !== "string" || !Object.hasOwn(Units, targetId) || !Units[targetId].recipe) {
@@ -44,7 +44,7 @@ function Craft(targetId) {
 
     // 자원 보유량 확인
     for (const [resourceId, required] of Object.entries(resourceNeed)) {
-        const owned = GetResourceCount(resourceId);
+        const owned = ResourceSystem.GetResourceCount(resourceId);
 
         if (owned < required) {
             missingResources.push({
@@ -64,8 +64,6 @@ function Craft(targetId) {
             reason: "INSUFFICIENT_MATERIALS",
             missing,
             missingResources,
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
@@ -81,12 +79,12 @@ function Craft(targetId) {
 
     // 자원 소비
     for (const [resourceId, required] of Object.entries(resourceNeed)) {
-        RemoveResource(resourceId, required);
+        ResourceSystem.RemoveResource(resourceId, required);
 
         resourceChanges.push({
             resourceId,
             amount: -required,
-            count: GetResourceCount(resourceId)
+            count: ResourceSystem.GetResourceCount(resourceId)
         });
     }
 
@@ -112,8 +110,6 @@ function Uncraft(targetId) {
             success: false,
             type: "UNCRAFT",
             reason: "NOT_UNCRAFTABLE",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
@@ -125,8 +121,6 @@ function Uncraft(targetId) {
             success: false,
             type: "UNCRAFT",
             reason: "INSUFFICIENT_TARGET",
-            inventoryChanges: [],
-            resourceChanges: []
         };
     }
 
@@ -139,7 +133,6 @@ function Uncraft(targetId) {
             type: "UNCRAFT",
             reason: "UNCRAFT_FAILED",
             inventoryChanges,
-            resourceChanges: []
         };
     }
 
@@ -160,7 +153,7 @@ function Uncraft(targetId) {
         resourceChanges.push({
             resourceId: Resources.LUMBER,
             amount: bonusLumberAmount,
-            count: AddResource(Resources.LUMBER, bonusLumberAmount)
+            count: ResourceSystem.AddResource(Resources.LUMBER, bonusLumberAmount)
         });
     }
 

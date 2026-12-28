@@ -5,6 +5,7 @@ let audioContext = null;
 let currentBGM = null;
 let bgmGain = null;
 
+const duckedVolume = 0.5;
 let activeHTMLAudioCount = 0;
 let bgmVolume = 1;
 let isBGMducked = false;
@@ -161,7 +162,7 @@ function DuckBGM() {
 
     if (!bgmGain) return;
 
-    bgmGain.gain.setValueAtTime(0, audioContext.currentTime);
+    bgmGain.gain.setValueAtTime(duckedVolume, audioContext.currentTime);
 }
 
 function RestoreBGM() {
@@ -188,7 +189,7 @@ function PlayBGM(soundId) {
         console.warn(`AudioContext is not running: ${audioContext.state}`);
         return;
     }
-
+    
     StopBGM();
 
     const source = audioContext.createBufferSource();
@@ -198,7 +199,7 @@ function PlayBGM(soundId) {
     source.connect(bgmGain);
 
     bgmGain.gain.setValueAtTime(
-        isBGMducked ? 0 : bgmVolume,
+        isBGMducked ? duckedVolume : bgmVolume,
         audioContext.currentTime
     );
 
