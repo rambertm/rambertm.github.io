@@ -220,6 +220,8 @@ export const InfinityMaterialSettings = {
     }
 };
 
+const QUIZ_SCORE_SCALE = 40 / 56.25;
+
 export const QuizSettings = {
     stageCount: 20,
     uniqueKeepCount: 3,
@@ -227,6 +229,19 @@ export const QuizSettings = {
         fixed: 120,
         popup: 150
     },
+    score: {
+        base: 10,
+        intervals: [
+            { duration: 15, weight: 1.0 * QUIZ_SCORE_SCALE },
+            { duration: 15, weight: 0.9 * QUIZ_SCORE_SCALE },
+            { duration: 15, weight: 0.65 * QUIZ_SCORE_SCALE },
+            { duration: 15, weight: 0.5 * QUIZ_SCORE_SCALE },
+            { duration: 15, weight: 0.3 * QUIZ_SCORE_SCALE },
+            { duration: 15, weight: 0.2 * QUIZ_SCORE_SCALE },
+            { duration: 15, weight: 0.1 * QUIZ_SCORE_SCALE },
+            { duration: 15, weight: 0.1 * QUIZ_SCORE_SCALE }
+        ]
+    }
 };
 
 export const MissionSettings = {
@@ -646,8 +661,9 @@ export const GachaSettings = {
     unique: {
         gachaName: "고급 도박",
         lumberCost: 4,
-        uniqueChance: 0.6,
-        specialUniqueChance: 0.15
+        successChance: 0.75,
+        uniqueChance: 0.82,
+        specialKabutoChance: 0.099,
     },
 
     chakra: {
@@ -4030,6 +4046,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "벌레술사",
         entrySound: "./sounds/elite_shino_entry.mp3",
+        entryText: "봐주지 않는다. 그것이 상대에 대한 예의다.",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.ARMORSHRED_KIBASHINO,
@@ -4047,6 +4064,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "삼두랑",
         entrySound: "./sounds/elite_kiba_entry.mp3",
+        entryText: "헤헷... 간만에 피가 끓는군!",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.ARMORSHRED_KIBASHINO,
@@ -4066,6 +4084,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "마경빙정",
         entrySound: "./sounds/elite_haku_entry.mp3",
+        entryText: "흩날리는 불똥은 털어내야지요...",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.ARMORSHRED_HAKUGUREN,
@@ -4083,6 +4102,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "정둔술사",
         entrySound: "./sounds/elite_guren_entry.mp3",
+        entryText: "용서 받을 수 있을까?\n어머니를 죽인게 나란걸 알면..유키마루는..!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.ARMORSHRED_HAKUGUREN,
@@ -4102,6 +4122,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "2대 미즈카게",
         entrySound: "./sounds/elite_gengetsu_entry.mp3",
+        entryText: "내 술법은 진짜 보통이 아니니까 주의해둬라! 진짜로!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.ARMORSHRED_MUGEN,
@@ -4120,6 +4141,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "2대 츠치카게",
         entrySound: "./sounds/elite_muu_entry.mp3",
+        entryText: "내게 깃든 진정한 힘을 여기서 보여주마!",
         traits: [
             UnitTraits.ARMORSHRED_MUGEN,
             UnitTraits.SLOW_CONFUSION,
@@ -4139,6 +4161,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "4대 카제카게",
         entrySound: "./sounds/elite_rasa_entry.mp3",
+        entryText: "와라... 네 가치를 내가 직접 확인해보마",
         traits: [
             UnitTraits.ARMORSHRED_RASA3RDA,
             UnitTraits.SLOW_BINDING,
@@ -4155,6 +4178,7 @@ export const Units = {
         name: "3대 라이카게",
         grade: Grades.ELITE,
         entrySound: "./sounds/elite_3rda_entry.mp3",
+        entryText: "몇 명이 와도 나를 막을 수는 없다!!",
         traits: [
             UnitTraits.ARMORSHRED_RASA3RDA,
             UnitTraits.SLOW_BINDING,
@@ -4173,6 +4197,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "킨카쿠",
         entrySound: "./sounds/elite_kinkaku_entry.mp3",
+        entryText: "킨카쿠: 가자, 은각! // 긴카쿠: 알았어, 금각...!",
         traits: [
             UnitTraits.SLOW_BINDING,
             UnitTraits.LINE_DAMAGE,
@@ -4189,6 +4214,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "긴카쿠",
         entrySound: "./sounds/elite_ginkaku_entry.mp3",
+        entryText: "킨카쿠: 가자, 은각! // 긴카쿠: 알았어, 금각...!",
         traits: [
             UnitTraits.SLOW_CONFUSION,
             UnitTraits.LINE_DAMAGE,
@@ -4205,6 +4231,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "선인모드",
         entrySound: "./sounds/elite_naruto_entry.mp3",
+        entryText: "나야말로! 묘목산의 두꺼비 선인 우즈마키 나루토님이다!!!",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4221,6 +4248,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "사무라이의 군주",
         entrySound: "./sounds/elite_mifune_entry.mp3",
+        entryText: "나의 신념! 보여주마!!!",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4236,6 +4264,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "야마타의 술",
         entrySound: "./sounds/elite_orochimaru_entry.mp3",
+        entryText: "누구도 날 막을수는 없어...",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4252,6 +4281,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "미수 차크라",
         entrySound: "./sounds/elite_gedo_entry.mp3",
+        entryText: "쿠오오오오!!!!!!!!!!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -4273,6 +4303,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "사소리",
         entrySound: "./sounds/elite_kankuro_entry.mp3",
+        entryText: "흑비기는 누구도 막을 수 없다!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -4289,6 +4320,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "모래 마을의 고귀한 바람",
         entrySound: "./sounds/elite_temari_entry.mp3",
+        entryText: "격풍을 타고... 이 세상 끝까지 날아가버려라!", 
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -4305,6 +4337,7 @@ export const Units = {
         grade: Grades.ELITE,
         title: "완전변형",
         entrySound: "./sounds/elite_kisame_entry.mp3",
+        entryText: "저항은 무의미합니다. 제 앞에선 말이죠.. 크큭",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4326,6 +4359,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "스사노오 3단계",
         entrySound: "./sounds/epic_itachi_entry.mp3",
+        entryText: "적어도 고통스럽지 않게 죽여주마.",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.ARMORSHRED_ITACHI,
@@ -4349,6 +4383,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "스사노오 3단계",
         entrySound: "./sounds/epic_shisui_entry.mp3",
+        entryText: "비장의 수를 꺼내볼까...!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.STUN_AOE_MAIN,
@@ -4373,6 +4408,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "스사노오 3단계",
         entrySound: "./sounds/epic_sasuke_entry.mp3",
+        entryText: "내 눈에 비치는 모든 것이 복수의 대상이다.",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.SLOW_BINDING,
@@ -4398,6 +4434,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "경문해제",
         entrySound: "./sounds/epic_guy_entry.mp3",
+        entryText: "타올라라! 서로의 열혈을 부딪히는 거다!!",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -4419,6 +4456,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "윤회안",
         entrySound: "./sounds/epic_obito_entry.mp3",
+        entryText: "네가 말하는 희망 따윈 존재하지 않아...",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -4441,6 +4479,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "호승기폭찰",
         entrySound: "./sounds/epic_tobirama_entry.mp3",
+        entryText: "새로운 시대를 짊어지는 건 젊은 불의 의지들이다!!",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -4457,6 +4496,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "닌자연합군 1대장",
         entrySound: "./sounds/epic_kakashi_entry.mp3",
+        entryText: "네 미래는... 죽음이다.",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -4479,6 +4519,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "콤비네이션",
         entrySound: "./sounds/epic_inoshikacho_entry.mp3",
+        entryText: "이노: 우리들 제 10반은 이노시카쵸 콤비네이션으로 간다!\n쵸지: 포메이션 E다!\n시카마루: 중급닌자 시험도 아니고 반을 나눠서 할 필요는 없잖아...",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -4496,6 +4537,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "천사",
         entrySound: "./sounds/epic_konan_entry.mp3",
+        entryText: "평화의 다리... 난 그들을 지탱하는 기둥이 되겠어...!",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.LINE_DAMAGE,
@@ -4513,6 +4555,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "붉은 열매 단을 연성하는 자",
         entrySound: "./sounds/epic_momoshiki_entry.mp3",
+        entryText: "재미있군... 이 별에 사는 놈들은...",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.LINE_DAMAGE,
@@ -4536,6 +4579,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "선인모드",
         entrySound: "./sounds/epic_kabuto_entry.mp3",
+        entryText: "나는 뱀 허물을 벗고 용으로 승화한거다!!!",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.LINE_DAMAGE,
@@ -4553,6 +4597,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "백호의 술",
         entrySound: "./sounds/epic_sakura_entry.mp3",
+        entryText: "자신의 길은 스스로 걷겠어! 그러기 위해 난 강해졌어!",
         traits: [
             UnitTraits.BUFF,
             UnitTraits.LINE_DAMAGE,
@@ -4576,6 +4621,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "백호의 술",
         entrySound: "./sounds/epic_tsunade_entry.mp3",
+        entryText: "마을을 통솔하고 지키고 그리고 키운다! 그것이 호카게의 의지다!",
         traits: [
             UnitTraits.BUFF,
             UnitTraits.LINE_DAMAGE,
@@ -4592,6 +4638,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "윤회천생",
         entrySound: "./sounds/epic_madaraRebirth_entry.mp3",
+        entryText: "절망해라. 이게 우치하 마다라... 신의 힘이다.",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE
@@ -4614,6 +4661,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "예토전생",
         entrySound: "./sounds/epic_hiruzen_entry.mp3",
+        entryText: "과거도 미래도 전부 젊은 불의 의지들을 위해 !",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE
@@ -4629,6 +4677,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "호시탐탄",
         entrySound: "./sounds/epic_sai_entry.mp3",
+        entryText: "내게도 '마음'이 있어! 이제 '분노'를 억누르진 않겠어!!",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE
@@ -4645,6 +4694,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "모든 미수들의 집합체",
         entrySound: "./sounds/epic_tentails_entry.mp3",
+        entryText: "신수를... 십미를... 전부 집어삼켜라...",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -4661,6 +4711,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "3대 츠치카게",
         entrySound: "./sounds/epic_ohnoki_entry.mp3",
+        entryText: "이것이 천칭의 오오노키! 제대로 눈에 새겨둬라!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.SLOW_PARALYSIS,
@@ -4686,6 +4737,7 @@ export const Units = {
         title: "선인모드",
         //entryVFX: ["epic_jiraiya_entry", "epic_jiraiya_fire", "epic_jiraiya_aura"],
         entrySound: "./sounds/epic_jiraiya_entry.mp3",
+        entryText: "묘목산의 두꺼비 선인! 지라이야님은 날 말하는 거다!",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -4709,6 +4761,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "4대 라이카게",
         entrySound: "./sounds/epic_killerA_entry.mp3",
+        entryText: "천하무쌍! 그것이 4대 라이카게다!!",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -4726,6 +4779,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "미수화",
         entrySound: "./sounds/epic_naruto_entry.mp3",
+        entryText: "우리는 지지않아!! 그렇지, 쿠라마!!",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -4749,6 +4803,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "5대 미즈카게",
         entrySound: "./sounds/epic_terumi_entry.mp3",
+        entryText: "이 광경은 언제봐도 마음이 아프지만... 사라져라...",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -4767,6 +4822,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "닌자 연합군 연대장",
         entrySound: "./sounds/epic_gaara_entry.mp3",
+        entryText: "있는 것은 그저 '닌자' 뿐이다!!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -4789,6 +4845,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "하무라의 자손",
         entrySound: "./sounds/epic_toneri_entry.mp3",
+        entryText: "느껴진다. 느껴져! 눈의 태동이. 곧 태어난다. 완전한 전생안이 ..!!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -4812,6 +4869,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "스사노오 3단계",
         entrySound: "./sounds/epic_madaraSusanoo_entry.mp3",
+        entryText: "네 놈과의 싸움 따윈 내게 있어선 그저 여흥에 불과해...",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.LINE_DAMAGE,
@@ -4835,6 +4893,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "아카츠키의 리더",
         entrySound: "./sounds/epic_pain_entry.mp3",
+        entryText: "지금부터 세계에 고통을... 신라천정!",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.LINE_DAMAGE,
@@ -4852,6 +4911,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "토비",
         entrySound: "./sounds/epic_zetsu_entry.mp3",
+        entryText: "이 다음부터는 쉽게 안 내보내 준다니까?",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4868,6 +4928,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "선인모드",
         entrySound: "./sounds/epic_hashirama_entry.mp3",
+        entryText: "지금이야 말로 보여주지 ! 내 불의 의지를 !!",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4884,6 +4945,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "파초선",
         entrySound: "./sounds/epic_tenten_entry.mp3",
+        entryText: "하앙~ 닌자도구 최고! 나도 최고!!",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4907,6 +4969,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "심전신의 술",
         entrySound: "./sounds/epic_ino_entry.mp3",
+        entryText: "너무 아름다우면 질투와 선망의 표적이지~",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4929,6 +4992,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "선인모드",
         entrySound: "./sounds/epic_orochimaru_entry.mp3",
+        entryText: "당신이 얼마나 강한지... 시험해보지...",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.BOSS_DAMAGE,
@@ -4944,6 +5008,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "미수화",
         entrySound: "./sounds/epic_minato_entry.mp3",
+        entryText: "실패는 안 해. 내게도 맡겨진 것들이 잔뜩 있으니까 !",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -4959,6 +5024,7 @@ export const Units = {
         grade: Grades.EPIC,
         title: "사신화",
         entrySound: "./sounds/epic_hidan_entry.mp3",
+        entryText: "자... 나와 함께 최고의 아픔을 맛보자꾸나...!!!",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE
@@ -5008,7 +5074,7 @@ export const Units = {
         title: "완성체 스사노오",
         entryVFX: ["infinity_itachi_entry"],
         entrySound: "./sounds/infinity_itachi_entry.mp3",
-        entryText: "진정한 공포를 가르쳐 주지",
+        entryText: "무한의 공포를 알려주마.",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.STUN_AOE_MAIN,
@@ -5027,6 +5093,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "완성체 스사노오",
         entrySound: "./sounds/infinity_shisui_entry.mp3",
+        entryText: "이 손에 닿는 사람은 전부 구한다! 그걸 위해 이렇게 강해진거다!",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.LINE_DAMAGE,
@@ -5044,6 +5111,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "음의 힘",
         entrySound: "./sounds/infinity_sasuke_entry.mp3",
+        entryText: "나는 지금... 이 세계에서 가장 강하다.",
         traits: [
             UnitTraits.SLOW_BINDING,
             UnitTraits.LINE_DAMAGE,
@@ -5061,6 +5129,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "사문",
         entrySound: "./sounds/infinity_guy_entry.mp3",
+        entryText: "지금이야말로 최고조의 순간!!",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -5077,6 +5146,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "10미의 인주력",
         entrySound: "./sounds/infinity_obito_entry.mp3",
+        entryText: "달밤의... 꿈의 세계로 인도해주지.",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -5093,6 +5163,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "완성체 스사노오",
         entrySound: "./sounds/infinity_kakashi_entry.mp3",
+        entryText: "오비토... 고맙다... 너에게 받은 이 힘으로 저 녀석들을, 세계를 지킨다!",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -5109,6 +5180,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "킨시키의 단을 흡수",
         entrySound: "./sounds/infinity_momoshiki_entry.mp3",
+        entryText: "자! 모든 차크라를 먹어치울 때가 왔다!",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.LINE_DAMAGE,
@@ -5125,6 +5197,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "백호의 술 The Last",
         entrySound: "./sounds/infinity_sakura_entry.mp3",
+        entryText: "순애보 일직선! 사랑은 승리한다!",
         traits: [
             UnitTraits.BUFF,
             UnitTraits.LINE_DAMAGE,
@@ -5141,6 +5214,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "4대 츠치카게",
         entrySound: "./sounds/infinity_kurotsuchi_entry.mp3",
+        entryText: "화려한 술법으로 빠르게 널 해치워주겠어!!!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.SLOW_PARALYSIS,
@@ -5158,6 +5232,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "지라이야의 클론",
         entrySound: "./sounds/infinity_kashin_entry.mp3",
+        entryText: "곧 끝을 내지... 확실하게 숨통을 끊어주마!",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -5174,6 +5249,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "양의 힘",
         entrySound: "./sounds/infinity_naruto_entry.mp3",
+        entryText: "지금이라면... 모든 걸 바꿀 수 있겠어!",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5189,6 +5265,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "5대 카제카게",
         entrySound: "./sounds/infinity_gaara_entry.mp3",
+        entryText: "절대 방어 앞에서는 그 어떠한 공격도 의미가 없다!!!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -5205,6 +5282,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "전생안",
         entrySound: "./sounds/infinity_toneri_entry.mp3",
+        entryText: "음흐흐.. 이 눈으로 지구를. 나루토, 네놈의 세계를 끝내주지.",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5220,6 +5298,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "완성체 스사노오",
         entrySound: "./sounds/infinity_madara_entry.mp3",
+        entryText: "춤춰라 죽음에 이를 때까지 영원히...",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.LINE_DAMAGE,
@@ -5236,6 +5315,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "The Last",
         entrySound: "./sounds/infinity_tenten_entry.mp3",
+        entryText: "두근두근 타임~♥ 흐응~ 즐겁게 해달라구!",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5251,6 +5331,7 @@ export const Units = {
         grade: Grades.INFINITY,
         title: "The Last",
         entrySound: "./sounds/infinity_ino_entry.mp3",
+        entryText: "화려하고 강하게! 나는 전장에 피어 보이겠어!!!",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5267,6 +5348,7 @@ export const Units = {
         title: "The Last",
         entryVFX: ["infinity_hinata_entry"],
         entrySound: "./sounds/infinity_hinata_entry.mp3",
+        entryText: "언제라도 한 걸음이라도 앞으로!!!",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5283,6 +5365,7 @@ export const Units = {
         grade: Grades.SPECIAL,
         title: "취권",
         entrySound: "./sounds/special_rocklee_entry.mp3",
+        entryText: "지금이야말로 자신의 닌자의 길을 관철해야 할 때 !",
         traits: [
             UnitTraits.STUN_AOE_MAIN,
             UnitTraits.LINE_DAMAGE,
@@ -5300,6 +5383,7 @@ export const Units = {
         grade: Grades.SPECIAL,
         title: "예토전생",
         entrySound: "./sounds/special_kakuzu_entry.mp3",
+        entryText: "이 세상에서 믿을 수 있는 건 돈 뿐이지.\n조금은 돈이 될 것 같은 상대군... 후후..",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5317,6 +5401,7 @@ export const Units = {
         grade: Grades.SPECIAL,
         title: "노처녀 히스테리",
         entrySound: "./sounds/special_terumi_entry.mp3",
+        entryText: "가르쳐주지, 살의와 공포의 틈새를..",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -5333,6 +5418,7 @@ export const Units = {
         grade: Grades.SPECIAL,
         title: "예토전생",
         entrySound: "./sounds/special_nagato_entry.mp3",
+        entryText: "너한테 만에 하나란 없다 포기해라...",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.LINE_DAMAGE,
@@ -5348,6 +5434,7 @@ export const Units = {
         grade: Grades.SPECIAL,
         title: "뇌둔 차크라 MAX",
         entrySound: "./sounds/special_killerA_entry.mp3",
+        entryText: "처음부터 얘기 나눌 생각은 없다! 너는 내가 쓰러트린다!!!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -5363,6 +5450,7 @@ export const Units = {
         name: "오오츠츠키 킨시키",
         grade: Grades.SPECIAL,
         entrySound: "./sounds/special_kinshiki_entry.mp3",
+        entryText: "나의 강력한 힘에 적은 없다!!!",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE,
@@ -5380,6 +5468,7 @@ export const Units = {
         grade: Grades.SPECIAL,
         title: "정해진 운명을 극복한 자",
         entrySound: "./sounds/special_neji_entry.mp3",
+        entryText: "너는 지금 내 팔괘 영역안에 있다.",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.BOSS_DAMAGE,
@@ -5397,6 +5486,7 @@ export const Units = {
         grade: Grades.SPECIAL,
         title: "하나비",
         entrySound: "./sounds/special_hanabi_entry.mp3",
+        entryText: "봐주기 없음! 전력으로 부탁합니다!!!",
         traits: [
             UnitTraits.STUN_SINGLE,
             UnitTraits.LINE_DAMAGE,
@@ -5414,6 +5504,7 @@ export const Units = {
         name: "가마키치",
         grade: Grades.SPECIAL,
         entrySound: "./sounds/special_gamakichi_entry.mp3",
+        entryText: "그런데 나루토! 넌 항상 귀찮은 일에 말려드는구나!",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5430,6 +5521,7 @@ export const Units = {
         grade: Grades.SPECIAL,
         title: "7610",
         entrySound: "./sounds/special_mechanaruto7610_entry.mp3",
+        entryText: "하. 하. 하. 메카나루토는 최강이다아.",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5515,6 +5607,7 @@ export const Units = {
         grade: Grades.SPECIAL,
         title: "9999",
         entrySound: "./sounds/special_mechanaruto9999_entry.mp3",
+        entryText: "나의 하이퍼 공격은 그 누구도 막을 수 없다 !!!",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5590,6 +5683,7 @@ export const Units = {
         grade: Grades.LIMIT,
         title: "닌자 아카데미의 교사",
         entrySound: "./sounds/limit_iruka_entry.mp3",
+        entryText: "특별 개인 수업이다! 제대로 교육해주지!",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.LINE_DAMAGE,
@@ -5607,6 +5701,7 @@ export const Units = {
         grade: Grades.LIMIT,
         title: "로드 투 닌자",
         entrySound: "./sounds/limit_kushina_entry.mp3",
+        entryText: "붉은 선혈의 하바네로가 공포를 심어주겠어!",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.LINE_DAMAGE,
@@ -5623,6 +5718,7 @@ export const Units = {
         grade: Grades.LIMIT,
         title: "소리마을 5인방",
         entrySound: "./sounds/limit_jirobo_entry.mp3",
+        entryText: "하! 알고 있냐?! 인간이 5명이나 모이면 반드시 1명은 쓰레기가 있다!!!",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.LINE_DAMAGE,
@@ -5640,6 +5736,7 @@ export const Units = {
         grade: Grades.LIMIT,
         title: "소리마을 5인방",
         entrySound: "./sounds/limit_kidomaru_entry.mp3",
+        entryText: "날 즐겁게 해봐라...",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.LINE_DAMAGE,
@@ -5658,6 +5755,7 @@ export const Units = {
         grade: Grades.LIMIT,
         title: "소리마을 5인방",
         entrySound: "./sounds/limit_sakonukon_entry.mp3",
+        entryText: "흥... 덤벼라! 갈기갈기 찢어주마!",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.LINE_DAMAGE,
@@ -5676,6 +5774,7 @@ export const Units = {
         grade: Grades.LIMIT,
         title: "소리마을 5인방",
         entrySound: "./sounds/limit_tayuya_entry.mp3",
+        entryText: "날 깔보지 말라고... 개자식아!",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.LINE_DAMAGE,
@@ -5693,6 +5792,7 @@ export const Units = {
         grade: Grades.LIMIT,
         title: "아카츠키",
         entrySound: "./sounds/limit_sasuke_entry.mp3",
+        entryText: "이 눈도 술법도 전부 복수를 위한 힘이다.",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5710,6 +5810,7 @@ export const Units = {
         grade: Grades.LIMIT,
         title: "소리 5인방의 리더",
         entrySound: "./sounds/limit_kimimaro_entry.mp3",
+        entryText: "압도적인 힘의 차이를 알려주마...",
         traits: [
             UnitTraits.SLOW_POISON,
             UnitTraits.BOSS_DAMAGE,
@@ -5727,6 +5828,7 @@ export const Units = {
         grade: Grades.LIMIT,
         title: "태고의 투신",
         entrySound: "./sounds/limit_indra_entry.mp3",
+        entryText: "아버지... 당신의 그 나약한 이상을 지금 끝내드리도록 하죠...",
         traits: [
             UnitTraits.SLOW_PARALYSIS,
             UnitTraits.LINE_DAMAGE,
@@ -5743,6 +5845,7 @@ export const Units = {
         grade: Grades.LIMIT,
         title: "인종을 계승하는 자",
         entrySound: "./sounds/limit_asura_entry.mp3",
+        entryText: "느껴져.. 모두의 힘을!!!",
         traits: [
             UnitTraits.SLOW_DULL,
             UnitTraits.LINE_DAMAGE,
@@ -5759,6 +5862,7 @@ export const Units = {
         grade: Grades.IMMORTAL,
         title: "닌자 세계의 두 영웅",
         entrySound: "./sounds/immortal_kuramaSusanoo_entry.mp3",
+        entryText: "사스케: 흥...신의 힘이라...\n나루토: 그럼 저 녀석한테 가르쳐줘야겠군... 그 신의 힘보다 강한 닌자의 힘을!\n사스케: 그래!",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.SLOW_DULL,
@@ -5779,6 +5883,7 @@ export const Units = {
         grade: Grades.IMMORTAL,
         title: "닌자 세계의 두 영웅",
         entrySound: "./sounds/immortal_kuramaSusanoo_entry.mp3",
+        entryText: "사스케: 흥...신의 힘이라...\n나루토: 그럼 저 녀석한테 가르쳐줘야겠군... 그 신의 힘보다 강한 닌자의 힘을!\n사스케: 그래!",
         traits: [
             UnitTraits.STUN_AOE_SUB,
             UnitTraits.SLOW_CONFUSION,
@@ -5800,6 +5905,7 @@ export const Units = {
         grade: Grades.IMMORTAL,
         title: "10미의 인주력",
         entrySound: "./sounds/immortal_madara_entry.mp3",
+        entryText: "마지막으로 최강의 차크라를 가진 내가 인도하겠다!",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE,
@@ -5816,6 +5922,7 @@ export const Units = {
         grade: Grades.IMMORTAL,
         title: "윤회사륜안",
         entrySound: "./sounds/immortal_kaguya_entry.mp3",
+        entryText: "죽음을 각오해라... 작은 자여...",
         traits: [
             UnitTraits.LINE_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,
@@ -5831,6 +5938,7 @@ export const Units = {
         grade: Grades.IMMORTAL,
         title: "신목의 부활을 꾀하는 자",
         entrySound: "./sounds/immortal_momoshiki_entry.mp3",
+        entryText: "그럼 이제 끝내도록 할까?... 신을 거역하려 하는 어리석은 자들이여...",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.PHYSICAL_DAMAGE,
@@ -5847,6 +5955,7 @@ export const Units = {
         grade: Grades.IMMORTAL,
         title: "안녕과 질서를 가져온 자",
         entrySound: "./sounds/immortal_hagoromo_entry.mp3",
+        entryText: "나는 안녕과 질서를 이룩할 자... 그대의 자신을 보여보게나.\n넌 날 막을 수 없어!",
         traits: [
             UnitTraits.BOSS_DAMAGE,
             UnitTraits.MAGIC_DAMAGE,

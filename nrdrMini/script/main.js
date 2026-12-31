@@ -1,4 +1,9 @@
 import { GameModes } from "./data/GameData.js";
+import StageGameSystem from "./systems/StageGameSystem.js";
+import QuizSystem from "./systems/QuizSystem.js";
+import ScoreBoard from "./systems/ScoreBoard.js";
+import AssetLoader from "./systems/AssetLoader.js";
+import AudioManager from "./ui/AudioManager.js";
 import InputController from "./ui/InputController.js";
 import InventoryUI from "./ui/InventoryUI.js";
 import CommandUI from "./ui/CommandUI.js";
@@ -7,10 +12,6 @@ import TooltipUI from "./ui/TooltipUI.js";
 import MessageUI from "./ui/MessageUI.js";
 import DialogueUI from "./ui/DialogueUI.js";
 import SetupUI from "./ui/SetupUI.js";
-import StageGameSystem from "./systems/StageGameSystem.js";
-import QuizSystem from "./systems/QuizSystem.js";
-import AudioManager from "./ui/AudioManager.js";
-import AssetLoader from "./systems/AssetLoader.js";
 import SelectionInfoUI from "./ui/SelectionInfoUI.js";
 import CommandExecutor from "./ui/CommandExecutor.js";
 import ScreenVFX from "./ui/ScreenVFX/ScreenVFX.js";
@@ -37,7 +38,6 @@ async function InitializeGame(gameSettings, platformConfig) {
     CommandUI.Initialize(platformConfig);
     ResourceUI.Initialize();
     TooltipUI.Initialize();
-    DialogueUI.Initialize();
     ScreenVFX.Initialize();
     MessageUI.Initialize(platformConfig);
     SelectionInfoUI.Initialize();
@@ -78,11 +78,34 @@ async function InitializeGame(gameSettings, platformConfig) {
 }
 
 export async function Main(platformConfig) {
+    DialogueUI.Initialize();
+
     const skipStageButton = document.querySelector("#stage-skip-button");
+    const showRankButton = document.querySelector("#setup-show-rank");
 
     skipStageButton.addEventListener("click", () => {
         StageGameSystem.CompleteStage();
     });
+
+    showRankButton.addEventListener("click", async () => {
+        try {
+            const rankings = await ScoreBoard.GetTopScores(10);
+
+            DialogueUI.ShowRanking({
+                title: "퀴즈 랭킹",
+                message: "퀴즈 게임 랭킹입니다.",
+                rankings
+            });
+        } catch (error) {
+            console.error("QuizSystem: Ranking retrieval failed.", error);
+
+            DialogueUI.ShowRanking({
+                title: "퀴즈 랭킹",
+                message: "랭킹을 불러오지 못했습니다.",
+                rankings: []
+            });
+        }
+    })
 
     SetupUI.Initialize((gameSettings) => {
         InitializeGame(gameSettings, platformConfig);

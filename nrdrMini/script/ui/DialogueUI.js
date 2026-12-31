@@ -1,5 +1,37 @@
+import Utils from "../utils/Utils.js";
+
 let dialogueLayer;
 let dialogueContainer;
+
+function ValidatePlayerName(playerName) {
+    const name = playerName.trim();
+
+    if (!name) {
+        return {
+            valid: false,
+            message: "닉네임을 입력해 주세요."
+        };
+    }
+
+    if ([...name].length > 20) {
+        return {
+            valid: false,
+            message: "닉네임은 20자 이하로 입력해 주세요."
+        };
+    }
+
+    if (Utils.ContainsBadWords(name)) {
+        return {
+            valid: false,
+            message: "닉네임에 사용할 수 없는 문자가 포함되어 있습니다."
+        };
+    }
+
+    return {
+        valid: true,
+        value: name
+    };
+}
 
 function FormatDate(timestamp) {
     if (!timestamp) return "";
@@ -63,17 +95,19 @@ function CreateScoreSubmitContent({ title, message, score, confirmText, cancelTe
         confirmText,
         "dialogue-button confirm-button",
         async () => {
-            const playerName = nameInput.value.trim();
+            const playerName = nameInput.value;
+            const validation = ValidatePlayerName(playerName);
 
-            if (!playerName) {
+            if (!validation.valid) {
                 nameInput.focus();
+                messageElement.textContent = validation.message;
                 return;
             }
 
             confirmButton.disabled = true;
 
             try {
-                const shouldEnable = await onConfirm?.(playerName);
+                const shouldEnable = await onConfirm?.(validation.value);
 
                 if (shouldEnable) {
                     confirmButton.disabled = false;
@@ -167,7 +201,7 @@ function CreateRankingItem(ranking, index) {
 
     const playerName = document.createElement("span");
     playerName.className = "dialogue-ranking-player";
-    playerName.textContent = ranking.player;
+    playerName.textContent = Utils.CleanWords(ranking.player);
 
     const score = document.createElement("span");
     score.className = "dialogue-ranking-score";

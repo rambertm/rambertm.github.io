@@ -202,12 +202,19 @@ function ExecuteUniqueGacha() {
     const roll = Math.random();
 
     let unitPool;
+    let targetId;
 
-    if (roll < settings.uniqueChance) {
-        unitPool = UnitsByGrade[Grades.UNIQUE];
-    } else if (roll < settings.uniqueChance + settings.specialUniqueChance) {
-        unitPool = UnitsByGrade[Grades.SPECIAL_UNIQUE];
-    } else {
+    if (roll < settings.successChance) {
+        const roll2 = Math.random();
+        if (roll2 < settings.uniqueChance) {
+            unitPool = UnitsByGrade[Grades.UNIQUE];
+            targetId = PickRandom(unitPool);
+        }else if (roll2 < (settings.uniqueChance + settings.specialKabutoChance)) {
+            targetId = "special_kabuto";
+        }else {
+            targetId = "special_tobi";
+        }
+    }else {
         gachaStatistics.unique.failure++;
         return {
             success: false,
@@ -219,7 +226,6 @@ function ExecuteUniqueGacha() {
     }
 
     // 무작위 유닛 지급
-    const targetId = PickRandom(unitPool);
     const inventoryChange = Inventory.AddUnit(targetId, 1);
     gachaStatistics.unique.success++;
 

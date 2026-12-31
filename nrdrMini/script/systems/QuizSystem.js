@@ -62,7 +62,10 @@ const HintTraitPriority = [
     UnitTraits.STUN_AOE_SUB,
 
     UnitTraits.PHYSICAL_DAMAGE,
-    UnitTraits.MAGIC_DAMAGE
+    UnitTraits.MAGIC_DAMAGE,
+
+    UnitTraits.LINE_DAMAGE,
+    UnitTraits.STUN_SINGLE
 ];
 
 const TargetPool = TargetGrades
@@ -73,6 +76,7 @@ const TargetPoolLength = TargetPool.length;
 const UniqueTier = GradeTiers[Grades.UNIQUE];
 
 let quizState = QuizStates.IDLE;
+let remainingHintTraits = [];
 
 let currentTargetId = null;
 let stageId = 0;
@@ -83,7 +87,7 @@ let endsAt = null;
 
 let displayMode;
 let timerId = null;
-let hintTimerId = null;
+let hintTimerIds = [];
 let displayTimerId = null;
 
 const stageElement = document.querySelector("[data-stage]");
@@ -130,10 +134,9 @@ function ClearTimers() {
         timerId = null;
     }
 
-    if (hintTimerId !== null) {
-        clearTimeout(hintTimerId);
-        hintTimerId = null;
-    }
+    hintTimerIds.forEach(id => clearTimeout(id));
+    hintTimerIds = [];
+
 
     if (displayTimerId !== null) {
         clearInterval(displayTimerId);
@@ -153,16 +156,23 @@ function StartTimerDisplay() {
     );
 }
 
-function GetHighestPriorityTrait(unitId) {
-    const unit = Units[unitId];
-
+function GetHighestPriorityTrait(traits) {
     return HintTraitPriority.find(trait =>
-        unit.traits.includes(trait)
+        traits.includes(trait)
     ) ?? null;
 }
 
-function GenerateHint(unitId) {
-    const trait = GetHighestPriorityTrait(unitId);
+function GenerateHint() {
+    if (remainingHintTraits.length === 0) {
+        return null;
+    }
+
+    const trait = GetHighestPriorityTrait(remainingHintTraits);
+
+    remainingHintTraits = remainingHintTraits.filter(
+        candidate => candidate !== trait
+    );
+
     let hint = "";
 
     switch (trait) {
@@ -201,11 +211,23 @@ function GenerateHint(unitId) {
             break;
 
         case UnitTraits.PHYSICAL_DAMAGE:
-            hint = "라인 물딜이 필요합니다!";
+            hint = "물딜이 필요합니다!";
             break;
         
         case UnitTraits.MAGIC_DAMAGE:
-            hint = "라인 마딜이 부족합니다!"
+            hint = "마딜이 필요합니다!"
+            break;
+
+        case UnitTraits.LINE_DAMAGE:
+            hint = "라인딜이 부족합니다!"
+            break;
+
+        case UnitTraits.STUN_SINGLE:
+            hint = "단일스턴이 필요합니다!"
+            break;
+
+        default:
+            hint = "곧 무한 츠쿠요미가 다가옵니다!!!"
             break;
     }
 
@@ -469,12 +491,37 @@ async function WinGame() {
     });
 }
 
+function CalculateEarnedScore(remainingTime) {
+    const { base, intervals } = QuizSettings.score;
+
+    let score = base;
+    let elapsedTime = intervals.reduce(
+        (total, interval) => total + interval.duration,
+        0
+    ) - remainingTime;
+
+    for (const interval of intervals) {
+        const elapsedInInterval = Math.min(
+            Math.max(elapsedTime, 0),
+            interval.duration
+        );
+
+        const remainingInInterval =
+            interval.duration - elapsedInInterval;
+
+        score += remainingInInterval * interval.weight;
+        elapsedTime -= interval.duration;
+    }
+
+    return Math.round(score);
+}
+
 function HandleQuizPass() {
     const remainingTime = GetRemainingTime();
 
     ClearTimers();
 
-    const earnedScore = Math.round((QuizSettings.duration.fixed + remainingTime) / 10);
+    const earnedScore = CalculateEarnedScore(remainingTime);
     score += earnedScore;
 
     MessageUI.ShowSystemMessage(
@@ -498,7 +545,10 @@ function StartTimer() {
     endsAt = startedAt + duration * 1000;
     
     timerId = setTimeout(HandleQuizTimeout, duration * 1000);
-    hintTimerId = setTimeout(ShowHint, 30 * 1000);
+    hintTimerIds = [
+        setTimeout(ShowHint, 30 * 1000),
+        setTimeout(ShowHint, 60 * 1000)
+    ];
 
     StartTimerDisplay();
 }
@@ -522,6 +572,7 @@ function ResetStage() {
     GachaSystem.Reset();
 
     currentTargetId = null;
+    remainingHintTraits = [];
     
     UpdateTimerDisplay();
 }
@@ -541,6 +592,9 @@ function StartQuiz() {
     }
 
     currentTargetId = quizMaterials.targetId;
+    remainingHintTraits = [
+        ...Units[currentTargetId].traits
+    ];
 
     GiveQuizMaterials(quizMaterials);
 

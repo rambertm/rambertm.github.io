@@ -1,5 +1,8 @@
 import { Units, GradeNames, GradeColors, UnitsByGrade } from "../data/GameData.js";
 import Inventory from "../systems/Inventory.js";
+import Filter from "./Badwords.js";
+
+const badWordsFilter = new Filter();
 
 const MisuLegendBoonusRewards = {
     unitIds: [
@@ -51,7 +54,15 @@ function PickRandomUnit(grade) {
     return PickRandom(pool);
 }
 
-const HasBatchim = (char) => {
+function ContainsBadWords(text) {
+    return badWordsFilter.isProfane(text);
+}
+
+function CleanWords(text) {
+    return badWordsFilter.clean(text);
+}
+
+function HasBatchim(char) {
     const code = char.charCodeAt(0);
 
     if (code < 0xAC00 || code > 0xD7A3) {
@@ -124,7 +135,9 @@ const Utils = {
     GetUnitDisplayData,
     FitText,
     PickRandomUnit,
-    GiveUnitBonusRewards
+    GiveUnitBonusRewards,
+    ContainsBadWords,
+    CleanWords
 };
 
 export default Utils;
